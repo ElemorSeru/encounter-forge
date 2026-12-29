@@ -23,14 +23,25 @@
     </div>
   </div>
 
+  {{#if tuneStatus}}
+    <p>{{tuneStatus}}</p>
+  {{/if}}
+  {{#if bossLength}}
+    <p>{{localize "ENCOUNTERFORGE.Results.BossLength"}}</p>
+  {{/if}}
+  <p class="ef-results-guidance">{{guidance}}</p>
+  {{#if budgetExceeded}}
+    <p>{{localize "ENCOUNTERFORGE.Results.BudgetExceeded"}}</p>
+  {{/if}}
+
   <div class="encounter-forge-divider"></div>
 
   <div class="ef-creature-list">
     {{#each creatures}}
-      <div class="ef-creature-row">
+      <div class="ef-creature-row" data-action="openActor" data-actor-id="{{this.id}}" role="button" tabindex="0" data-tooltip="{{localize 'ENCOUNTERFORGE.Results.OpenSheet'}}">
         <img src="{{this.img}}" />
         <span class="ef-creature-name">{{this.name}}</span>
-        <span class="ef-creature-cr">{{localize "ENCOUNTERFORGE.Results.CR"}} {{this.cr}}</span>
+        <span class="ef-creature-cr">{{#if this.mob}}{{this.mob}}{{else if this.kin}}{{this.kin}}{{else if this.minion}}{{localize "ENCOUNTERFORGE.Results.Minion"}}{{else}}{{localize "ENCOUNTERFORGE.Results.CR"}} {{this.cr}}{{/if}}</span>
         <span class="ef-creature-stat">{{this.hp}} {{localize "ENCOUNTERFORGE.Results.HP"}}</span>
         <span class="ef-creature-stat">{{localize "ENCOUNTERFORGE.Results.AC"}} {{this.ac}}</span>
         <span class="ef-creature-stat">{{this.dpr}} {{localize "ENCOUNTERFORGE.Results.DPR"}}</span>

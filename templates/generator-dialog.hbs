@@ -1,21 +1,9 @@
-<div class="encounter-forge-form">
-  <div class="encounter-forge-header">
-    <i class="fas fa-hat-wizard"></i>
-    <span>{{localize "ENCOUNTERFORGE.Dialog.Header"}}</span>
-  </div>
-
-  {{#if showName}}
-    <div class="form-group">
-      <label>{{localize "ENCOUNTERFORGE.Dialog.Name"}}</label>
-      <input type="text" name="overrideName" value="{{nameValue}}" />
-    </div>
-  {{/if}}
-
+<div class="encounter-forge-form ef-generator">
   <div class="ef-grid">
     <div class="ef-col">
       <div class="form-group">
         <label>{{localize "ENCOUNTERFORGE.Dialog.Players"}}</label>
-        <input type="number" name="playerCount" value="{{playerCount}}" min="1" max="8" />
+        <input type="number" name="playerCount" value="{{playerCount}}" min="1" max="{{playerLimit}}" />
       </div>
 
       <div class="form-group">
@@ -25,20 +13,20 @@
 
       <div class="form-group">
         <label>{{localize "ENCOUNTERFORGE.Dialog.Enemies"}}</label>
-        <input type="number" name="enemyCount" value="{{enemyCount}}" min="1" max="10" {{#if enemyCountLocked}}disabled{{/if}} />
+        <input type="number" name="enemyCount" value="{{enemyCount}}" min="1" max="{{#if enemyCountLocked}}10{{else}}20{{/if}}" {{#if enemyCountLocked}}disabled{{/if}} />
       </div>
 
       {{#unless hideSolo}}
-        <div class="form-group solo-boss-group">
-          <div class="solo-boss-left">
-            <label title="{{localize 'ENCOUNTERFORGE.Dialog.SoloHint'}}">
-              {{localize "ENCOUNTERFORGE.Dialog.Solo"}}
-            </label>
-            <span class="solo-boss-hint">{{localize "ENCOUNTERFORGE.Dialog.SoloHint"}}</span>
-          </div>
+        <div class="form-group solo-boss-group" title="{{localize 'ENCOUNTERFORGE.Dialog.SoloHint'}}">
+          <label>{{localize "ENCOUNTERFORGE.Dialog.Solo"}}</label>
           <input type="checkbox" name="solo" value="1" {{#if solo}}checked{{/if}} />
         </div>
       {{/unless}}
+
+      <div class="form-group solo-boss-group" title="{{localize 'ENCOUNTERFORGE.Dialog.MatchingHint'}}">
+        <label>{{localize "ENCOUNTERFORGE.Dialog.Matching"}}</label>
+        <input type="checkbox" name="matching" value="1" {{#if matching}}checked{{/if}} />
+      </div>
 
       <div class="form-group">
         <label>{{localize "ENCOUNTERFORGE.Dialog.Theme"}}</label>
@@ -60,6 +48,13 @@
     </div>
 
     <div class="ef-col ef-col-right">
+      {{#if showName}}
+        <div class="form-group">
+          <label>{{localize "ENCOUNTERFORGE.Dialog.Name"}}</label>
+          <input type="text" name="overrideName" value="{{nameValue}}" />
+        </div>
+      {{/if}}
+
       <div class="form-group">
         <label>{{localize "ENCOUNTERFORGE.Dialog.Difficulty"}}</label>
         <select name="difficulty">
@@ -69,13 +64,13 @@
         </select>
       </div>
 
-      <div class="form-group solo-boss-group">
-        <div class="solo-boss-left">
-          <label title="{{localize 'ENCOUNTERFORGE.Dialog.CalibrateHint'}}">
-            {{localize "ENCOUNTERFORGE.Dialog.Calibrate"}}
-          </label>
-          <span class="solo-boss-hint">{{localize "ENCOUNTERFORGE.Dialog.CalibrateHint"}}</span>
-        </div>
+      <div class="form-group">
+        <label>{{localize "ENCOUNTERFORGE.Dialog.Rounds"}}</label>
+        <input type="number" name="rounds" value="{{rounds}}" min="1" max="{{maxRounds}}" />
+      </div>
+
+      <div class="form-group solo-boss-group" title="{{localize 'ENCOUNTERFORGE.Dialog.CalibrateHint'}}">
+        <label>{{localize "ENCOUNTERFORGE.Dialog.Calibrate"}}</label>
         <input type="checkbox" name="calibrate" value="1" {{#if calibrate}}checked{{/if}} />
       </div>
 
@@ -95,21 +90,65 @@
           <p class="ef-actor-empty">{{localize "ENCOUNTERFORGE.Dialog.NoPlayerActors"}}</p>
         {{/if}}
       </div>
+    </div>
 
+    <div class="ef-col ef-col-metrics">
+      <input type="hidden" name="crowd" value="{{crowd}}" />
+      <div class="ef-crowd-slot">
+        <p class="ef-warning" data-budget-note {{#unless readout.budgetExceeded}}hidden{{/unless}}><i class="fas fa-triangle-exclamation"></i><span>{{localize "ENCOUNTERFORGE.Results.BudgetExceeded"}}</span></p>
+        <div class="ef-crowd" data-crowd-prompt {{#unless readout.crowdable}}hidden{{/unless}}>
+          <p><i class="fas fa-triangle-exclamation"></i><span data-crowd-question></span></p>
+          <div class="ef-crowd-options">
+            <button type="button" data-crowd="minions" title="{{localize 'ENCOUNTERFORGE.Dialog.CrowdMinionsHint'}}">{{localize "ENCOUNTERFORGE.Dialog.CrowdMinions"}}</button>
+            <button type="button" data-crowd="full">{{localize "ENCOUNTERFORGE.Dialog.CrowdFull"}}</button>
+            <button type="button" data-crowd="out">{{localize "ENCOUNTERFORGE.Dialog.CrowdOut"}}</button>
+          </div>
+          <input type="hidden" name="minionsAs" value="{{minionsAs}}" />
+          <div class="ef-mobs" data-mobs hidden>
+            <span class="ef-mobs-label">{{localize "ENCOUNTERFORGE.Dialog.MinionsAs"}}</span>
+            <div class="ef-crowd-options">
+              <button type="button" data-minions-as="separate" title="{{localize 'ENCOUNTERFORGE.Dialog.MinionsSeparateHint'}}">{{localize "ENCOUNTERFORGE.Dialog.MinionsSeparate"}}</button>
+              <button type="button" data-minions-as="mobs" title="{{localize 'ENCOUNTERFORGE.Dialog.MinionsMobsHint'}}">{{localize "ENCOUNTERFORGE.Dialog.MinionsMobs"}}</button>
+            </div>
+            <div class="ef-mob-groups" data-mob-groups hidden>
+              <label class="ef-mob-groups-field" title="{{localize 'ENCOUNTERFORGE.Dialog.MobGroupsHint'}}">
+                <span>{{localize "ENCOUNTERFORGE.Dialog.MobGroups"}}</span>
+                <input type="number" name="mobGroups" value="{{mobGroups}}" min="1" max="19" step="1" />
+              </label>
+              <span class="ef-mob-split" data-mob-split></span>
+            </div>
+          </div>
+        </div>
+        <div class="ef-crowd ef-crowd-sizer" aria-hidden="true">
+          <p><i class="fas fa-triangle-exclamation"></i><span class="ef-sizer-text"><span>{{localize "ENCOUNTERFORGE.Dialog.CrowdQuestion" held=10 extra=10}}</span><span>{{localize "ENCOUNTERFORGE.Dialog.CrowdQuestionOne" extra=19}}</span></span></p>
+          <div class="ef-crowd-options">
+            <button type="button" tabindex="-1">{{localize "ENCOUNTERFORGE.Dialog.CrowdMinions"}}</button>
+            <button type="button" tabindex="-1">{{localize "ENCOUNTERFORGE.Dialog.CrowdFull"}}</button>
+            <button type="button" tabindex="-1">{{localize "ENCOUNTERFORGE.Dialog.CrowdOut"}}</button>
+          </div>
+          <div class="ef-mobs">
+            <span class="ef-mobs-label">{{localize "ENCOUNTERFORGE.Dialog.MinionsAs"}}</span>
+            <div class="ef-crowd-options">
+              <button type="button" tabindex="-1">{{localize "ENCOUNTERFORGE.Dialog.MinionsSeparate"}}</button>
+              <button type="button" tabindex="-1">{{localize "ENCOUNTERFORGE.Dialog.MinionsMobs"}}</button>
+            </div>
+            <div class="ef-mob-groups">
+              <span class="ef-mob-groups-field"><span>{{localize "ENCOUNTERFORGE.Dialog.MobGroups"}}</span><input type="number" tabindex="-1" disabled /></span>
+              <span class="ef-mob-split">{{localize "ENCOUNTERFORGE.Dialog.MobSplit" sizes="3, 3, 2, 2, 2"}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="ef-readout">
-        <div class="ef-readout-row">
-          <span class="ef-readout-label">{{localize "ENCOUNTERFORGE.Dialog.Readout.CR"}}</span>
-          <span class="ef-readout-value" data-readout="cr">{{readout.cr}}</span>
-        </div>
-        <div class="ef-readout-row">
-          <span class="ef-readout-label">{{localize "ENCOUNTERFORGE.Dialog.Readout.Enemy"}}</span>
-          <span class="ef-readout-value" data-readout="enemy">{{readout.enemyDPR}} / {{readout.enemyHP}}</span>
-        </div>
         <div class="ef-readout-row">
           <span class="ef-readout-label">{{localize "ENCOUNTERFORGE.Dialog.Readout.Party"}}</span>
           <span class="ef-readout-value" data-readout="party">{{readout.partyDPR}} / {{readout.partyHP}}</span>
         </div>
         <div class="ef-readout-row">
+          <span class="ef-readout-label">{{localize "ENCOUNTERFORGE.Dialog.Readout.Enemy"}}</span>
+          <span class="ef-readout-value" data-readout="enemy">{{readout.enemyDPR}} / {{readout.enemyHP}}</span>
+        </div>
+        <div class="ef-readout-row ef-readout-rounds">
           <span class="ef-readout-label">{{localize "ENCOUNTERFORGE.Dialog.Readout.Rounds"}}</span>
           <span class="ef-readout-value" data-readout="rounds">{{readout.roundsDefeat}} / {{readout.roundsThreaten}}</span>
         </div>
@@ -117,6 +156,15 @@
           <span class="ef-readout-label">{{localize "ENCOUNTERFORGE.Dialog.Readout.Outlook"}}</span>
           <span class="ef-readout-value" data-readout="outcome">{{readout.outcomeLabel}}</span>
         </div>
+        <div class="ef-readout-row" data-tooltip="{{localize 'ENCOUNTERFORGE.Dialog.Readout.CRHint'}}">
+          <span class="ef-readout-label">{{localize "ENCOUNTERFORGE.Dialog.Readout.CR"}} <i class="fas fa-circle-info ef-field-hint"></i></span>
+          <span class="ef-readout-value" data-readout="cr">{{readout.cr}}</span>
+        </div>
+      </div>
+
+      <div class="ef-busy" data-busy hidden>
+        <i class="fas fa-dice-d20"></i>
+        <span data-generation-progress role="status"></span>
       </div>
 
       <div class="form-footer ef-footer-split">

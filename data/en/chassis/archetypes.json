@@ -3,7 +3,7 @@
     "id": "brute",
     "type": "brute",
     "label": "Brute",
-    "themes": ["any", "beast", "humanoid", "undead", "fiend", "elemental", "dragon"],
+    "themes": ["any", "beast", "humanoid", "undead", "fiend", "elemental", "dragon", "aberration", "construct", "fey"],
     "tiers": {
       "tier1": { "str": 18, "dex": 8, "con": 16, "int": 5, "wis": 8, "cha": 6, "hp": 45, "ac": 12, "size": "med", "speeds": { "walk": 30 }, "resistances": [], "immunities": [], "condition_immunities": [] },
       "tier2": { "str": 20, "dex": 8, "con": 17, "int": 6, "wis": 9, "cha": 7, "hp": 110, "ac": 13, "size": "lg", "speeds": { "walk": 30 }, "resistances": [], "immunities": [], "condition_immunities": [] },

@@ -1,0 +1,123 @@
+{
+  "abilities": {
+    "str": "Strength",
+    "dex": "Dexterity",
+    "con": "Constitution",
+    "int": "Intelligence",
+    "wis": "Wisdom",
+    "cha": "Charisma"
+  },
+  "conditions": {
+    "blinded": "blinded",
+    "charmed": "charmed",
+    "deafened": "deafened",
+    "frightened": "frightened",
+    "grappled": "grappled",
+    "incapacitated": "incapacitated",
+    "paralyzed": "paralyzed",
+    "poisoned": "poisoned",
+    "prone": "knocked prone",
+    "restrained": "restrained",
+    "stunned": "stunned"
+  },
+  "control": "Each creature it targets must succeed on a DC {dc} {save} saving throw or be {condition} until {expiry}.",
+  "resistance_name": "Legendary Resistance ({uses}/Day)",
+  "resistance": "{uses} times per day, if the creature fails a saving throw, it can choose to succeed instead.",
+  "advance": {
+    "name": "Advance",
+    "description": "The creature moves up to half its speed without provoking opportunity attacks.",
+    "summary": "Moves up to half its speed."
+  },
+  "pounce": {
+    "name": "Lunge",
+    "description": "The creature moves up to half its speed without provoking opportunity attacks and makes one {attack} attack. It can't take this option again until the start of its next turn.",
+    "summary": "Moves up to half its speed and makes one {attack} attack."
+  },
+  "control_option": {
+    "names": {
+      "frightened": "Terrify",
+      "charmed": "Beguile",
+      "stunned": "Stagger",
+      "paralyzed": "Hold",
+      "incapacitated": "Daze",
+      "prone": "Topple",
+      "restrained": "Bind",
+      "grappled": "Seize",
+      "poisoned": "Sicken",
+      "blinded": "Blind",
+      "deafened": "Deafen",
+      "other": "Hex"
+    },
+    "description": "The creature uses {control}. It can't take this option again until the start of its next turn.",
+    "summary": "Uses {control}."
+  },
+  "area_option": {
+    "description": "{flavor} Each creature within 10 feet of it must make a DC {dc} Dexterity saving throw. On a failure it takes {damage} {type} damage and is pushed 10 feet away from the creature, on a success half as much and isn't pushed. It can't take this option again until the start of its next turn.",
+    "push": "{flavor} Each creature within 10 feet of it must succeed on a DC {dc} Strength saving throw or be pushed 10 feet away from the creature. It can't take this option again until the start of its next turn.",
+    "themes": {
+      "any": {
+        "name": "Shockwave",
+        "type": "force",
+        "flavor": "The creature slams the ground."
+      },
+      "beast": {
+        "name": "Thrash",
+        "type": "bludgeoning",
+        "flavor": "The creature thrashes wildly."
+      },
+      "monstrosity": {
+        "name": "Thrash",
+        "type": "bludgeoning",
+        "flavor": "The creature lashes out in every direction."
+      },
+      "undead": {
+        "name": "Death Chill",
+        "type": "necrotic",
+        "flavor": "A wave of grave cold rolls off the creature."
+      },
+      "aberration": {
+        "name": "Psychic Pulse",
+        "type": "psychic",
+        "flavor": "The creature's mind lashes outward."
+      },
+      "humanoid": {
+        "name": "Sweeping Blow",
+        "type": "bludgeoning",
+        "flavor": "The creature swings in a wide arc."
+      },
+      "elemental": {
+        "name": "Elemental Burst",
+        "type": "lightning",
+        "flavor": "Raw elemental force bursts from the creature."
+      },
+      "fiend": {
+        "name": "Brimstone Flare",
+        "type": "fire",
+        "flavor": "Brimstone erupts around the creature."
+      },
+      "fey": {
+        "name": "Bramble Burst",
+        "type": "piercing",
+        "flavor": "Thorny brambles burst from the ground around the creature."
+      },
+      "construct": {
+        "name": "Shock Pulse",
+        "type": "lightning",
+        "flavor": "The creature releases a crackling pulse."
+      },
+      "dragon": {
+        "name": "Wing Attack",
+        "type": "bludgeoning",
+        "flavor": "The creature beats its wings."
+      }
+    },
+    "summary": "{flavor} Creatures within 10 feet take {type} damage and are pushed back.",
+    "push_summary": "{flavor} Creatures within 10 feet are pushed back."
+  },
+  "expiry": {
+    "target-next-end": "the end of its next turn",
+    "source-next-start": "the start of the creature's next turn",
+    "source-next-end": "the end of the creature's next turn",
+    "target-next-start": "the start of its next turn"
+  }
+}

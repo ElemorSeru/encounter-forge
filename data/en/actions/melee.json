@@ -342,7 +342,9 @@
       "condition": "grappled",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": false,
+      "expires": "manual"
     }
   },
   {
@@ -492,7 +494,9 @@
       "condition": "prone",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "manual"
     }
   },
   {
@@ -500,7 +504,7 @@
     "name": "Numbing Touch",
     "action_type": "mwak",
     "range": 5,
-    "description": "A freezing grasp that steals warmth and slows the body. On a hit, the target\u0027s speed is reduced by 10 feet until the start of its next turn.",
+    "description": "A freezing grasp that steals warmth and slows the body. On a hit, the target's speed is reduced by 10 feet until the start of its next turn.",
     "damage_fallback": [
       "1d8",
       "cold"
@@ -546,7 +550,7 @@
     "name": "Ember Strike",
     "action_type": "mwak",
     "range": 5,
-    "description": "The creature\u0027s limb burns with inner fire. On a hit, the target catches alight and takes 1d6 fire damage at the start of its next turn unless it uses an action to douse the flames.",
+    "description": "The creature's limb burns with inner fire. On a hit, the target catches alight and takes 1d6 fire damage at the start of its next turn unless it uses an action to douse the flames.",
     "damage_fallback": [
       "1d8",
       "fire"
@@ -688,7 +692,9 @@
       "condition": "charmed",
       "save_stat": "wis",
       "dc_stat": "cha",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -696,7 +702,7 @@
     "name": "Acid Lash",
     "action_type": "mwak",
     "range": 5,
-    "description": "A strike that leaves a corrosive residue. On a hit, the target\u0027s AC is reduced by 1 until it cleans the acid off (requires an action). This penalty can stack up to three times.",
+    "description": "A strike that leaves a corrosive residue. On a hit, the target's AC is reduced by 1 until it cleans the acid off (requires an action). This penalty can stack up to three times.",
     "damage_fallback": [
       "1d6",
       "acid"
@@ -791,7 +797,9 @@
       "condition": "prone",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "manual"
     }
   },
   {
@@ -894,7 +902,9 @@
       "condition": "deafened",
       "save_stat": "con",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -902,7 +912,7 @@
     "name": "Searing Strike",
     "action_type": "mwak",
     "range": 5,
-    "description": "The creature\u0027s blow burns with holy or infernal light. On a hit, the target must succeed on a DC {dc} Constitution saving throw or be blinded until the start of its next turn.",
+    "description": "The creature's blow burns with holy or infernal light. On a hit, the target must succeed on a DC {dc} Constitution saving throw or be blinded until the start of its next turn.",
     "damage_fallback": [
       "1d8",
       "radiant"
@@ -948,7 +958,9 @@
       "condition": "blinded",
       "save_stat": "con",
       "dc_stat": "con",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1001,7 +1013,9 @@
       "condition": "grappled",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": false,
+      "expires": "manual"
     }
   },
   {
@@ -1054,7 +1068,9 @@
       "condition": "frightened",
       "save_stat": "wis",
       "dc_stat": "cha",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -1106,7 +1122,9 @@
       "condition": "poisoned",
       "save_stat": "con",
       "dc_stat": "dex",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1160,7 +1178,9 @@
       "condition": "restrained",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1212,7 +1232,9 @@
       "condition": "frightened",
       "save_stat": "wis",
       "dc_stat": "cha",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -1265,7 +1287,9 @@
       "condition": "frightened",
       "save_stat": "wis",
       "dc_stat": "cha",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1317,7 +1341,9 @@
       "condition": "frightened",
       "save_stat": "wis",
       "dc_stat": "int",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -1369,7 +1395,9 @@
       "condition": "stunned",
       "save_stat": "int",
       "dc_stat": "int",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -1423,7 +1451,9 @@
       "condition": "restrained",
       "save_stat": "str",
       "dc_stat": "con",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -1475,7 +1505,9 @@
       "condition": "grappled",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": false,
+      "expires": "manual"
     }
   },
   {
@@ -1527,7 +1559,9 @@
       "condition": "prone",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "manual"
     }
   },
   {
@@ -1581,7 +1615,9 @@
       "condition": "restrained",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1635,7 +1671,9 @@
       "condition": "poisoned",
       "save_stat": "con",
       "dc_stat": "con",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1643,7 +1681,7 @@
     "name": "Pounce",
     "action_type": "mwak",
     "range": 5,
-    "description": "The creature leaps onto its prey with startling speed. If this creature moved at least 15 feet straight toward the target before this attack, the target must succeed on a DC {dc} Strength saving throw or be knocked prone.",
+    "description": "The creature leaps onto its prey with startling speed. On a hit, if this creature moved at least 15 feet straight toward the target before this attack, the target must succeed on a DC {dc} Strength saving throw or be knocked prone.",
     "damage_fallback": [
       "1d6",
       "slashing"
@@ -1690,7 +1728,9 @@
       "condition": "prone",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "manual"
     }
   },
   {
@@ -1744,7 +1784,9 @@
       "condition": "poisoned",
       "save_stat": "con",
       "dc_stat": "con",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1797,7 +1839,9 @@
       "condition": "restrained",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1849,7 +1893,9 @@
       "condition": "stunned",
       "save_stat": "con",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -1904,7 +1950,9 @@
       "condition": "prone",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "manual"
     }
   },
   {
@@ -1912,7 +1960,7 @@
     "name": "Enchanted Strike",
     "action_type": "mwak",
     "range": 5,
-    "description": "A blow woven with compulsive magic that bends the target\u0027s will. On a hit, the target must succeed on a DC {dc} Wisdom saving throw or be charmed until the end of its next turn.",
+    "description": "A blow woven with compulsive magic that bends the target's will. On a hit, the target must succeed on a DC {dc} Wisdom saving throw or be charmed until the end of its next turn.",
     "damage_fallback": [
       "1d6",
       "force"
@@ -1958,7 +2006,9 @@
       "condition": "charmed",
       "save_stat": "wis",
       "dc_stat": "cha",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -1966,7 +2016,7 @@
     "name": "Sand Scour",
     "action_type": "mwak",
     "range": 5,
-    "description": "The creature drives a gale of grit and shards into the target\u0027s face. On a hit, the target must succeed on a DC {dc} Constitution saving throw or be blinded until the start of its next turn.",
+    "description": "The creature drives a gale of grit and shards into the target's face. On a hit, the target must succeed on a DC {dc} Constitution saving throw or be blinded until the start of its next turn.",
     "damage_fallback": [
       "1d6",
       "slashing"
@@ -2011,7 +2061,9 @@
       "condition": "blinded",
       "save_stat": "con",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -2204,7 +2256,7 @@
   },
   {
     "id": "executioner_strike",
-    "name": "Executioner\u0027s Strike",
+    "name": "Executioner's Strike",
     "action_type": "mwak",
     "range": 5,
     "description": "A deliberate, powerful downward blow aimed at an exposed neck or joint, dealing heavy damage.",
@@ -2353,7 +2405,7 @@
     "name": "Draining Grasp",
     "action_type": "mwak",
     "range": 5,
-    "description": "A touch that siphons vitality directly. On a hit, the creature regains hit points equal to half the damage dealt, and the target\u0027s hit point maximum is reduced by that amount until it finishes a long rest.",
+    "description": "A touch that siphons vitality directly. On a hit, the creature regains hit points equal to half the damage dealt, and the target's hit point maximum is reduced by that amount until it finishes a long rest.",
     "damage_fallback": [
       "1d8",
       "necrotic"
@@ -2401,7 +2453,7 @@
     "name": "Withering Touch",
     "action_type": "mwak",
     "range": 5,
-    "description": "A draining caress that saps the target\u0027s mobility. On a hit, the target\u0027s speed is reduced by 15 feet until the end of its next turn.",
+    "description": "A draining caress that saps the target's mobility. On a hit, the target's speed is reduced by 15 feet until the end of its next turn.",
     "damage_fallback": [
       "1d6",
       "necrotic"
@@ -2496,7 +2548,7 @@
     "name": "Tail Spike",
     "action_type": "mwak",
     "range": 10,
-    "description": "The creature whips its tail in a powerful piercing lunge, impaling targets beyond arm\u0027s reach.",
+    "description": "The creature whips its tail in a powerful piercing lunge, impaling targets beyond arm's reach.",
     "damage_fallback": [
       "1d8",
       "piercing"
@@ -2545,7 +2597,7 @@
     "name": "Corruption Touch",
     "action_type": "mwak",
     "range": 5,
-    "description": "A touch that poisons the target\u0027s capacity for healing. On a hit, until the end of the target\u0027s next turn, it cannot regain hit points.",
+    "description": "A touch that poisons the target's capacity for healing. On a hit, until the end of the target's next turn, it cannot regain hit points.",
     "damage_fallback": [
       "1d8",
       "necrotic"
@@ -2592,7 +2644,7 @@
     "name": "Dissolving Touch",
     "action_type": "mwak",
     "range": 5,
-    "description": "A corrosive appendage eats away at armor and flesh alike. On a hit, the target\u0027s AC is reduced by 1 until the end of its next turn (maximum -3).",
+    "description": "A corrosive appendage eats away at armor and flesh alike. On a hit, the target's AC is reduced by 1 until the end of its next turn (maximum -3).",
     "damage_fallback": [
       "1d6",
       "acid"
@@ -3161,7 +3213,7 @@
     "name": "Battering Rush",
     "action_type": "mwak",
     "range": 5,
-    "description": "The creature charges forward with full body weight, slamming into the target. On a hit, the target is pushed 10 feet in a direction of this creature\u0027s choice.",
+    "description": "The creature charges forward with full body weight, slamming into the target. On a hit, the target is pushed 10 feet in a direction of this creature's choice.",
     "damage_fallback": [
       "1d8",
       "bludgeoning"
@@ -3202,5 +3254,1050 @@
     "tags": [
       "any"
     ]
+  },
+  {
+    "id": "repelling_touch",
+    "name": "Repelling Touch",
+    "action_type": "msak",
+    "range": 5,
+    "description": "An open palm releases a burst of raw magic. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "force"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "force"
+      ],
+      "tier2": [
+        "2d6",
+        "force"
+      ],
+      "tier3": [
+        "3d6",
+        "force"
+      ],
+      "tier4": [
+        "4d6",
+        "force"
+      ],
+      "tier5": [
+        "5d6",
+        "force"
+      ],
+      "tier6": [
+        "6d6",
+        "force"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "leader",
+      "artillery"
+    ],
+    "tags": [
+      "any"
+    ],
+    "push": 10
+  },
+  {
+    "id": "primal_rebuke",
+    "name": "Primal Rebuke",
+    "action_type": "msak",
+    "range": 5,
+    "description": "A touch that lets loose a roar of primal force. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "thunder"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "thunder"
+      ],
+      "tier2": [
+        "2d6",
+        "thunder"
+      ],
+      "tier3": [
+        "3d6",
+        "thunder"
+      ],
+      "tier4": [
+        "4d6",
+        "thunder"
+      ],
+      "tier5": [
+        "5d6",
+        "thunder"
+      ],
+      "tier6": [
+        "6d6",
+        "thunder"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "leader",
+      "artillery"
+    ],
+    "tags": [
+      "beast"
+    ],
+    "push": 10
+  },
+  {
+    "id": "grave_rebuke",
+    "name": "Grave Rebuke",
+    "action_type": "msak",
+    "range": 5,
+    "description": "A touch of grave cold that hurls the living away. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "necrotic"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "necrotic"
+      ],
+      "tier2": [
+        "2d6",
+        "necrotic"
+      ],
+      "tier3": [
+        "3d6",
+        "necrotic"
+      ],
+      "tier4": [
+        "4d6",
+        "necrotic"
+      ],
+      "tier5": [
+        "5d6",
+        "necrotic"
+      ],
+      "tier6": [
+        "6d6",
+        "necrotic"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "leader",
+      "artillery"
+    ],
+    "tags": [
+      "undead"
+    ],
+    "push": 10
+  },
+  {
+    "id": "warping_touch",
+    "name": "Warping Touch",
+    "action_type": "msak",
+    "range": 5,
+    "description": "A touch that bends the space between the creature and its target. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "force"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "force"
+      ],
+      "tier2": [
+        "2d6",
+        "force"
+      ],
+      "tier3": [
+        "3d6",
+        "force"
+      ],
+      "tier4": [
+        "4d6",
+        "force"
+      ],
+      "tier5": [
+        "5d6",
+        "force"
+      ],
+      "tier6": [
+        "6d6",
+        "force"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "leader",
+      "artillery"
+    ],
+    "tags": [
+      "aberration"
+    ],
+    "push": 10
+  },
+  {
+    "id": "arcane_rebuff",
+    "name": "Arcane Rebuff",
+    "action_type": "msak",
+    "range": 5,
+    "description": "An open hand and a spoken word throw the target back. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "force"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "force"
+      ],
+      "tier2": [
+        "2d6",
+        "force"
+      ],
+      "tier3": [
+        "3d6",
+        "force"
+      ],
+      "tier4": [
+        "4d6",
+        "force"
+      ],
+      "tier5": [
+        "5d6",
+        "force"
+      ],
+      "tier6": [
+        "6d6",
+        "force"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "leader",
+      "artillery"
+    ],
+    "tags": [
+      "humanoid"
+    ],
+    "push": 10
+  },
+  {
+    "id": "gale_palm",
+    "name": "Gale Palm",
+    "action_type": "msak",
+    "range": 5,
+    "description": "A palm strike that releases a blast of pent-up wind. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "thunder"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "thunder"
+      ],
+      "tier2": [
+        "2d6",
+        "thunder"
+      ],
+      "tier3": [
+        "3d6",
+        "thunder"
+      ],
+      "tier4": [
+        "4d6",
+        "thunder"
+      ],
+      "tier5": [
+        "5d6",
+        "thunder"
+      ],
+      "tier6": [
+        "6d6",
+        "thunder"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "leader",
+      "artillery"
+    ],
+    "tags": [
+      "elemental"
+    ],
+    "push": 10
+  },
+  {
+    "id": "hellfire_rebuke",
+    "name": "Hellfire Rebuke",
+    "action_type": "msak",
+    "range": 5,
+    "description": "A touch that bursts into infernal flame and blasts the target away. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "fire"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "fire"
+      ],
+      "tier2": [
+        "2d6",
+        "fire"
+      ],
+      "tier3": [
+        "3d6",
+        "fire"
+      ],
+      "tier4": [
+        "4d6",
+        "fire"
+      ],
+      "tier5": [
+        "5d6",
+        "fire"
+      ],
+      "tier6": [
+        "6d6",
+        "fire"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "leader",
+      "artillery"
+    ],
+    "tags": [
+      "fiend"
+    ],
+    "push": 10
+  },
+  {
+    "id": "gossamer_burst",
+    "name": "Gossamer Burst",
+    "action_type": "msak",
+    "range": 5,
+    "description": "A touch that breaks into blinding fey light and flings the target back. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "radiant"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "radiant"
+      ],
+      "tier2": [
+        "2d6",
+        "radiant"
+      ],
+      "tier3": [
+        "3d6",
+        "radiant"
+      ],
+      "tier4": [
+        "4d6",
+        "radiant"
+      ],
+      "tier5": [
+        "5d6",
+        "radiant"
+      ],
+      "tier6": [
+        "6d6",
+        "radiant"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "leader",
+      "artillery"
+    ],
+    "tags": [
+      "fey"
+    ],
+    "push": 10
+  },
+  {
+    "id": "repulsor_pulse",
+    "name": "Repulsor Pulse",
+    "action_type": "msak",
+    "range": 5,
+    "description": "A contact plate discharges and drives the target back. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "force"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "force"
+      ],
+      "tier2": [
+        "2d6",
+        "force"
+      ],
+      "tier3": [
+        "3d6",
+        "force"
+      ],
+      "tier4": [
+        "4d6",
+        "force"
+      ],
+      "tier5": [
+        "5d6",
+        "force"
+      ],
+      "tier6": [
+        "6d6",
+        "force"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "leader",
+      "artillery"
+    ],
+    "tags": [
+      "construct"
+    ],
+    "push": 10
+  },
+  {
+    "id": "draconic_rebuke",
+    "name": "Draconic Rebuke",
+    "action_type": "msak",
+    "range": 5,
+    "description": "A touch charged with a dragon's fury that throws the target back. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "thunder"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "thunder"
+      ],
+      "tier2": [
+        "2d6",
+        "thunder"
+      ],
+      "tier3": [
+        "3d6",
+        "thunder"
+      ],
+      "tier4": [
+        "4d6",
+        "thunder"
+      ],
+      "tier5": [
+        "5d6",
+        "thunder"
+      ],
+      "tier6": [
+        "6d6",
+        "thunder"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "leader",
+      "artillery"
+    ],
+    "tags": [
+      "dragon"
+    ],
+    "push": 10
+  },
+  {
+    "id": "feral_rebuke",
+    "name": "Feral Rebuke",
+    "action_type": "msak",
+    "range": 5,
+    "description": "A touch that unleashes a wave of raw, feral force. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "force"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "force"
+      ],
+      "tier2": [
+        "2d6",
+        "force"
+      ],
+      "tier3": [
+        "3d6",
+        "force"
+      ],
+      "tier4": [
+        "4d6",
+        "force"
+      ],
+      "tier5": [
+        "5d6",
+        "force"
+      ],
+      "tier6": [
+        "6d6",
+        "force"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "leader",
+      "artillery"
+    ],
+    "tags": [
+      "monstrosity"
+    ],
+    "push": 10
+  },
+  {
+    "id": "shoving_strike",
+    "name": "Shoving Strike",
+    "action_type": "mwak",
+    "range": 5,
+    "uses_dex": true,
+    "description": "A hard shove with a shoulder, a limb or the haft of a weapon. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "2d8",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "3d8",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "4d8",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "5d8",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery"
+    ],
+    "tags": [
+      "any"
+    ],
+    "push": 10
+  },
+  {
+    "id": "hind_kick",
+    "name": "Hind Kick",
+    "action_type": "mwak",
+    "range": 5,
+    "uses_dex": true,
+    "description": "A two-legged kick that launches the target back. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "2d8",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "3d8",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "4d8",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "5d8",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery"
+    ],
+    "tags": [
+      "beast"
+    ],
+    "push": 10
+  },
+  {
+    "id": "rattling_shove",
+    "name": "Rattling Shove",
+    "action_type": "mwak",
+    "range": 5,
+    "uses_dex": true,
+    "description": "A stiff, heavy shove with dead weight behind it. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "2d8",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "3d8",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "4d8",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "5d8",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery"
+    ],
+    "tags": [
+      "undead"
+    ],
+    "push": 10
+  },
+  {
+    "id": "flailing_shove",
+    "name": "Flailing Shove",
+    "action_type": "mwak",
+    "range": 5,
+    "uses_dex": true,
+    "description": "A mass of limbs whips out and heaves the target away. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "2d8",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "3d8",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "4d8",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "5d8",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery"
+    ],
+    "tags": [
+      "aberration"
+    ],
+    "push": 10
+  },
+  {
+    "id": "driving_kick",
+    "name": "Driving Kick",
+    "action_type": "mwak",
+    "range": 5,
+    "uses_dex": true,
+    "description": "A boot planted square in the chest to make room. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "2d8",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "3d8",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "4d8",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "5d8",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery"
+    ],
+    "tags": [
+      "humanoid"
+    ],
+    "push": 10
+  },
+  {
+    "id": "buffeting_slam",
+    "name": "Buffeting Slam",
+    "action_type": "mwak",
+    "range": 5,
+    "uses_dex": true,
+    "description": "A surge of the creature's own substance knocks the target back. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "2d8",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "3d8",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "4d8",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "5d8",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery"
+    ],
+    "tags": [
+      "elemental"
+    ],
+    "push": 10
+  },
+  {
+    "id": "cloven_kick",
+    "name": "Cloven Kick",
+    "action_type": "mwak",
+    "range": 5,
+    "uses_dex": true,
+    "description": "A vicious kick from a cloven hoof. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "2d8",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "3d8",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "4d8",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "5d8",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery"
+    ],
+    "tags": [
+      "fiend"
+    ],
+    "push": 10
+  },
+  {
+    "id": "springheel_kick",
+    "name": "Springheel Kick",
+    "action_type": "mwak",
+    "range": 5,
+    "uses_dex": true,
+    "description": "A light, quick kick that sends the target stumbling back. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "2d8",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "3d8",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "4d8",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "5d8",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery"
+    ],
+    "tags": [
+      "fey"
+    ],
+    "push": 10
+  },
+  {
+    "id": "recoil_ram",
+    "name": "Recoil Ram",
+    "action_type": "mwak",
+    "range": 5,
+    "uses_dex": true,
+    "description": "A piston or brace snaps forward and rams the target away. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "2d8",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "3d8",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "4d8",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "5d8",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery"
+    ],
+    "tags": [
+      "construct"
+    ],
+    "push": 10
+  },
+  {
+    "id": "tail_flick",
+    "name": "Tail Flick",
+    "action_type": "mwak",
+    "range": 5,
+    "uses_dex": true,
+    "description": "A sharp flick of the tail that bats the target away. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "2d8",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "3d8",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "4d8",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "5d8",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery"
+    ],
+    "tags": [
+      "dragon"
+    ],
+    "push": 10
+  },
+  {
+    "id": "head_butt",
+    "name": "Head Butt",
+    "action_type": "mwak",
+    "range": 5,
+    "uses_dex": true,
+    "description": "A lowered head, horns or bony crest slams into the target. On a hit, a target that is Large or smaller is pushed 10 feet straight away from the creature.",
+    "damage_fallback": [
+      "1d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "1d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "2d8",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "3d8",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "4d8",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "5d8",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery"
+    ],
+    "tags": [
+      "monstrosity"
+    ],
+    "push": 10
   }
 ]

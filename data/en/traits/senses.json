@@ -5,7 +5,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 3,
     "tags": [
@@ -19,7 +19,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -36,7 +36,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -53,7 +53,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -70,7 +70,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -88,7 +88,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -103,7 +103,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -118,7 +118,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -135,7 +135,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -152,7 +152,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -167,7 +167,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -184,7 +184,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -200,7 +200,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -217,7 +217,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -233,7 +233,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -248,7 +248,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -263,7 +263,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -278,7 +278,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -293,7 +293,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -308,7 +308,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -323,7 +323,7 @@
     "type": "feature",
     "category": "senses",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [

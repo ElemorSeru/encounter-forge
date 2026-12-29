@@ -5,7 +5,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -26,7 +26,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -49,7 +49,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -70,7 +70,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -92,7 +92,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -108,7 +108,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -126,7 +126,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -144,7 +144,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -160,7 +160,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -174,7 +174,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -191,7 +191,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -208,7 +208,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -229,7 +229,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 6,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 2,
     "weight": 1,
     "tags": [
@@ -239,7 +239,8 @@
       "fey"
     ],
     "description": "Once per day, as a reaction when the creature would be hit by an attack, it briefly skips forward in time. The attack misses, and the creature reappears at the end of its next turn in the same space or the nearest available space. It is incapacitated until it reappears.",
-    "activation_type": "reaction"
+    "activation_type": "reaction",
+    "daily_uses": 1
   },
   {
     "id": "mistform_travel",
@@ -247,7 +248,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -264,7 +265,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -280,7 +281,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -296,7 +297,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -316,7 +317,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -325,6 +326,7 @@
       "fey"
     ],
     "description": "When the creature moves at least 20 feet toward a target in a straight line and then hits with a melee attack, the attack deals an extra 1d6 damage and the target must succeed on a DC {dc} Strength saving throw or be pushed back 5 feet.",
+    "dc_stat": "str",
     "effect": {
       "speed": {
         "fly": 30
@@ -337,7 +339,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -353,7 +355,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -369,7 +371,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -384,7 +386,7 @@
     "type": "feature",
     "category": "movement",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -393,5 +395,200 @@
     ],
     "description": "On the first turn of combat, the creature's movement speed is doubled. Additionally, it does not provoke opportunity attacks for the rest of that first turn.",
     "effect": {}
+  },
+  {
+    "id": "slip_away",
+    "name": "Slip Away",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "any"
+    ],
+    "description": "As a bonus action, the creature can duck and weave out of reach, taking the Disengage action.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "closing_rush",
+    "name": "Closing Rush",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "any"
+    ],
+    "description": "As a bonus action, the creature can move up to its speed toward a hostile creature it can see.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "duck_from_sight",
+    "name": "Duck from Sight",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "any"
+    ],
+    "description": "As a bonus action, the creature can drop behind cover or into shadow, taking the Hide action.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "bounding_leap",
+    "name": "Bounding Leap",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "beast"
+    ],
+    "description": "As a bonus action, the creature can leap up to 20 feet to an unoccupied space it can see. This movement doesn't provoke opportunity attacks.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "grave_burrow",
+    "name": "Grave Burrow",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "undead"
+    ],
+    "description": "As a bonus action, the creature can sink into soil or loose earth and burrow up to 15 feet to an unoccupied space. This movement doesn't provoke opportunity attacks.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "boneless_squeeze",
+    "name": "Boneless Squeeze",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "aberration"
+    ],
+    "description": "As a bonus action, the creature can move up to 15 feet, passing through other creatures' spaces and any gap at least 1 inch wide. It can't end this movement in another creature's space, and the movement doesn't provoke opportunity attacks.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "fighting_retreat",
+    "name": "Fighting Retreat",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "humanoid"
+    ],
+    "description": "As a bonus action, the creature can move up to half its speed without provoking opportunity attacks.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "surging_flow",
+    "name": "Surging Flow",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "elemental"
+    ],
+    "description": "As a bonus action, the creature can surge up to 20 feet in a straight line. This movement doesn't provoke opportunity attacks.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "infernal_exchange",
+    "name": "Infernal Exchange",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "fiend"
+    ],
+    "description": "As a bonus action, the creature can magically swap places with a willing ally it can see within 15 feet. Neither creature provokes opportunity attacks.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "twilight_step",
+    "name": "Twilight Step",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "fey"
+    ],
+    "description": "As a bonus action, the creature can teleport up to 10 feet to an unoccupied space it can see.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "gear_surge",
+    "name": "Gear Surge",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "construct"
+    ],
+    "description": "As a bonus action, the creature can drive its legs or wheels at full power, taking the Dash action.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "wing_hop",
+    "name": "Wing Hop",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "dragon"
+    ],
+    "description": "As a bonus action, the creature can beat its wings and fly up to 20 feet to an unoccupied space it can see where it can land. This movement doesn't provoke opportunity attacks.",
+    "activation_type": "bonus"
+  },
+  {
+    "id": "predators_lunge",
+    "name": "Predator's Lunge",
+    "type": "feature",
+    "category": "movement",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 1,
+    "weight": 1,
+    "tags": [
+      "monstrosity"
+    ],
+    "description": "As a bonus action, the creature can lunge up to 20 feet toward a creature it can see. This movement doesn't provoke opportunity attacks.",
+    "activation_type": "bonus"
   }
 ]

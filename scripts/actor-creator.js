@@ -1,10 +1,20 @@
-﻿import { CR_XP_MAP, crToNumber, crToDisplay } from "./cr-engine.js";
+﻿import { getProfBonus, CR_XP_MAP, crToNumber, crToDisplay, dcStatOf, saveDC } from "./cr-engine.js";
+import { shiftValues } from "./solo-boss.js";
 import { importSpellItem, buildSpellcastingDesc } from "./spell-engine.js";
+import { calibratedDamage } from "./combat-estimator.js";
+import { spellDamageParts, spellAttackCount } from "./spell-damage.js";
+import { spellAreaTarget } from "./spell-area.js";
+import { nonmagicalAttackResistance } from "./conditional-defenses.js";
+import { zeroHPProtection } from "./hp-floor.js";
+import { mobDamageFormula } from "./minions.js";
+import { conditionDuration, hostileNameDisplay } from "./compat.js";
+import { shiftSheet, lastStandSheet } from "./boss-shifts.js";
+import {
+  VALID_DAMAGE_TYPES,
+  resolveFeatureDamage
+} from "./utils.js";
 
-export const VALID_DAMAGE_TYPES = new Set([
-  "acid", "bludgeoning", "cold", "fire", "force", "lightning",
-  "necrotic", "piercing", "poison", "psychic", "radiant", "slashing", "thunder"
-]);
+export { VALID_DAMAGE_TYPES };
 
 const DAMAGE_FOLDERS = {
   acid: ["icons/magic/acid", "icons/magic/nature"],
@@ -86,6 +96,7 @@ async function pickIconFromFolders(folderPairs, fallbackSvg) {
 }
 
 async function getActionIcon(action) {
+  if (action.img) return action.img;
   const resolved = action._resolvedDamage || action.damage_fallback;
   const damageType = resolved?.[1];
 
@@ -116,24 +127,20 @@ async function getThemeImage(theme) {
   return pickIconFromFolders([...systemPaths, ...corePaths], "icons/svg/mystery-man.svg");
 }
 
-function resolveDC(profBonus, statValue) {
-  return 8 + profBonus + Math.floor((statValue - 10) / 2);
-}
-
-function buildConditionEffect(effectDef) {
+async function buildConditionEffect(effectDef) {
   const effectId = foundry.utils.randomID();
-  const label = effectDef.condition.charAt(0).toUpperCase() + effectDef.condition.slice(1);
-  const statusEntry = CONFIG.statusEffects?.find(s => s.id === effectDef.condition);
-  const img = statusEntry?.img ?? "icons/svg/mystery-man.svg";
+  const statuses = Array.isArray(CONFIG.statusEffects) ? CONFIG.statusEffects : Object.values(CONFIG.statusEffects ?? {});
+  // fromStatusEffect throws on unknown custom status ids
+  const known = statuses.some(status => status?.id === effectDef.condition);
+  const source = known ? (await ActiveEffect.implementation.fromStatusEffect(effectDef.condition)).toObject() : {
+    name: effectDef.condition.charAt(0).toUpperCase() + effectDef.condition.slice(1),
+    img: "icons/svg/mystery-man.svg", statuses: [effectDef.condition], changes: [], flags: {}
+  };
   return {
+    ...source,
     _id: effectId,
-    name: label,
-    img,
     transfer: false,
     disabled: false,
-    statuses: [effectDef.condition],
-    changes: [],
-    flags: {},
     duration: {
       rounds: effectDef.duration === "minute" ? 10 : 1,
       turns: 0,
@@ -145,10 +152,11 @@ function buildConditionEffect(effectDef) {
   };
 }
 
-function formatDesc(text, dc, profBonus) {
+function formatDesc(text, dc, profBonus, damage = "") {
   return (text || "")
     .replace(/\{dc\}/g, dc)
-    .replace(/\{prof\}/g, profBonus);
+    .replace(/\{prof\}/g, profBonus)
+    .replace(/\{damage\}/g, damage);
 }
 
 function damageTypeSet(typeStr) {
@@ -158,16 +166,41 @@ function damageTypeSet(typeStr) {
 
 const VALID_DENOMINATIONS = new Set([2, 3, 4, 6, 8, 10, 12, 20, 100]);
 
+const ATTACK_ACTION_TYPES = new Set(["mwak", "rwak", "msak", "rsak"]);
+const RECHARGE_ON = { "5-6": "5", "5": "5", "6": "6" };
+
+function rechargeActivityData(recharge) {
+  const on = RECHARGE_ON[recharge];
+  if (!on) return null;
+  return {
+    uses: { spent: 0, max: "1", recovery: [{ period: "recharge", type: "recoverAll", formula: on }] },
+    consumption: {
+      spellSlot: true,
+      targets: [{ type: "activityUses", target: "", value: "1", scaling: { mode: "", formula: "" } }],
+      scaling: { allowed: false, max: "" }
+    }
+  };
+}
+
+function applyRecharge(activities, recharge) {
+  const data = rechargeActivityData(recharge);
+  const activity = data && Object.values(activities ?? {})[0];
+  if (activity) Object.assign(activity, data);
+  return activities;
+}
+
 const SPELL_SCHOOL_CODES = {
   abjuration: "abj", conjuration: "con", divination: "div", enchantment: "enc",
   evocation: "evo", illusion: "ill", necromancy: "nec", transmutation: "trs"
 };
 
 // dnd5e authors monster attacks as natural weapons carrying their own base damage
-function buildNaturalWeaponItem({ name, icon, desc, activities, builtEffect }) {
+function buildNaturalWeaponItem({ name, icon, desc, activities, builtEffect, addModifier = true }) {
   const activity = Object.values(activities)[0];
   const parts = activity?.damage?.parts;
-  const base = Array.isArray(parts) && parts.length ? parts.shift() : null;
+  // dnd5e always adds @mod to a weapon's base damage
+  const base = addModifier && Array.isArray(parts) && parts.length ? parts.shift() : null;
+  if (!addModifier && activity?.damage) activity.damage.includeBase = false;
 
   return {
     name,
@@ -211,6 +244,14 @@ function buildDamagePart(formula, damageType, includeModifier = false) {
   };
 }
 
+// dnd5e derives NPC proficiency from the sheet's CR
+function attackBonus(action, creatureData) {
+  const planned = creatureData.stats?.prof;
+  const drift = Number.isFinite(planned) ? planned - getProfBonus(creatureData.cr) : 0;
+  const bonus = drift - (action.hit_penalty ?? 0);
+  return bonus ? String(bonus) : "";
+}
+
 function buildAttackActivity(action, creatureData, activationType = "action", activationValue = 1, effectRefs = []) {
   const actId = foundry.utils.randomID();
   const isRanged = ["rwak", "rsak"].includes(action.action_type);
@@ -220,7 +261,8 @@ function buildAttackActivity(action, creatureData, activationType = "action", ac
   const addModifier = action.add_modifier ?? true;
 
   const resolved = action._resolvedDamage || action.damage_fallback || ["1d6", "bludgeoning"];
-  const [formula, damageType] = resolved;
+  const [perHit, damageType] = resolved;
+  const formula = creatureData.mob ? mobDamageFormula(perHit) : perHit;
 
   return {
     [actId]: {
@@ -242,7 +284,7 @@ function buildAttackActivity(action, creatureData, activationType = "action", ac
       uses: { spent: 0, max: "", recovery: [] },
       attack: {
         ability,
-        bonus: "",
+        bonus: attackBonus(action, creatureData),
         flat: false,
         critical: { threshold: null },
         type: {
@@ -262,8 +304,9 @@ function buildAttackActivity(action, creatureData, activationType = "action", ac
 function buildSaveActivity(action, dc, saveAbility = "wis", activationType = "action", activationValue = 1, effectRefs = []) {
   const actId = foundry.utils.randomID();
   const resolved = action._resolvedDamage || action.damage_fallback;
-  const [formula, damageType] = resolved || ["", ""];
-  const hasDamage = formula && formula !== "0";
+  const [formula] = resolved || ["", ""];
+  const parts = action._resolvedDamageParts || (resolved ? [resolved] : []);
+  const hasDamage = action._resolvedDamageParts ? parts.some(part => part[0] !== "0") : formula && formula !== "0";
 
   return {
     [actId]: {
@@ -272,13 +315,14 @@ function buildSaveActivity(action, dc, saveAbility = "wis", activationType = "ac
       activation: { type: activationType, value: activationValue, condition: "" },
       duration: { value: "", units: "inst", special: "" },
       range: {
-        value: action.range || 30,
-        units: "ft",
+        value: action.range_units === "self" ? null : action.range || 30,
+        units: action.range_units || "ft",
         special: ""
       },
       target: {
         affects: { count: "", type: "creature", choice: false, special: "" },
-        template: { count: "", contiguous: false, type: "", size: "", width: "", height: "", units: "" },
+        template: { count: action.area ? "1" : "", contiguous: false, type: action.area?.type || "",
+          size: String(action.area?.size ?? ""), width: "", height: "", units: action.area ? "ft" : "" },
         prompt: true
       },
       effects: effectRefs,
@@ -288,8 +332,8 @@ function buildSaveActivity(action, dc, saveAbility = "wis", activationType = "ac
         dc: { calculation: "", formula: String(dc) }
       },
       damage: {
-        onSave: "half",
-        parts: hasDamage ? [buildDamagePart(formula, damageType, false)] : []
+        onSave: action.on_save || "half",
+        parts: hasDamage ? parts.map(([damage, type]) => buildDamagePart(damage, type, false)) : []
       }
     }
   };
@@ -357,26 +401,51 @@ function buildLairActivity() {
 
 async function buildActionItem(action, creatureData) {
   const { profBonus, stats } = creatureData;
-  const dcStatKey = action.effect?.dc_stat;
-  const dcStatValue = dcStatKey ? (stats[dcStatKey] ?? Math.max(stats.wis, stats.cha)) : Math.max(stats.wis, stats.cha);
-  const dc = resolveDC(profBonus, dcStatValue);
-  const desc = formatDesc(action.description, dc, profBonus);
+  const dc = saveDC(profBonus, stats, dcStatOf(action));
+  const desc = formatDesc(action.description, dc, profBonus, (action._resolvedDamage || action.damage_fallback)?.[0]);
 
+  const activation = action.activation_type || "action";
+  const activationValue = activation === "special" ? 0 : 1;
   const isSave = action.action_type === "save";
   const isUtil = action.action_type === "util";
 
-  const builtEffect = action.effect?.condition ? buildConditionEffect(action.effect) : null;
-  const effectRefs = builtEffect ? [{ _id: builtEffect._id }] : [];
+  const builtEffect = action.effect?.condition ? await buildConditionEffect(action.effect) : null;
+  if (builtEffect && action.effect.expires) {
+    builtEffect.description = `<p>${desc}</p>`;
+    builtEffect.duration = conditionDuration(action.effect.expires);
+  }
+  const saveOnHit = ATTACK_ACTION_TYPES.has(action.action_type) && action.effect?.save_on_hit;
+  const effects = builtEffect ? [builtEffect] : [];
+  if (isSave) for (const condition of action.control?.conditions || []) {
+    const effect = await buildConditionEffect({ condition });
+    effect.description = `<p>${desc}</p>`;
+    effect.duration = conditionDuration(action.control.expires);
+    effects.push(effect);
+  }
+  const effectRefs = effects.map(effect => ({ _id: effect._id }));
 
-  const [activities, icon] = await Promise.all([
-    isSave ? buildSaveActivity(action, dc, action.effect?.save_stat || action.save_stat || "wis", "action", 1, effectRefs)
-    : !isUtil ? buildAttackActivity(action, creatureData, "action", 1, effectRefs)
-    : buildUtilityActivity(),
+  const [built, icon] = await Promise.all([
+    isSave ? buildSaveActivity(action, dc, action.effect?.save_stat || action.save_stat || "wis", activation, activationValue, effectRefs)
+    : !isUtil ? buildAttackActivity(action, creatureData, activation, activationValue, saveOnHit ? [] : effectRefs)
+    : buildUtilityActivity(activation, activationValue),
     getActionIcon(action)
   ]);
+  if (saveOnHit) {
+    const rider = buildSaveActivity({ range: action.range || 5, on_save: "none" }, dc, action.effect.save_stat, "special", 0, effectRefs);
+    const save = Object.values(rider)[0];
+    save.activation.condition = desc;
+    save.target.affects.count = "1";
+    Object.assign(built, rider);
+  }
+  const activities = applyRecharge(built, action.recharge);
+  const dailyUses = action.daily_uses;
+  if (dailyUses) for (const activity of Object.values(activities)) {
+    activity.consumption = { spellSlot: false, targets: [{ type: "itemUses", target: "", value: "1", scaling: { mode: "", formula: "" } }],
+      scaling: { allowed: false, max: "" } };
+  }
 
   if (["mwak", "rwak"].includes(action.action_type)) {
-    return buildNaturalWeaponItem({ name: action.name, icon, desc, activities, builtEffect });
+    return buildNaturalWeaponItem({ name: action.name, icon, desc, activities, builtEffect, addModifier: action.add_modifier ?? true });
   }
 
   return {
@@ -386,20 +455,35 @@ async function buildActionItem(action, creatureData) {
     system: {
       description: { value: `<p>${desc}</p>` },
       type: { value: "monster", subtype: "" },
+      ...(dailyUses ? { uses: { max: String(dailyUses), spent: 0, recovery: [{ period: "lr", type: "recoverAll", formula: "" }] } } : {}),
       activities
     },
-    effects: builtEffect ? [builtEffect] : []
+    effects
   };
 }
 
 async function buildFeatureItem(trait, creatureData) {
   const { profBonus, stats } = creatureData;
-  const dc = resolveDC(profBonus, Math.max(stats.wis, stats.cha));
-  const desc = formatDesc(trait.description, dc, profBonus);
+  const dc = saveDC(profBonus, stats, dcStatOf(trait));
+  const damage = resolveFeatureDamage(trait, creatureData);
+  trait = { ...trait, _resolvedDamage: damage };
+  const damageType = damage?.[1] || "";
+  const damageKey = `ENCOUNTERFORGE.Generated.DamageType.${damageType}`;
+  const damageLabel = game.i18n.has(damageKey) ? game.i18n.localize(damageKey) : damageType;
+  const desc = formatDesc(trait.description, dc, profBonus, damage?.[0]).replace(/\{damageType\}/g, damageLabel);
   const icon = await getTraitIcon(trait);
+  const resistance = nonmagicalAttackResistance(trait.effect);
+  const preventZeroHP = zeroHPProtection(trait.effect);
+  const lands = trait.control?.condition ? trait.control : trait.effect?.condition ? trait.effect : null;
+  const landed = lands ? await buildConditionEffect(lands) : null;
+  if (landed) {
+    landed.description = `<p>${desc}</p>`;
+    if (lands.expires) landed.duration = conditionDuration(lands.expires);
+  }
 
   const legType = trait.legendary_type;
   const legCost = trait.legendary_cost ?? 1;
+  const dailyUses = trait.daily_uses;
   const isAttack = ["mwak", "rwak", "msak", "rsak"].includes(trait.action_type);
   const isSave = trait.action_type === "save";
 
@@ -407,24 +491,44 @@ async function buildFeatureItem(trait, creatureData) {
   let activationValue = 1;
   if (legType === "action") { activationType = "legendary"; activationValue = legCost; }
   else if (legType === "lair") { activationType = "lair"; }
+  else if (legType === "resistance" || (dailyUses && trait.activation_type === "")) { activationType = ""; activationValue = null; }
   else if (trait.activation_type) { activationType = trait.activation_type; }
 
   let activities;
   if (isAttack) {
     activities = buildAttackActivity(trait, creatureData, activationType, activationValue);
   } else if (isSave) {
-    activities = buildSaveActivity(trait, dc, trait.save_stat || "wis", activationType, activationValue);
-  } else if (legType === "action" || legType === "lair" || trait.activation_type) {
+    activities = buildSaveActivity(trait, dc, trait.save_stat || "wis", activationType, activationValue, landed ? [{ _id: landed._id }] : []);
+  } else if (legType === "action" || legType === "lair" || legType === "resistance" || trait.activation_type || dailyUses) {
     activities = buildUtilityActivity(activationType, activationValue);
+  }
+
+  if (dailyUses || legType === "resistance") {
+    for (const activity of Object.values(activities)) {
+      activity.consumption = { spellSlot: false, targets: [{
+        type: legType === "resistance" ? "attribute" : "itemUses",
+        target: legType === "resistance" ? "resources.legres.value" : "",
+        value: "1", scaling: { mode: "", formula: "" }
+      }], scaling: { allowed: false, max: "" } };
+    }
   }
 
   return {
     name: trait.name,
     type: "feat",
     img: icon,
+    ...(resistance.length || preventZeroHP.length || landed ? { effects: [...(resistance.length || preventZeroHP.length ? [{
+      _id: foundry.utils.randomID(), name: trait.name, img: icon, transfer: true, disabled: false, changes: [],
+      flags: { "encounter-forge": {
+        ...(resistance.length ? { nonmagicalAttackResistance: resistance } : {}),
+        ...(preventZeroHP.length ? { preventZeroHP } : {})
+      } }
+    }] : []), ...(landed ? [landed] : [])] } : {}),
     system: {
       description: { value: `<p>${desc}</p>` },
       type: { value: "monster", subtype: "" },
+      ...(dailyUses && legType !== "resistance" ? { uses: { max: String(dailyUses), spent: 0,
+        recovery: [{ period: "lr", type: "recoverAll", formula: "" }] } } : {}),
       ...(activities ? { activities } : {})
     }
   };
@@ -467,36 +571,90 @@ function remapIds(value, ids) {
   return value;
 }
 
+function multiattackText(actions, close) {
+  const attacks = actions.filter(a => ATTACK_ACTION_TYPES.has(a.action_type) && !RECHARGE_ON[a.recharge]);
+  const swaps = actions.filter(a => a.action_type === "util" && attacks.length);
+  const others = actions.filter(a => !attacks.includes(a) && !swaps.includes(a));
+  const locale = game.i18n.lang === "cn" ? "zh-CN" : game.i18n.lang;
+  const list = new Intl.ListFormat(locale, { style: "long", type: "conjunction" });
+  const names = actions => list.format(actions.map(a => a.name));
+  const lines = [];
+  if (attacks.length) lines.push(game.i18n.format("ENCOUNTERFORGE.Generated.MultiattackDesc", { actions: names(attacks) }));
+  if (others.length) lines.push(game.i18n.format(attacks.length ? "ENCOUNTERFORGE.Generated.MultiattackAlso" : "ENCOUNTERFORGE.Generated.MultiattackUses", { actions: names(others) }));
+  if (swaps.length) lines.push(game.i18n.format("ENCOUNTERFORGE.Generated.MultiattackInstead", { actions: names(swaps) }));
+  const ranged = close && attacks.find(a => ["rwak", "rsak"].includes(a.action_type));
+  if (ranged) lines.push(game.i18n.format("ENCOUNTERFORGE.Generated.MultiattackReplace", { close: close.name, ranged: ranged.name }));
+  return lines.join(" ");
+}
+
+function bossMultiattackText(creatureData) {
+  const boss = creatureData.boss, all = [...creatureData.actions, ...(creatureData.closeAction ? [creatureData.closeAction] : [])];
+  const named = id => all.find(action => action.id === id)?.name;
+  const attacks = boss.attackIds.map(named).filter(Boolean);
+  const count = ["One", "Two", "Three"][Math.min(3, Math.max(1, boss.attacks)) - 1];
+  const lines = [game.i18n.format(`ENCOUNTERFORGE.Generated.BossAttacks${count}${attacks.length > 1 ? "Mixed" : ""}`, { first: attacks[0], second: attacks[1] })];
+  const control = named(boss.controlId), signature = named(boss.signatureId);
+  if (control && boss.kit.swap) lines.push(game.i18n.format(boss.kit.swap > 1 ? "ENCOUNTERFORGE.Generated.BossSwapTwo" : "ENCOUNTERFORGE.Generated.BossSwapOne", { control }));
+  if (signature) lines.push(game.i18n.format("ENCOUNTERFORGE.Generated.BossSignature", { signature }));
+  return lines.join(" ");
+}
+
 function applyResolvedDamageToClone(itemData, resolvedDamage) {
   if (!resolvedDamage) return;
   const [formula, damageType] = resolvedDamage;
-  const activities = itemData.system?.activities;
-  if (!activities) return;
+  const found = calibratedDamage(itemData);
+  if (!found) return;
+  if (found.base) {
+    const base = itemData.system.damage.base;
+    const types = damageTypeSet(damageType);
+    itemData.system.damage.base = { ...base, ...buildDamagePart(formula, damageType, false), types: types.length ? types : (base.types ?? []) };
+    return;
+  }
+  found.activity.damage.parts[0] = buildDamagePart(formula, damageType, found.activity.type === "attack");
+}
 
-  for (const activity of Object.values(activities)) {
-    const parts = activity.damage?.parts;
-    if (!parts?.length) continue;
-    const includeModifier = activity.type === "attack";
-    parts[0] = buildDamagePart(formula, damageType, includeModifier);
-    break;
+function correctCloneAttacks(clone, source, creatureData) {
+  const bonus = attackBonus(source, creatureData);
+  for (const activity of bonus ? Object.values(clone.system?.activities ?? {}) : []) {
+    if (activity.type !== "attack" || activity.attack?.flat) continue;
+    activity.attack = { ...activity.attack, bonus: [activity.attack?.bonus, bonus].filter(Boolean).join(" + ") };
   }
 }
 
-function buildActionItemFromClone(action) {
+function buildActionItemFromClone(action, creatureData) {
   const clone = regenerateClonedItemIds(action._fullClone);
   applyResolvedDamageToClone(clone, action._resolvedDamage);
+  correctCloneAttacks(clone, action, creatureData);
+  if (action.name) clone.name = action.name;
+  const first = Object.values(clone.system?.activities ?? {})[0];
+  if (first && !first.uses?.max) applyRecharge(clone.system.activities, action.recharge);
   return clone;
 }
 
-function buildFeatureItemFromClone(trait) {
-  return regenerateClonedItemIds(trait._fullClone);
+function buildFeatureItemFromClone(trait, creatureData) {
+  const clone = regenerateClonedItemIds(trait._fullClone);
+  correctCloneAttacks(clone, trait, creatureData);
+  return clone;
 }
 
 async function buildSyntheticSpellItem(spell, creatureData) {
   const { profBonus, stats, spellInfo } = creatureData;
   const { spellDC } = spellInfo;
   const fb = spell.fallback || { type: "util" };
-  const [formula, damageType] = fb.damage || ["0", "force"];
+  const parts = spellDamageParts(spell);
+  const attacks = spellAttackCount(spell, creatureData);
+  const areaTarget = spellAreaTarget(spell);
+  const [formula, damageType] = parts[0] || ["0", "force"];
+  const damageKey = `ENCOUNTERFORGE.Generated.DamageType.${damageType}`;
+  const damageLabel = game.i18n.has(damageKey) ? game.i18n.localize(damageKey) : damageType;
+  const damageName = type => {
+    const key = `ENCOUNTERFORGE.Generated.DamageType.${type}`;
+    return game.i18n.has(key) ? game.i18n.localize(key) : type;
+  };
+  const descriptionFormula = parts.length > 1 ? parts.map(([roll, type], index) =>
+    index === parts.length - 1 ? roll : `${roll} ${damageName(type)}`).join(" + ") : formula;
+  const descriptionType = parts.length > 1 ? damageName(parts.at(-1)[1]) : damageLabel;
+  const descriptionDamage = parts.map(([roll, type]) => `${roll} ${type}`).join(" + ");
   const saveAbility = fb.save_stat || "wis";
   const isAtWill = !!spell.cantrip;
   const usageLabel = game.i18n.localize(isAtWill ? "ENCOUNTERFORGE.Generated.UsageAtWill" : "ENCOUNTERFORGE.Generated.UsageOncePerDay");
@@ -513,35 +671,61 @@ async function buildSyntheticSpellItem(spell, creatureData) {
   let activities;
   let descBody;
 
-  if (fb.type === "attack" && formula !== "0") {
+  if (fb.type === "attack") {
     const attackType = fb.melee ? "msak" : "rsak";
-    const attackRange = fb.melee ? 5 : 60;
+    const attackRange = fb.range ?? (fb.melee ? 5 : 60);
     const defaultDesc = game.i18n.format(
       fb.melee ? "ENCOUNTERFORGE.Generated.MeleeSpellAttackDesc" : "ENCOUNTERFORGE.Generated.RangedSpellAttackDesc",
-      { formula, damageType }
+      { formula, damageType: damageLabel }
     );
     activities = buildAttackActivity(
       { action_type: attackType, uses_dex: !fb.melee, range: attackRange, range_long: null,
         attack_ability: "spellcasting", add_modifier: fb.add_modifier === true,
         _resolvedDamage: [formula, damageType], damage_fallback: [formula, damageType] },
-      creatureData
+      creatureData, fb.activation_type || "action"
     );
     descBody = fb.description
       ? fb.description.replace("{damage}", `${formula} ${damageType}`)
       : defaultDesc;
+    if (fb.attacks !== undefined) {
+      const instruction = game.i18n.format("ENCOUNTERFORGE.Generated.SpellAttacks", { count: attacks });
+      descBody += " " + instruction;
+      const activity = Object.values(activities)[0];
+      activity.description = { chatFlavor: instruction };
+      activity.target.override = true;
+      activity.target.affects.type = fb.target_type;
+    }
   } else if (fb.type === "save") {
+    const onSave = fb.on_save || (isAtWill ? "none" : "half");
     // saves with no damage still need a DC button on the sheet
     activities = buildSaveActivity(
-      { _resolvedDamage: formula !== "0" ? [formula, damageType] : null, range: 30 },
+      { _resolvedDamage: formula !== "0" ? [formula, damageType] : null,
+        ...(fb.damage_parts ? { _resolvedDamageParts: parts } : {}), range: fb.range ?? 30, on_save: onSave },
       spellDC,
-      saveAbility
+      saveAbility, fb.activation_type || "action"
     );
     const abilityLabel = game.i18n.localize(ABILITY_KEYS[saveAbility] ?? "ENCOUNTERFORGE.Generated.Ability.Wis");
-    if (formula !== "0") {
-      const autoDesc = game.i18n.format("ENCOUNTERFORGE.Generated.SaveWithDamageDesc", { dc: spellDC, ability: abilityLabel, formula, damageType });
+    if (parts.some(part => part[0] !== "0")) {
+      const descKey = onSave === "none" ? "ENCOUNTERFORGE.Generated.SaveWithNoSuccessDamageDesc" : "ENCOUNTERFORGE.Generated.SaveWithDamageDesc";
+      const autoDesc = game.i18n.format(descKey, { dc: spellDC, ability: abilityLabel, formula: descriptionFormula, damageType: descriptionType });
       descBody = fb.description
-        ? fb.description + game.i18n.format("ENCOUNTERFORGE.Generated.SaveDamageSuffix", { dc: spellDC, ability: abilityLabel, formula, damageType })
+        ? fb.description.replace("{damage}", descriptionDamage) + game.i18n.format("ENCOUNTERFORGE.Generated.SaveDamageSuffix", { dc: spellDC, ability: abilityLabel, formula: descriptionFormula, damageType: descriptionType })
         : autoDesc;
+      if (fb.wounded_damage) {
+        const [wounded, woundedType] = spell._resolvedWoundedDamage || fb.wounded_damage;
+        const fullLabel = game.i18n.localize("ENCOUNTERFORGE.Generated.FullHP");
+        const missingLabel = game.i18n.localize("ENCOUNTERFORGE.Generated.MissingHP");
+        Object.values(activities)[0].name = fullLabel;
+        const alternate = buildSaveActivity({ _resolvedDamage: [wounded, woundedType], range: fb.range ?? 30, on_save: onSave },
+          spellDC, saveAbility, fb.activation_type || "action");
+        Object.values(alternate)[0].name = missingLabel;
+        Object.assign(activities, alternate);
+        for (const activity of Object.values(activities)) activity.target.affects.count = "1";
+        descBody = fb.description
+          ? game.i18n.format("ENCOUNTERFORGE.Generated.SaveNoDamagePrefix", { dc: spellDC, ability: abilityLabel })
+            + fb.description.replaceAll("{damage}", `${formula} ${damageType}`).replaceAll("{wounded_damage}", `${wounded} ${woundedType}`)
+          : `${fullLabel}: ${autoDesc}<br>${missingLabel}: ${game.i18n.format(descKey, { dc: spellDC, ability: abilityLabel, formula: wounded, damageType: damageLabel })}`;
+      }
     } else {
       const autoDesc = game.i18n.format("ENCOUNTERFORGE.Generated.SaveNoDamagePrefix", { dc: spellDC, ability: abilityLabel });
       descBody = fb.description
@@ -555,6 +739,12 @@ async function buildSyntheticSpellItem(spell, creatureData) {
 
   const description = `<p><em>${schoolLabel} (${usageHeader})</em></p><p>${descBody}</p>`;
 
+  const range = ["touch", "self"].includes(fb.range_units) ? { value: null, units: fb.range_units, special: "" }
+    : fb.range != null ? { value: fb.range, units: fb.range_units || "ft", special: "" } : null;
+  if (range) for (const activity of Object.values(activities)) activity.range = { ...range };
+  if (areaTarget) for (const activity of Object.values(activities)) {
+    activity.target = { ...structuredClone(areaTarget), override: true, prompt: true };
+  }
   castInnately(activities, isAtWill);
 
   const icon = damageType && DAMAGE_FOLDERS[damageType]
@@ -569,19 +759,27 @@ async function buildSyntheticSpellItem(spell, creatureData) {
     img: icon,
     system: {
       description: { value: description },
-      level: isAtWill ? 0 : Math.min(Math.max(spell.tier_min ?? 1, 1), 9),
+      activation: { type: fb.activation_type || "action", value: 1, condition: "" },
+      ...(range ? { range } : {}),
+      ...(fb.rules ? { source: { rules: fb.rules } } : {}),
+      properties: fb.concentration ? ["concentration"] : [],
+      ...(fb.duration ? { duration: { ...fb.duration } } : {}),
+      ...(fb.attacks !== undefined ? { target: { affects: { count: "1", type: fb.target_type, choice: false, special: "" } } } : {}),
+      ...(fb.wounded_damage ? { target: { affects: { count: "1", type: "creature", choice: false, special: "" } } } : {}),
+      ...(areaTarget ? { target: structuredClone(areaTarget) } : {}),
+      level: isAtWill ? 0 : Math.min(Math.max(spell.level ?? spell.tier_min ?? 1, 1), 9),
       school: SPELL_SCHOOL_CODES[String(spell.school ?? "").toLowerCase()] ?? "evo",
-      ...innateSpellSystem(isAtWill),
+      ...innateSpellSystem(isAtWill, fb.attack_scaling === "cantrip"),
       activities
     }
   };
 }
 
 // leveled spells once a day and cantrips at will
-function innateSpellSystem(isAtWill) {
+function innateSpellSystem(isAtWill, innateCantrip = false) {
   return {
-    ...spellPreparation(isAtWill),
-    ...(isAtWill ? {} : { uses: { max: "1", spent: 0, recovery: [{ period: "day", type: "recoverAll", formula: "" }] } })
+    ...spellPreparation(isAtWill && !innateCantrip),
+    ...(isAtWill ? {} : { uses: { max: "1", spent: 0, recovery: [{ period: "lr", type: "recoverAll", formula: "" }] } })
   };
 }
 
@@ -641,7 +839,7 @@ function npcHasField(path) {
 
 function npcSpeeds(speeds) {
   const values = {
-    walk: speeds.walk || 30,
+    walk: speeds.walk ?? 30,
     fly: speeds.fly || 0,
     swim: speeds.swim || 0,
     burrow: speeds.burrow || 0,
@@ -659,7 +857,7 @@ async function resolveFolder(name) {
 
 async function createActor(creatureData) {
   const {
-    name, cr, stats, traits, actions,
+    name, cr, stats, traits, actions, closeAction,
     resistances, immunities, conditionImmunities, creatureType,
     skills, senses, solo, spellInfo, profBonus,
     img, tokenImg, disposition, folder
@@ -670,12 +868,34 @@ async function createActor(creatureData) {
 
   const xp = CR_XP_MAP[cr] ?? 0;
   const crNum = crToNumber(cr);
+  const drift = Number.isFinite(stats?.prof) ? stats.prof - getProfBonus(cr) : 0;
+  // dnd5e takes the spell DC from the CR on the sheet
+  const spellDrift = spellInfo?.spellDC ? spellInfo.spellDC - 8 - getProfBonus(cr) - Math.floor(((stats?.[spellInfo.castingStat] ?? 10) - 10) / 2) : drift;
 
   const legresCount = traits
     .filter(t => t.legendary_type === "resistance")
     .reduce((max, t) => Math.max(max, t.resistance_uses ?? 0), 0);
   const hasLegActions = traits.some(t => t.legendary_type === "action");
+  const legactCount = creatureData.boss?.kit?.legendaryUses || 3;
   const hasLairActions = traits.some(t => t.legendary_type === "lair");
+  const boss = creatureData.boss, shiftData = boss?.shift ? { ...boss.shift, values: shiftValues(boss.shift, creatureData) } : null;
+  const shift = shiftData ? shiftSheet(shiftData) : null;
+  const signatureName = boss?.signatureId ? actions.find(action => action.id === boss.signatureId)?.name ?? null : null;
+  const lastStand = boss?.kit?.lastStand ? lastStandSheet(signatureName) : null;
+  const fractureItem = async targets => {
+    const item = await buildFeatureItem({ id: "boss_mind_fracture", name: game.i18n.localize("ENCOUNTERFORGE.Shift.MindFracture.Name"),
+      description: [game.i18n.localize(`ENCOUNTERFORGE.Shift.MindFracture.Option${targets > 1 ? "Two" : ""}`),
+        ...(boss.kit.leader ? [] : [game.i18n.localize("ENCOUNTERFORGE.Shift.MindFracture.Once")])].join(" "),
+      action_type: "save", save_stat: "int", on_save: "none", dc_stat: ["int", "wis", "cha"], range: 60, control: { condition: "stunned", expires: "target-next-end" },
+      ...(boss.kit.leader ? { activation_type: "action" } : { legendary_type: "action", legendary_cost: 1 }) }, creatureData);
+    const activity = Object.values(item.system.activities ?? {})[0];
+    if (activity) activity.target.affects.count = String(targets);
+    return item;
+  };
+  const shiftItems = shift && shiftData.key === "mindFracture"
+    ? { one: await fractureItem(1), ...(shiftData.stages.includes("quarter") ? { two: await fractureItem(2) } : {}) } : null;
+  const bossFlag = shift || lastStand ? { boss: { level: boss.level, ...(shift ? { shift: shiftData } : {}), ...(shiftItems ? { shiftItems } : {}),
+    ...(lastStand ? { lastStand: { signature: signatureName } } : {}) } } : {};
 
   const needsImage = !img || !tokenImg;
   const themeImage = needsImage ? await getThemeImage(creatureType) : null;
@@ -685,12 +905,17 @@ async function createActor(creatureData) {
   const actorData = {
     name,
     type: "npc",
+    ...(legresCount > 0 || bossFlag.boss || creatureData.summonOf ? { flags: { "encounter-forge": { ...(legresCount > 0 ? { legendaryResistance: true } : {}), ...bossFlag,
+      ...(creatureData.summonOf ? { summonOf: creatureData.summonOf } : {}) } } } : {}),
     img: finalPortrait,
     folder: folderId,
     prototypeToken: {
-      disposition: disposition ?? CONST.TOKEN_DISPOSITIONS.HOSTILE
+      disposition: disposition ?? CONST.TOKEN_DISPOSITIONS.HOSTILE,
+      ...hostileNameDisplay(disposition ?? CONST.TOKEN_DISPOSITIONS.HOSTILE),
+      ...(finalToken ? { texture: { src: finalToken } } : {})
     },
     system: {
+      ...(spellDrift ? { bonuses: { spell: { dc: String(spellDrift) } } } : {}),
       abilities: {
         str: { value: stats.str },
         dex: { value: stats.dex },
@@ -702,7 +927,8 @@ async function createActor(creatureData) {
       attributes: {
         hp: { value: stats.hp, max: stats.hp, formula: "" },
         spellcasting: spellInfo?.castingStat ?? "",
-        ac: npcHasField("attributes.ac.calcs") ? { flat: stats.ac, override: stats.ac } : { flat: stats.ac, calc: "flat" },
+        // flat AC and dnd5e 6 overrides omit cover and bonuses
+        ac: npcHasField("attributes.ac.calcs") ? { flat: stats.ac, calcs: ["natural"] } : { flat: stats.ac, calc: "natural" },
         movement: {
           ...npcSpeeds(stats.speeds),
           hover: false,
@@ -729,17 +955,21 @@ async function createActor(creatureData) {
             }
       },
       skills: Object.fromEntries(
-        ALL_SKILLS.map(s => [s, { value: skills?.[s] ?? 0, ability: skillAbility(s) }])
+        ALL_SKILLS.map(s => {
+          // expertise doubles proficiency so flat bonuses undercount it
+          const value = skills?.[s] ?? 0, fix = drift ? Math.floor(stats.prof * value) - Math.floor(getProfBonus(cr) * value) : 0;
+          return [s, { value, ability: skillAbility(s), ...(fix ? { bonuses: { check: String(fix), passive: "" } } : {}) }];
+        })
       ),
       details: {
         cr: crNum,
         xp: { value: xp },
-        type: { value: creatureType, subtype: "", swarm: "", custom: "" }
+        type: { value: creatureType, subtype: "", swarm: creatureData.mob ? stats.size || "med" : "", custom: "" }
       },
       resources: (hasLegActions || legresCount > 0 || hasLairActions) ? {
-        legact: { value: hasLegActions ? 3 : 0, max: hasLegActions ? 3 : 0 },
+        legact: { value: hasLegActions ? legactCount : 0, max: hasLegActions ? legactCount : 0 },
         legres: { value: legresCount, max: legresCount },
-        lair: { value: hasLairActions, initiative: 20 }
+        ...(hasLairActions ? { lair: { value: true, initiative: 20 } } : {})
       } : {},
       traits: {
         size: stats.size || "med",
@@ -754,37 +984,41 @@ async function createActor(creatureData) {
   const actor = await Actor.create(actorData, { chatMessage: false });
   if (!actor) return null;
 
-  const multiattackItem = actions.length > 1 ? {
+  const mainActions = actions.filter(action => !action.activation_type || action.activation_type === "action");
+  const multiattackItem = (mainActions.length > 1 || creatureData.boss?.attacks > 1) ? {
     name: game.i18n.localize("ENCOUNTERFORGE.Generated.MultiattackName"),
     type: "feat",
     img: await pickIconFromFolders(["icons/weapons/swords", "icons/weapons"], "icons/svg/combat.svg"),
     system: {
-      description: { value: `<p>${game.i18n.format("ENCOUNTERFORGE.Generated.MultiattackDesc", { actions: actions.map(a => a.name).join(" and ") })}</p>` },
+      description: { value: `<p>${creatureData.boss ? bossMultiattackText(creatureData) : multiattackText(mainActions, closeAction)}</p>` },
       type: { value: "monster", subtype: "" },
       activities: buildUtilityActivity()
     }
   } : null;
 
   const [actionItems, traitItems] = await Promise.all([
-    Promise.all(actions.map(a => a._fullClone
-      ? buildActionItemFromClone(a)
+    Promise.all((closeAction ? [...actions, closeAction] : actions).map(a => a._fullClone
+      ? buildActionItemFromClone(a, creatureData)
       : buildActionItem(a, creatureData))),
     Promise.all(traits.map(t => t._fullClone
-      ? buildFeatureItemFromClone(t)
+      ? buildFeatureItemFromClone(t, creatureData)
       : buildFeatureItem(t, creatureData)))
   ]);
+
+  const signatureAt = boss ? actions.findIndex(action => action.id === boss.signatureId) : -1;
+  if (signatureAt >= 0) actionItems[signatureAt].flags = { ...actionItems[signatureAt].flags, "encounter-forge": { bossRole: "signature" } };
 
   let legendaryIntroItem = null;
   if (hasLegActions) {
     const legActionTraits = traits.filter(t => t.legendary_type === "action");
-    const dc = resolveDC(profBonus, Math.max(stats.wis, stats.cha));
-
     const optionLines = legActionTraits.map(t => {
+      if (t.boss_option) return `<li><strong>${t.name}.</strong> ${t.legendary_summary}${t.legendary_once ? " " + game.i18n.localize("ENCOUNTERFORGE.Generated.LegendaryOnceARound") : ""}</li>`;
+      const dc = saveDC(profBonus, stats, dcStatOf(t));
       const cost = t.legendary_cost ?? 1;
       const costStr = cost > 1
         ? game.i18n.format("ENCOUNTERFORGE.Generated.LegendaryActionCost", { cost })
         : game.i18n.localize("ENCOUNTERFORGE.Generated.LegendaryActionCostSingle");
-      const summary = formatDesc(t.description, dc, profBonus)
+      const summary = formatDesc(t.description, dc, profBonus, (t._resolvedDamage || t.damage_fallback)?.[0])
         .replace(/<[^>]+>/g, "").trim().slice(0, 120);
       const ellipsis = summary.length === 120 ? "..." : "";
       return `<li><strong>${t.name}</strong> (${costStr}). ${summary}${ellipsis}</li>`;
@@ -800,21 +1034,49 @@ async function createActor(creatureData) {
       img: await pickIconFromFolders(CATEGORY_FOLDERS.legendary, "icons/svg/mystery-man.svg"),
       system: {
         description: {
-          value: `<p>${game.i18n.localize("ENCOUNTERFORGE.Generated.LegendaryActionsIntro")}</p>${optionBlock}`
+          value: `<p>${creatureData.boss ? game.i18n.format("ENCOUNTERFORGE.Generated.LegendaryActionsIntroBoss", { uses: legactCount }) : game.i18n.localize("ENCOUNTERFORGE.Generated.LegendaryActionsIntro")}</p>${optionBlock}`
         },
         type: { value: "monster", subtype: "" }
       }
     };
   }
 
+  const minionItem = creatureData.minion ? {
+    name: game.i18n.localize(creatureData.mob ? "ENCOUNTERFORGE.Generated.MobName" : "ENCOUNTERFORGE.Generated.MinionName"),
+    type: "feat",
+    img: await pickIconFromFolders(CATEGORY_FOLDERS.passive, "icons/svg/mystery-man.svg"),
+    system: {
+      description: { value: creatureData.mob
+        ? `<p>${game.i18n.format("ENCOUNTERFORGE.Generated.MobDesc", { count: creatureData.mob, name: creatureData.minionName ?? name })}</p><p>${game.i18n.localize("ENCOUNTERFORGE.Generated.MobAttack")}</p><p>${game.i18n.format("ENCOUNTERFORGE.Generated.MobOverkill", { name: creatureData.minionName ?? name })}</p>`
+        : `<p>${game.i18n.localize("ENCOUNTERFORGE.Generated.MinionDesc")}</p><p>${game.i18n.format("ENCOUNTERFORGE.Generated.MinionOverkill", { name: creatureData.minionName ?? name })}</p>` },
+      type: { value: "monster", subtype: "" }
+    }
+  } : null;
+
+  const shiftItem = shift ? {
+    name: shift.name,
+    type: "feat",
+    img: shift.icon,
+    system: { description: { value: shift.description }, type: { value: "monster", subtype: "" } },
+    flags: { "encounter-forge": { bossShift: creatureData.boss.shift.key } }
+  } : null;
+  const lastStandItem = lastStand ? {
+    name: lastStand.name,
+    type: "feat",
+    img: lastStand.icon,
+    system: { description: { value: lastStand.description }, type: { value: "monster", subtype: "" } },
+    flags: { "encounter-forge": { bossLastStand: true } }
+  } : null;
+
   const items = [
     ...(multiattackItem ? [multiattackItem] : []),
     ...actionItems,
     ...traitItems,
-    ...(legendaryIntroItem ? [legendaryIntroItem] : [])
+    ...(shiftItem ? [shiftItem] : []),
+    ...(lastStandItem ? [lastStandItem] : []),
+    ...(legendaryIntroItem ? [legendaryIntroItem] : []),
+    ...(minionItem ? [minionItem] : [])
   ];
-
-  if (items.length) await actor.createEmbeddedDocuments("Item", items, { chatMessage: false });
 
   if (spellInfo) {
     const allSpells = [...spellInfo.cantrips, ...spellInfo.leveled];
@@ -841,22 +1103,19 @@ async function createActor(creatureData) {
       }
     };
 
-    await actor.createEmbeddedDocuments("Item",
-      [spellcastingFeature, ...resolvedItems],
-      { chatMessage: false }
-    );
+    items.push(spellcastingFeature, ...resolvedItems);
   }
 
-  if (finalToken) {
-    await actor.update({ "prototypeToken.texture.src": finalToken });
-  }
+  if (items.length) await actor.createEmbeddedDocuments("Item", items, { chatMessage: false });
 
   Hooks.callAll("encounterForge.creatureCreated", { actor, creatureData });
 
-  actor.sheet.render(true);
-  ui.notifications.info(
-    game.i18n.format("ENCOUNTERFORGE.Notify.Created", { name, cr: crToDisplay(cr) })
-  );
+  if (creatureData.openSheet !== false) {
+    actor.sheet.render(true);
+    ui.notifications.info(
+      game.i18n.format("ENCOUNTERFORGE.Notify.Created", { name, cr: crToDisplay(cr) })
+    );
+  }
 
   return actor;
 }

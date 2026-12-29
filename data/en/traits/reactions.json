@@ -5,7 +5,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -22,7 +22,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -41,7 +41,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -60,7 +60,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1.5,
     "weight": 1,
     "tags": [
@@ -78,7 +78,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -95,7 +95,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -104,6 +104,11 @@
       "undead"
     ],
     "description": "When a creature casts a spell that directly targets this creature, it can use its reaction. The caster must succeed on a DC {dc} Wisdom saving throw or expend the spell slot without effect.",
+    "dc_stat": [
+      "int",
+      "wis",
+      "cha"
+    ],
     "activation_type": "reaction",
     "activation_cost": 1
   },
@@ -113,7 +118,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -130,7 +135,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -149,7 +154,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -159,6 +164,10 @@
       "aberration"
     ],
     "description": "When a creature moves within 5 feet of this creature, it can use its reaction to release a burst of repulsive force. The triggering creature must succeed on a DC {dc} Strength saving throw or be pushed 10 feet away.",
+    "dc_stat": [
+      "con",
+      "cha"
+    ],
     "activation_type": "reaction",
     "activation_cost": 1
   },
@@ -168,7 +177,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -186,7 +195,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -208,7 +217,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -227,7 +236,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -244,7 +253,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -266,7 +275,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -274,15 +283,26 @@
       "dragon",
       "construct"
     ],
-    "description": "When this creature takes 10 or more damage from a single attack, it can use its reaction to release a burst of its elemental energy. Each creature within 10 feet must succeed on a DC {dc} Dexterity saving throw or take 2d6 damage of the creature's primary damage type.",
+    "description": "When this creature takes 10 or more damage from a single attack, it can use its reaction to release a burst of its elemental energy. Each creature within 10 feet must succeed on a DC {dc} Dexterity saving throw or take {damage} {damageType} damage.",
     "activation_type": "reaction",
     "activation_cost": 1,
     "action_type": "save",
     "save_stat": "dex",
+    "dc_stat": [
+      "con",
+      "cha"
+    ],
     "damage_fallback": [
       "2d6",
       "fire"
-    ]
+    ],
+    "damage_type_source": "primary-attack",
+    "on_save": "none",
+    "range_units": "self",
+    "area": {
+      "type": "radius",
+      "size": 10
+    }
   },
   {
     "id": "spatial_fold",
@@ -290,7 +310,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -307,7 +327,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -329,7 +349,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -346,7 +366,7 @@
     "type": "feature",
     "category": "reactions",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -361,5 +381,120 @@
       "2d8",
       "slashing"
     ]
+  },
+  {
+    "id": "turn_aside",
+    "name": "Turn Aside",
+    "type": "feature",
+    "category": "reactions",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 0.5,
+    "weight": 2,
+    "tags": [
+      "any",
+      "humanoid",
+      "fiend"
+    ],
+    "description": "The creature knocks the blow off line with a weapon, limb or shield. When an attacker the creature can see hits it with a melee attack, the creature can use its reaction to add its proficiency bonus to its AC against that attack, potentially causing it to miss.",
+    "activation_type": "reaction",
+    "activation_cost": 1
+  },
+  {
+    "id": "bracing_guard",
+    "name": "Bracing Guard",
+    "type": "feature",
+    "category": "reactions",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 0.5,
+    "weight": 2,
+    "tags": [
+      "beast",
+      "dragon",
+      "elemental",
+      "monstrosity"
+    ],
+    "description": "The creature turns its thickest hide, shell or scales into the blow. When an attacker the creature can see hits it with a melee attack, the creature can use its reaction to add its proficiency bonus to its AC against that attack, potentially causing it to miss.",
+    "activation_type": "reaction",
+    "activation_cost": 1
+  },
+  {
+    "id": "unfeeling_guard",
+    "name": "Unfeeling Guard",
+    "type": "feature",
+    "category": "reactions",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 0.5,
+    "weight": 2,
+    "tags": [
+      "undead",
+      "construct"
+    ],
+    "description": "The creature takes the blow on bone, plating or a limb that feels nothing. When an attacker the creature can see hits it with a melee attack, the creature can use its reaction to add its proficiency bonus to its AC against that attack, potentially causing it to miss.",
+    "activation_type": "reaction",
+    "activation_cost": 1
+  },
+  {
+    "id": "slip_aside",
+    "name": "Slip Aside",
+    "type": "feature",
+    "category": "reactions",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 0.5,
+    "weight": 2,
+    "tags": [
+      "any",
+      "fey",
+      "aberration"
+    ],
+    "description": "The creature twists away at the last moment. When an attacker the creature can see hits it with an attack, the creature can use its reaction to halve the attack's damage.",
+    "activation_type": "reaction",
+    "activation_cost": 1
+  },
+  {
+    "id": "snap_back",
+    "name": "Snap Back",
+    "type": "feature",
+    "category": "reactions",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 0.5,
+    "weight": 2,
+    "tags": [
+      "beast",
+      "fiend",
+      "dragon",
+      "humanoid",
+      "monstrosity"
+    ],
+    "description": "The creature punishes a clumsy swing. When a creature misses this creature with a melee attack, it can use its reaction to make one melee attack against the attacker with advantage.",
+    "activation_type": "reaction",
+    "activation_cost": 1,
+    "action_type": "mwak",
+    "damage_fallback": [
+      "1d6",
+      "piercing"
+    ]
+  },
+  {
+    "id": "interpose",
+    "name": "Interpose",
+    "type": "feature",
+    "category": "reactions",
+    "cr_min": 0,
+    "cr_max": 30,
+    "cr_adjustment": 0,
+    "weight": 1,
+    "tags": [
+      "any",
+      "construct",
+      "undead"
+    ],
+    "description": "The creature throws itself in the way. When an ally within 5 feet of this creature is targeted by an attack, the creature can use its reaction to swap positions with the ally. The attack then targets the creature instead.",
+    "activation_type": "reaction",
+    "activation_cost": 1
   }
 ]

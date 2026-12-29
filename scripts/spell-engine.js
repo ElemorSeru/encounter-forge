@@ -1,4 +1,6 @@
+import { spellDamageParts } from "./spell-damage.js";
 import { loadJson } from "./utils.js";
+import { sampleEntries } from "./selection.js";
 import { getEnabledCustomEntries, registerCacheInvalidator } from "./custom-content.js";
 
 const SPELLCASTING_CHASSIS = {
@@ -80,26 +82,46 @@ function filterPool(pool, theme, tier) {
   });
 }
 
-function pickN(arr, n) {
-  return [...arr].sort(() => Math.random() - 0.5).slice(0, n);
+function pickN(arr, n, context) {
+  return context ? sampleEntries(arr, n) : [...arr].sort(() => Math.random() - 0.5).slice(0, n);
 }
 
-export async function selectSpells(theme, tier, chassisType, profBonus, mentalStats) {
+export function isDamageCantrip(spell, chassisType) {
+  const fb = spell.fallback || {};
+  const ranged = !fb.melee && !["touch", "self"].includes(fb.range_units)
+    && (fb.range ?? (fb.type === "attack" ? 60 : 0)) > 5;
+  return (chassisType !== "artillery" || ranged) && spell.cantrip && !spell._fullClone && ["attack", "save"].includes(fb.type)
+    && (fb.activation_type || "action") === "action" && spellDamageParts(spell, { base: true }).length > 0
+    && spellDamageParts(spell, { base: true }).every(part => /^\d+d\d+\s*([+-]\s*\d+)?$/i.test(part[0]))
+    && (!fb.description || fb.description.includes("{damage}"));
+}
+
+export async function selectSpells(theme, tier, chassisType, profBonus, mentalStats, context = null) {
   if (!isSpellcaster(chassisType)) return null;
 
   const pool = await loadSpellPool();
   const filtered = filterPool(pool, theme, tier);
   const counts = SPELL_COUNT[Math.min(tier, 6)] ?? SPELL_COUNT[1];
 
-  const cantrips = pickN(filtered.filter(s => s.cantrip), counts.cantrips);
-  const leveled = pickN(filtered.filter(s => !s.cantrip), counts.leveled);
+  const cantrips = pickN(filtered.filter(s => s.cantrip), counts.cantrips, context);
+  const leveled = pickN(filtered.filter(s => !s.cantrip), counts.leveled, context);
+  let primaryCantrip;
+  if (context) {
+    const eligible = spell => isDamageCantrip(spell, chassisType);
+    let damaging = cantrips.filter(eligible);
+    if (!damaging.length) {
+      damaging = pickN(filtered.filter(eligible), 1, context);
+      if (damaging.length) cantrips[Math.floor(Math.random() * Math.max(1, cantrips.length))] = damaging[0];
+    }
+    primaryCantrip = damaging[0]?.name;
+  }
 
   const [castingStat] = Object.entries(mentalStats).sort((a, b) => b[1] - a[1])[0];
   const castingMod = Math.floor((mentalStats[castingStat] - 10) / 2);
   const spellDC = 8 + profBonus + castingMod;
   const spellBonus = profBonus + castingMod;
 
-  return { cantrips, leveled, castingStat, spellDC, spellBonus };
+  return { cantrips, leveled, castingStat, spellDC, spellBonus, ...(primaryCantrip ? { primaryCantrip } : {}) };
 }
 
 export async function importSpellItem(spell) {

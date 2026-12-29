@@ -5,7 +5,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 2,
     "tags": [
@@ -19,7 +19,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -33,7 +33,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -50,7 +50,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -66,7 +66,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1.5,
     "weight": 1,
     "tags": [
@@ -80,14 +80,17 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 7,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 2,
     "weight": 1,
     "tags": [
       "any"
     ],
     "description": "Once per day, if the creature fails a saving throw, it can choose to succeed instead.",
-    "activation_type": "reaction"
+    "activation_type": "",
+    "activation_cost": null,
+    "legendary_type": "resistance",
+    "resistance_uses": 1
   },
   {
     "id": "timekeeper",
@@ -95,7 +98,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -111,7 +114,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -128,7 +131,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -161,7 +164,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -177,7 +180,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -193,7 +196,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -209,7 +212,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -224,7 +227,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -241,7 +244,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -257,7 +260,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -273,7 +276,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -303,7 +306,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -319,7 +322,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -334,7 +337,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -351,14 +354,18 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
       "dragon",
       "fiend"
     ],
-    "description": "The creature radiates ancient power. Creatures with a CR lower than this creature that start their turn within 30 feet must succeed on a DC {dc} Wisdom saving throw or be unable to willingly move closer to the creature that turn."
+    "description": "The creature radiates ancient power. Creatures with a CR lower than this creature that start their turn within 30 feet must succeed on a DC {dc} Wisdom saving throw or be unable to willingly move closer to the creature that turn.",
+    "dc_stat": [
+      "cha",
+      "str"
+    ]
   },
   {
     "id": "elemental_body",
@@ -366,7 +373,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -395,7 +402,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -410,7 +417,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -425,7 +432,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -440,7 +447,7 @@
     "type": "feature",
     "category": "passive",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [

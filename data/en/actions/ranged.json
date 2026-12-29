@@ -104,7 +104,9 @@
       "condition": "poisoned",
       "save_stat": "con",
       "dc_stat": "con",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -166,7 +168,7 @@
     "range": 60,
     "range_long": null,
     "uses_dex": true,
-    "description": "A tendril of death-energy lances out. On a hit, the target cannot regain hit points until the start of this creature\u0027s next turn.",
+    "description": "A tendril of death-energy lances out. On a hit, the target cannot regain hit points until the start of this creature's next turn.",
     "damage_fallback": [
       "1d8",
       "necrotic"
@@ -262,7 +264,9 @@
       "condition": "incapacitated",
       "save_stat": "wis",
       "dc_stat": "int",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -323,7 +327,7 @@
     "range": 30,
     "range_long": 60,
     "uses_dex": true,
-    "description": "The creature hurls a razor-edged shard of bone. On a hit, the target\u0027s speed is reduced by 5 feet until the shard is removed (requires an action).",
+    "description": "The creature hurls a razor-edged shard of bone. On a hit, the target's speed is reduced by 5 feet until the shard is removed (requires an action).",
     "damage_fallback": [
       "1d6",
       "piercing"
@@ -374,7 +378,7 @@
     "range": 60,
     "range_long": null,
     "uses_dex": true,
-    "description": "A bolt of electrical energy. On a hit, the target must succeed on a DC {dc} Constitution saving throw or drop one held item of the creature\u0027s choice.",
+    "description": "A bolt of electrical energy. On a hit, the target must succeed on a DC {dc} Constitution saving throw or drop one held item of the creature's choice.",
     "damage_fallback": [
       "1d10",
       "lightning"
@@ -476,7 +480,7 @@
     "range": 60,
     "range_long": null,
     "uses_dex": true,
-    "description": "A spike of conjured ice launched at speed. On a hit, the target\u0027s speed is reduced by 10 feet until the start of its next turn as frost encrusts the wound.",
+    "description": "A spike of conjured ice launched at speed. On a hit, the target's speed is reduced by 10 feet until the start of its next turn as frost encrusts the wound.",
     "damage_fallback": [
       "1d10",
       "cold"
@@ -579,7 +583,7 @@
     "range": 60,
     "range_long": null,
     "uses_dex": true,
-    "description": "A barbed sliver of pure shadow that buries into the soul. On a hit, the target cannot benefit from the Help action or any ally\u0027s assistance until the start of the creature\u0027s next turn.",
+    "description": "A barbed sliver of pure shadow that buries into the soul. On a hit, the target cannot benefit from the Help action or any ally's assistance until the start of the creature's next turn.",
     "damage_fallback": [
       "1d8",
       "necrotic"
@@ -677,7 +681,9 @@
       "condition": "deafened",
       "save_stat": "con",
       "dc_stat": "con",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -789,7 +795,7 @@
     "range": 60,
     "range_long": null,
     "uses_dex": true,
-    "description": "A tendril of cursed energy that wraps around the target\u0027s will. On a hit, the target must succeed on a DC {dc} Wisdom saving throw or be frightened until the end of its next turn.",
+    "description": "A tendril of cursed energy that wraps around the target's will. On a hit, the target must succeed on a DC {dc} Wisdom saving throw or be frightened until the end of its next turn.",
     "damage_fallback": [
       "1d6",
       "necrotic"
@@ -836,7 +842,9 @@
       "condition": "frightened",
       "save_stat": "wis",
       "dc_stat": "cha",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -893,7 +901,9 @@
       "condition": "restrained",
       "save_stat": "str",
       "dc_stat": "con",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -950,7 +960,9 @@
       "condition": "restrained",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1007,7 +1019,9 @@
       "condition": "poisoned",
       "save_stat": "con",
       "dc_stat": "dex",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1062,7 +1076,9 @@
       "condition": "prone",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "manual"
     }
   },
   {
@@ -1120,7 +1136,9 @@
       "condition": "blinded",
       "save_stat": "con",
       "dc_stat": "cha",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1177,7 +1195,9 @@
       "condition": "frightened",
       "save_stat": "wis",
       "dc_stat": "cha",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -1234,7 +1254,9 @@
       "condition": "incapacitated",
       "save_stat": "con",
       "dc_stat": "dex",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1291,7 +1313,9 @@
       "condition": "restrained",
       "save_stat": "str",
       "dc_stat": "str",
-      "duration": "minute"
+      "duration": "minute",
+      "save_on_hit": true,
+      "expires": "manual"
     }
   },
   {
@@ -1348,7 +1372,9 @@
       "condition": "deafened",
       "save_stat": "con",
       "dc_stat": "con",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -1405,7 +1431,9 @@
       "condition": "poisoned",
       "save_stat": "con",
       "dc_stat": "cha",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1461,7 +1489,9 @@
       "condition": "restrained",
       "save_stat": "str",
       "dc_stat": "con",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1518,7 +1548,9 @@
       "condition": "charmed",
       "save_stat": "wis",
       "dc_stat": "int",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-end"
     }
   },
   {
@@ -1573,7 +1605,9 @@
       "condition": "frightened",
       "save_stat": "wis",
       "dc_stat": "int",
-      "duration": "turn"
+      "duration": "turn",
+      "save_on_hit": true,
+      "expires": "target-next-start"
     }
   },
   {
@@ -1630,7 +1664,9 @@
       "condition": "poisoned",
       "save_stat": "con",
       "dc_stat": "con",
-      "duration": "minute"
+      "duration": "minute",
+      "save_on_hit": true,
+      "expires": "one-minute"
     }
   },
   {
@@ -1791,7 +1827,7 @@
     "range": 60,
     "range_long": null,
     "uses_dex": true,
-    "description": "A barbed bolt of necrotic energy that lodges in the target\u0027s aura. The target has disadvantage on death saving throws until the start of its next turn.",
+    "description": "A barbed bolt of necrotic energy that lodges in the target's aura. The target has disadvantage on death saving throws until the start of its next turn.",
     "damage_fallback": [
       "1d8",
       "necrotic"
@@ -1892,7 +1928,7 @@
     "range": 30,
     "range_long": 60,
     "uses_dex": true,
-    "description": "A hurled blob of liquid rock that splashes on impact and slows movement. On a hit, the target\u0027s speed is reduced by 10 feet until it spends an action to scrape off the cooling magma.",
+    "description": "A hurled blob of liquid rock that splashes on impact and slows movement. On a hit, the target's speed is reduced by 10 feet until it spends an action to scrape off the cooling magma.",
     "damage_fallback": [
       "1d8",
       "fire"
@@ -2349,7 +2385,7 @@
     "range": 60,
     "range_long": null,
     "uses_dex": true,
-    "description": "A bolt of concentrated shadow. On a hit, the area within 5 feet of the target is lightly obscured until the start of the creature\u0027s next turn.",
+    "description": "A bolt of concentrated shadow. On a hit, the area within 5 feet of the target is lightly obscured until the start of the creature's next turn.",
     "damage_fallback": [
       "1d8",
       "necrotic"
@@ -2452,7 +2488,7 @@
     "range": 60,
     "range_long": 120,
     "uses_dex": true,
-    "description": "An arrow or bolt coated in magical frost that chills on contact. The target\u0027s speed is reduced by 10 feet until the start of its next turn.",
+    "description": "An arrow or bolt coated in magical frost that chills on contact. The target's speed is reduced by 10 feet until the start of its next turn.",
     "damage_fallback": [
       "1d8",
       "cold"
@@ -2644,6 +2680,13 @@
     "tags": [
       "beast",
       "monstrosity"
-    ]
+    ],
+    "effect": {
+      "condition": "poisoned",
+      "save_stat": "con",
+      "duration": "minute",
+      "save_on_hit": true,
+      "expires": "one-minute"
+    }
   }
 ]

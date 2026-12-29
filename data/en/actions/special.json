@@ -5,7 +5,7 @@
     "action_type": "save",
     "range": 30,
     "uses_dex": false,
-    "description": "The creature exhales a cone of fire (15-foot cone). Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking 4d6 fire damage on a failed save or half on success. Recharge 5-6.",
+    "description": "The creature exhales a cone of fire (15-foot cone). Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} fire damage on a failed save or half on success. Recharge 5-6.",
     "damage_fallback": [
       "2d6",
       "fire"
@@ -49,8 +49,9 @@
       "any"
     ],
     "save_stat": "dex",
+    "dc_stat": "con",
     "recharge": "5-6",
-    "aoe_targets": 2.0
+    "aoe_targets": 2
   },
   {
     "id": "stench_aura",
@@ -59,36 +60,6 @@
     "range": 5,
     "uses_dex": false,
     "description": "The creature emits a nauseating odor. Any creature that starts its turn within 5 feet must succeed on a DC {dc} Constitution saving throw or be poisoned until the start of its next turn. On a success, the creature is immune to this effect for 24 hours.",
-    "damage_fallback": [
-      "1d4",
-      "poison"
-    ],
-    "damage_tiers": {
-      "tier1": [
-        "1d4",
-        "poison"
-      ],
-      "tier2": [
-        "1d6",
-        "poison"
-      ],
-      "tier3": [
-        "2d6",
-        "poison"
-      ],
-      "tier4": [
-        "2d8",
-        "poison"
-      ],
-      "tier5": [
-        "3d8",
-        "poison"
-      ],
-      "tier6": [
-        "4d8",
-        "poison"
-      ]
-    },
     "cr_min": 0,
     "cr_max": 30,
     "chassis_affinity": [
@@ -101,7 +72,15 @@
       "any"
     ],
     "save_stat": "con",
-    "aoe_targets": 2.0
+    "dc_stat": "con",
+    "activation_type": "special",
+    "on_save": "none",
+    "aura": {
+      "trigger": "target-turn-start",
+      "condition": "poisoned",
+      "expires": "target-next-start",
+      "success_immunity_hours": 24
+    }
   },
   {
     "id": "spore_burst",
@@ -110,36 +89,6 @@
     "range": 20,
     "uses_dex": false,
     "description": "The creature releases a cloud of toxic spores (20-foot radius centered on self). Each creature in the area must succeed on a DC {dc} Constitution saving throw or be blinded and poisoned until the end of its next turn.",
-    "damage_fallback": [
-      "2d6",
-      "poison"
-    ],
-    "damage_tiers": {
-      "tier1": [
-        "1d6",
-        "poison"
-      ],
-      "tier2": [
-        "2d6",
-        "poison"
-      ],
-      "tier3": [
-        "3d6",
-        "poison"
-      ],
-      "tier4": [
-        "4d6",
-        "poison"
-      ],
-      "tier5": [
-        "5d6",
-        "poison"
-      ],
-      "tier6": [
-        "6d6",
-        "poison"
-      ]
-    },
     "cr_min": 2,
     "cr_max": 30,
     "chassis_affinity": [
@@ -154,7 +103,21 @@
       "any"
     ],
     "save_stat": "con",
-    "aoe_targets": 1.5
+    "dc_stat": "con",
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "blinded",
+        "poisoned"
+      ],
+      "expires": "target-next-end"
+    },
+    "area": {
+      "type": "radius",
+      "size": 20
+    },
+    "range_units": "self"
   },
   {
     "id": "wail_of_despair",
@@ -162,7 +125,11 @@
     "action_type": "save",
     "range": 30,
     "uses_dex": false,
-    "description": "The creature emits a keening sound that cuts at the spirit. Each creature within 30 feet that can hear must succeed on a DC {dc} Wisdom saving throw or be frightened until the end of its next turn. Creatures that fail by 5 or more are also incapacitated.",
+    "description": "The creature emits a keening sound that cuts at the spirit. Each creature within 30 feet that can hear must succeed on a DC {dc} Wisdom saving throw, taking {damage} psychic damage on a failed save or half on success. A creature that fails is also frightened until the end of its next turn, and one that fails by 5 or more is incapacitated as well.",
+    "effect": {
+      "condition": "frightened",
+      "expires": "target-next-end"
+    },
     "damage_fallback": [
       "2d6",
       "psychic"
@@ -207,6 +174,10 @@
       "fey"
     ],
     "save_stat": "wis",
+    "dc_stat": [
+      "cha",
+      "str"
+    ],
     "aoe_targets": 1.5
   },
   {
@@ -215,7 +186,7 @@
     "action_type": "util",
     "range": 30,
     "uses_dex": false,
-    "description": "The creature lets out a signal only its kind can hear. Roll a d6. On a 4 or higher, 1d4 lesser versions of the creature (CR 1/8 to CR 1) appear within 30 feet at the end of the creature's next turn. They act immediately. A companion actor has been prepared in your actor list \u2014 place it on the canvas when this ability is used.",
+    "description": "Once per fight, in place of its attacks, the creature lets out a signal only its kind can hear. Two lesser kin arrive within 30 feet and take their turns right after it. Their sheet is in your Actors list, named after this creature, so place two of its tokens when the signal goes out.",
     "cr_min": 5,
     "cr_max": 30,
     "chassis_affinity": [
@@ -228,7 +199,8 @@
       "undead",
       "fiend",
       "any"
-    ]
+    ],
+    "daily_uses": 1
   },
   {
     "id": "constrict",
@@ -286,7 +258,7 @@
     "action_type": "save",
     "range": 30,
     "uses_dex": false,
-    "description": "The creature lets out a wordless command that carries the weight of absolute authority. Each creature of the creature's choice within 30 feet that can hear it must succeed on a DC {dc} Charisma saving throw or use its reaction to move up to its full speed away from the creature.",
+    "description": "The creature lets out a wordless command that carries the weight of absolute authority. Each creature of the creature's choice within 30 feet that can hear it must succeed on a DC {dc} Charisma saving throw, taking {damage} psychic damage on a failed save or half on success. A creature that fails also uses its reaction to move up to its full speed away from the creature.",
     "damage_fallback": [
       "1d4",
       "psychic"
@@ -332,6 +304,10 @@
       "any"
     ],
     "save_stat": "cha",
+    "dc_stat": [
+      "cha",
+      "str"
+    ],
     "aoe_targets": 1.5
   },
   {
@@ -340,7 +316,7 @@
     "action_type": "save",
     "range": 15,
     "uses_dex": false,
-    "description": "A wave of nullifying energy radiates outward (15-foot radius). Each creature in the area must succeed on a DC {dc} Constitution saving throw or lose concentration on any spell they are maintaining. Magical effects of 2nd level or lower within the area are also suppressed for 1 round.",
+    "description": "A wave of nullifying energy radiates outward (15-foot radius). Each creature in the area must succeed on a DC {dc} Constitution saving throw, taking {damage} force damage on a failed save or half on success. A creature that fails also loses concentration on any spell it is maintaining. Magical effects of 2nd level or lower within the area are also suppressed for 1 round.",
     "damage_fallback": [
       "2d8",
       "force"
@@ -384,6 +360,10 @@
       "any"
     ],
     "save_stat": "con",
+    "dc_stat": [
+      "con",
+      "cha"
+    ],
     "aoe_targets": 1.5
   },
   {
@@ -436,8 +416,9 @@
       "undead"
     ],
     "save_stat": "con",
+    "dc_stat": "con",
     "recharge": "5-6",
-    "aoe_targets": 2.0
+    "aoe_targets": 2
   },
   {
     "id": "breath_lightning",
@@ -489,8 +470,9 @@
       "construct"
     ],
     "save_stat": "dex",
+    "dc_stat": "con",
     "recharge": "5-6",
-    "aoe_targets": 2.0
+    "aoe_targets": 2
   },
   {
     "id": "breath_acid",
@@ -542,8 +524,9 @@
       "beast"
     ],
     "save_stat": "dex",
+    "dc_stat": "con",
     "recharge": "5-6",
-    "aoe_targets": 2.0
+    "aoe_targets": 2
   },
   {
     "id": "fey_glamour",
@@ -551,7 +534,11 @@
     "action_type": "save",
     "range": 30,
     "uses_dex": false,
-    "description": "The creature floods the senses of nearby creatures with overwhelming beauty or horror. Each creature within 30 feet that can see it must succeed on a DC {dc} Wisdom saving throw or be charmed until the end of its next turn. A charmed creature cannot take the Attack action and must use its movement to move toward the creature if it can do so safely.",
+    "description": "The creature floods the senses of nearby creatures with overwhelming beauty or horror. Each creature within 30 feet that can see it must succeed on a DC {dc} Wisdom saving throw, taking {damage} psychic damage on a failed save or half on success. A creature that fails is also charmed until the end of its next turn. A charmed creature cannot take the Attack action and must use its movement to move toward the creature if it can do so safely.",
+    "effect": {
+      "condition": "charmed",
+      "expires": "target-next-end"
+    },
     "damage_fallback": [
       "1d6",
       "psychic"
@@ -594,7 +581,11 @@
       "fiend",
       "aberration"
     ],
-    "save_stat": "wis"
+    "save_stat": "wis",
+    "dc_stat": [
+      "wis",
+      "cha"
+    ]
   },
   {
     "id": "earth_eruption",
@@ -602,7 +593,7 @@
     "action_type": "save",
     "range": 20,
     "uses_dex": false,
-    "description": "The creature slams the ground and causes a 20-foot radius patch of earth to heave upward. Each creature standing on the ground in the area must succeed on a DC {dc} Dexterity saving throw or take listed bludgeoning damage and be knocked prone. The area becomes difficult terrain until cleared.",
+    "description": "The creature slams the ground and causes a 20-foot radius patch of earth to heave upward. Each creature standing on the ground in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} bludgeoning damage on a failed save or half on success. A creature that fails is also knocked prone. The area becomes difficult terrain until cleared.",
     "damage_fallback": [
       "2d6",
       "bludgeoning"
@@ -646,6 +637,7 @@
       "any"
     ],
     "save_stat": "dex",
+    "dc_stat": "str",
     "aoe_targets": 1.5
   },
   {
@@ -654,7 +646,7 @@
     "action_type": "save",
     "range": 20,
     "uses_dex": false,
-    "description": "The creature vomits a pool of acid (10-foot radius) at a point within range. Each creature in the area must succeed on a DC {dc} Dexterity saving throw or take listed acid damage. The pool persists for 1 minute. Any creature that enters or starts its turn in the pool takes 1d6 acid damage.",
+    "description": "The creature vomits a pool of acid (10-foot radius) at a point within range. Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} acid damage on a failed save or half on success. The pool persists for 1 minute. Any creature that enters or starts its turn in the pool takes 1d6 acid damage.",
     "damage_fallback": [
       "2d6",
       "acid"
@@ -698,6 +690,7 @@
       "beast"
     ],
     "save_stat": "dex",
+    "dc_stat": "con",
     "aoe_targets": 1.5
   },
   {
@@ -707,36 +700,6 @@
     "range": 30,
     "uses_dex": false,
     "description": "Roots or tendrils burst from the ground in a 20-foot radius centered on a point within range. Each creature in the area must succeed on a DC {dc} Strength saving throw or be restrained until the start of the creature's next turn. The area becomes difficult terrain until the roots are cleared.",
-    "damage_fallback": [
-      "1d6",
-      "piercing"
-    ],
-    "damage_tiers": {
-      "tier1": [
-        "1d6",
-        "piercing"
-      ],
-      "tier2": [
-        "2d6",
-        "piercing"
-      ],
-      "tier3": [
-        "3d6",
-        "piercing"
-      ],
-      "tier4": [
-        "3d8",
-        "piercing"
-      ],
-      "tier5": [
-        "4d8",
-        "piercing"
-      ],
-      "tier6": [
-        "5d8",
-        "piercing"
-      ]
-    },
     "cr_min": 2,
     "cr_max": 30,
     "chassis_affinity": [
@@ -751,7 +714,22 @@
       "any"
     ],
     "save_stat": "str",
-    "aoe_targets": 1.5
+    "dc_stat": [
+      "str",
+      "wis"
+    ],
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "restrained"
+      ],
+      "expires": "source-next-start"
+    },
+    "area": {
+      "type": "sphere",
+      "size": 20
+    }
   },
   {
     "id": "fear_wave",
@@ -759,7 +737,7 @@
     "action_type": "save",
     "range": 30,
     "uses_dex": false,
-    "description": "The creature projects a ripple of primal terror outward. Each creature within 30 feet that can see or hear it must succeed on a DC {dc} Wisdom saving throw or drop whatever it is holding and use its reaction to move away from the creature as far as its movement allows.",
+    "description": "The creature projects a ripple of primal terror outward. Each creature within 30 feet that can see or hear it must succeed on a DC {dc} Wisdom saving throw, taking {damage} psychic damage on a failed save or half on success. A creature that fails also drops whatever it is holding and uses its reaction to move away from the creature as far as its movement allows.",
     "damage_fallback": [
       "1d6",
       "psychic"
@@ -804,6 +782,10 @@
       "beast"
     ],
     "save_stat": "wis",
+    "dc_stat": [
+      "cha",
+      "str"
+    ],
     "aoe_targets": 1.5
   },
   {
@@ -812,7 +794,7 @@
     "action_type": "save",
     "range": 15,
     "uses_dex": false,
-    "description": "The creature releases a pulse of death energy in a 15-foot radius. Each living creature in the area must succeed on a DC {dc} Constitution saving throw or take listed necrotic damage and have their hit point maximum reduced by the same amount until they finish a long rest.",
+    "description": "The creature releases a pulse of death energy in a 15-foot radius. Each living creature in the area must succeed on a DC {dc} Constitution saving throw, taking {damage} necrotic damage on a failed save or half on success. A creature that fails also has its hit point maximum reduced by the damage it took until it finishes a long rest.",
     "damage_fallback": [
       "2d6",
       "necrotic"
@@ -856,6 +838,1656 @@
       "aberration"
     ],
     "save_stat": "con",
+    "dc_stat": [
+      "con",
+      "cha"
+    ],
     "aoe_targets": 1.5
+  },
+  {
+    "id": "wide_sweep",
+    "name": "Wide Sweep",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature swings a limb, tail or weapon in a wide arc (15-foot cone). Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} bludgeoning damage on a failed save or half on success.",
+    "damage_fallback": [
+      "2d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "3d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "4d6",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "5d6",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "6d6",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "8d6",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "skirmisher",
+      "any"
+    ],
+    "tags": [
+      "any"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "str",
+    "aoe_targets": 1.5,
+    "on_save": "half",
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "hammering_slam",
+    "name": "Hammering Slam",
+    "action_type": "save",
+    "range": 10,
+    "uses_dex": false,
+    "description": "The creature brings its full weight down in a blow that shakes everything around it (10-foot radius centered on self). Each other creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} bludgeoning damage on a failed save or half on success. Recharge 5-6.",
+    "damage_fallback": [
+      "2d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "4d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "6d6",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "8d6",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "10d6",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "12d6",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "any"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "str",
+    "recharge": "5-6",
+    "aoe_targets": 2,
+    "on_save": "half",
+    "area": {
+      "type": "radius",
+      "size": 10
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "blinding_grit",
+    "name": "Blinding Grit",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature flings a handful of dirt, ash or grit (15-foot cone). Each creature in the area must succeed on a DC {dc} Dexterity saving throw or be blinded until the end of its next turn.",
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "skirmisher",
+      "any"
+    ],
+    "tags": [
+      "any"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "dex",
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "blinded"
+      ],
+      "expires": "target-next-end"
+    },
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "quill_spray",
+    "name": "Quill Spray",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature shakes loose a spray of quills, spines or barbs (15-foot cone). Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} piercing damage on a failed save or half on success.",
+    "damage_fallback": [
+      "2d6",
+      "piercing"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "piercing"
+      ],
+      "tier2": [
+        "3d6",
+        "piercing"
+      ],
+      "tier3": [
+        "4d6",
+        "piercing"
+      ],
+      "tier4": [
+        "5d6",
+        "piercing"
+      ],
+      "tier5": [
+        "6d6",
+        "piercing"
+      ],
+      "tier6": [
+        "8d6",
+        "piercing"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "skirmisher",
+      "any"
+    ],
+    "tags": [
+      "beast"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "con",
+    "aoe_targets": 1.5,
+    "on_save": "half",
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "venom_spray",
+    "name": "Venom Spray",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature spits a fan of venom (15-foot cone). Each creature in the area must succeed on a DC {dc} Constitution saving throw, taking {damage} poison damage on a failed save or half on success. Recharge 5-6.",
+    "damage_fallback": [
+      "2d6",
+      "poison"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "poison"
+      ],
+      "tier2": [
+        "4d6",
+        "poison"
+      ],
+      "tier3": [
+        "6d6",
+        "poison"
+      ],
+      "tier4": [
+        "8d6",
+        "poison"
+      ],
+      "tier5": [
+        "10d6",
+        "poison"
+      ],
+      "tier6": [
+        "12d6",
+        "poison"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "beast"
+    ],
+    "save_stat": "con",
+    "dc_stat": "con",
+    "recharge": "5-6",
+    "aoe_targets": 2,
+    "on_save": "half",
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "musk_cloud",
+    "name": "Musk Cloud",
+    "action_type": "save",
+    "range": 10,
+    "uses_dex": false,
+    "description": "The creature releases a cloud of reeking musk (10-foot radius centered on self). Each other creature in the area must succeed on a DC {dc} Constitution saving throw or be poisoned until the end of its next turn.",
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "brute",
+      "any"
+    ],
+    "tags": [
+      "beast"
+    ],
+    "save_stat": "con",
+    "dc_stat": "con",
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "poisoned"
+      ],
+      "expires": "target-next-end"
+    },
+    "area": {
+      "type": "radius",
+      "size": 10
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "grave_chill",
+    "name": "Grave Chill",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature breathes out the cold of the grave (15-foot cone). Each creature in the area must succeed on a DC {dc} Constitution saving throw, taking {damage} cold damage on a failed save or half on success.",
+    "damage_fallback": [
+      "2d6",
+      "cold"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "cold"
+      ],
+      "tier2": [
+        "3d6",
+        "cold"
+      ],
+      "tier3": [
+        "4d6",
+        "cold"
+      ],
+      "tier4": [
+        "5d6",
+        "cold"
+      ],
+      "tier5": [
+        "6d6",
+        "cold"
+      ],
+      "tier6": [
+        "8d6",
+        "cold"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "controller",
+      "any"
+    ],
+    "tags": [
+      "undead"
+    ],
+    "save_stat": "con",
+    "dc_stat": "con",
+    "aoe_targets": 1.5,
+    "on_save": "half",
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "bone_volley",
+    "name": "Bone Volley",
+    "action_type": "save",
+    "range": 30,
+    "uses_dex": false,
+    "description": "The creature hurls a hail of bone shards that bursts in a 10-foot radius centered on a point within range. Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} piercing damage on a failed save or half on success. Recharge 5-6.",
+    "damage_fallback": [
+      "2d6",
+      "piercing"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "piercing"
+      ],
+      "tier2": [
+        "4d6",
+        "piercing"
+      ],
+      "tier3": [
+        "6d6",
+        "piercing"
+      ],
+      "tier4": [
+        "8d6",
+        "piercing"
+      ],
+      "tier5": [
+        "10d6",
+        "piercing"
+      ],
+      "tier6": [
+        "12d6",
+        "piercing"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "undead"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "dex",
+    "recharge": "5-6",
+    "aoe_targets": 2,
+    "on_save": "half",
+    "area": {
+      "type": "sphere",
+      "size": 10
+    }
+  },
+  {
+    "id": "grasping_dead",
+    "name": "Grasping Dead",
+    "action_type": "save",
+    "range": 30,
+    "uses_dex": false,
+    "description": "Dead hands claw up from the ground in a 10-foot radius centered on a point within range. Each creature in the area must succeed on a DC {dc} Strength saving throw or be restrained until the start of the creature's next turn.",
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "brute",
+      "any"
+    ],
+    "tags": [
+      "undead"
+    ],
+    "save_stat": "str",
+    "dc_stat": [
+      "str",
+      "cha"
+    ],
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "restrained"
+      ],
+      "expires": "source-next-start"
+    },
+    "area": {
+      "type": "sphere",
+      "size": 10
+    }
+  },
+  {
+    "id": "mind_static",
+    "name": "Mind Static",
+    "action_type": "save",
+    "range": 30,
+    "uses_dex": false,
+    "description": "The creature floods a 10-foot radius centered on a point within range with psychic noise. Each creature in the area must succeed on a DC {dc} Intelligence saving throw, taking {damage} psychic damage on a failed save or half on success.",
+    "damage_fallback": [
+      "2d6",
+      "psychic"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "psychic"
+      ],
+      "tier2": [
+        "3d6",
+        "psychic"
+      ],
+      "tier3": [
+        "4d6",
+        "psychic"
+      ],
+      "tier4": [
+        "5d6",
+        "psychic"
+      ],
+      "tier5": [
+        "6d6",
+        "psychic"
+      ],
+      "tier6": [
+        "8d6",
+        "psychic"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery",
+      "controller",
+      "any"
+    ],
+    "tags": [
+      "aberration"
+    ],
+    "save_stat": "int",
+    "dc_stat": [
+      "int",
+      "wis",
+      "cha"
+    ],
+    "aoe_targets": 1.5,
+    "on_save": "half",
+    "area": {
+      "type": "sphere",
+      "size": 10
+    }
+  },
+  {
+    "id": "caustic_gout",
+    "name": "Caustic Gout",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature heaves up a gout of digestive acid (15-foot cone). Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} acid damage on a failed save or half on success. Recharge 5-6.",
+    "damage_fallback": [
+      "2d6",
+      "acid"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "acid"
+      ],
+      "tier2": [
+        "4d6",
+        "acid"
+      ],
+      "tier3": [
+        "6d6",
+        "acid"
+      ],
+      "tier4": [
+        "8d6",
+        "acid"
+      ],
+      "tier5": [
+        "10d6",
+        "acid"
+      ],
+      "tier6": [
+        "12d6",
+        "acid"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "aberration"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "con",
+    "recharge": "5-6",
+    "aoe_targets": 2,
+    "on_save": "half",
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "clinging_slime",
+    "name": "Clinging Slime",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature sprays ropes of sticky slime (15-foot cone). Each creature in the area must succeed on a DC {dc} Strength saving throw or be restrained until the start of the creature's next turn.",
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "brute",
+      "any"
+    ],
+    "tags": [
+      "aberration"
+    ],
+    "save_stat": "str",
+    "dc_stat": "con",
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "restrained"
+      ],
+      "expires": "source-next-start"
+    },
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "scatter_shot",
+    "name": "Scatter Shot",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature looses a spray of sling stones, darts or shot (15-foot cone). Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} piercing damage on a failed save or half on success.",
+    "damage_fallback": [
+      "2d6",
+      "piercing"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "piercing"
+      ],
+      "tier2": [
+        "3d6",
+        "piercing"
+      ],
+      "tier3": [
+        "4d6",
+        "piercing"
+      ],
+      "tier4": [
+        "5d6",
+        "piercing"
+      ],
+      "tier5": [
+        "6d6",
+        "piercing"
+      ],
+      "tier6": [
+        "8d6",
+        "piercing"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery",
+      "skirmisher",
+      "any"
+    ],
+    "tags": [
+      "humanoid"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "dex",
+    "aoe_targets": 1.5,
+    "on_save": "half",
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "fire_bomb",
+    "name": "Fire Bomb",
+    "action_type": "save",
+    "range": 30,
+    "uses_dex": false,
+    "description": "The creature throws a clay pot of burning oil that bursts in a 10-foot radius centered on a point within range. Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} fire damage on a failed save or half on success. Recharge 5-6.",
+    "damage_fallback": [
+      "2d6",
+      "fire"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "fire"
+      ],
+      "tier2": [
+        "4d6",
+        "fire"
+      ],
+      "tier3": [
+        "6d6",
+        "fire"
+      ],
+      "tier4": [
+        "8d6",
+        "fire"
+      ],
+      "tier5": [
+        "10d6",
+        "fire"
+      ],
+      "tier6": [
+        "12d6",
+        "fire"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "humanoid"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "dex",
+    "recharge": "5-6",
+    "aoe_targets": 2,
+    "on_save": "half",
+    "area": {
+      "type": "sphere",
+      "size": 10
+    }
+  },
+  {
+    "id": "weighted_net",
+    "name": "Weighted Net",
+    "action_type": "save",
+    "range": 20,
+    "uses_dex": false,
+    "description": "The creature throws a weighted net that spreads over a 5-foot radius centered on a point within range. Each creature in the area must succeed on a DC {dc} Dexterity saving throw or be restrained until the start of the creature's next turn.",
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "humanoid"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "dex",
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "restrained"
+      ],
+      "expires": "source-next-start"
+    },
+    "area": {
+      "type": "sphere",
+      "size": 5
+    }
+  },
+  {
+    "id": "crackling_arc",
+    "name": "Crackling Arc",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature throws off a fan of crackling sparks (15-foot cone). Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} lightning damage on a failed save or half on success.",
+    "damage_fallback": [
+      "2d6",
+      "lightning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "lightning"
+      ],
+      "tier2": [
+        "3d6",
+        "lightning"
+      ],
+      "tier3": [
+        "4d6",
+        "lightning"
+      ],
+      "tier4": [
+        "5d6",
+        "lightning"
+      ],
+      "tier5": [
+        "6d6",
+        "lightning"
+      ],
+      "tier6": [
+        "8d6",
+        "lightning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "controller",
+      "any"
+    ],
+    "tags": [
+      "elemental"
+    ],
+    "save_stat": "dex",
+    "dc_stat": [
+      "con",
+      "cha"
+    ],
+    "aoe_targets": 1.5,
+    "on_save": "half",
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "thunderclap_burst",
+    "name": "Thunderclap Burst",
+    "action_type": "save",
+    "range": 10,
+    "uses_dex": false,
+    "description": "The creature collapses in on itself and bursts back out with a deafening crack (10-foot radius centered on self). Each other creature in the area must succeed on a DC {dc} Constitution saving throw, taking {damage} thunder damage on a failed save or half on success. Recharge 5-6.",
+    "damage_fallback": [
+      "2d6",
+      "thunder"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "thunder"
+      ],
+      "tier2": [
+        "4d6",
+        "thunder"
+      ],
+      "tier3": [
+        "6d6",
+        "thunder"
+      ],
+      "tier4": [
+        "8d6",
+        "thunder"
+      ],
+      "tier5": [
+        "10d6",
+        "thunder"
+      ],
+      "tier6": [
+        "12d6",
+        "thunder"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "elemental"
+    ],
+    "save_stat": "con",
+    "dc_stat": [
+      "con",
+      "cha"
+    ],
+    "recharge": "5-6",
+    "aoe_targets": 2,
+    "on_save": "half",
+    "area": {
+      "type": "radius",
+      "size": 10
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "cinder_cloud",
+    "name": "Cinder Cloud",
+    "action_type": "save",
+    "range": 10,
+    "uses_dex": false,
+    "description": "The creature sheds a swirl of stinging ash and dust (10-foot radius centered on self). Each other creature in the area must succeed on a DC {dc} Constitution saving throw or be blinded until the end of its next turn.",
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "brute",
+      "any"
+    ],
+    "tags": [
+      "elemental"
+    ],
+    "save_stat": "con",
+    "dc_stat": "con",
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "blinded"
+      ],
+      "expires": "target-next-end"
+    },
+    "area": {
+      "type": "radius",
+      "size": 10
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "wave_of_malice",
+    "name": "Wave of Malice",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature lets its hatred wash outward (15-foot cone). Each creature in the area must succeed on a DC {dc} Wisdom saving throw, taking {damage} psychic damage on a failed save or half on success.",
+    "damage_fallback": [
+      "2d6",
+      "psychic"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "psychic"
+      ],
+      "tier2": [
+        "3d6",
+        "psychic"
+      ],
+      "tier3": [
+        "4d6",
+        "psychic"
+      ],
+      "tier4": [
+        "5d6",
+        "psychic"
+      ],
+      "tier5": [
+        "6d6",
+        "psychic"
+      ],
+      "tier6": [
+        "8d6",
+        "psychic"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "controller",
+      "any"
+    ],
+    "tags": [
+      "fiend"
+    ],
+    "save_stat": "wis",
+    "dc_stat": [
+      "wis",
+      "cha"
+    ],
+    "aoe_targets": 1.5,
+    "on_save": "half",
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "hellfire_burst",
+    "name": "Hellfire Burst",
+    "action_type": "save",
+    "range": 30,
+    "uses_dex": false,
+    "description": "The creature calls up a burst of infernal flame in a 10-foot radius centered on a point within range. Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} fire damage on a failed save or half on success. Recharge 5-6.",
+    "damage_fallback": [
+      "2d6",
+      "fire"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "fire"
+      ],
+      "tier2": [
+        "4d6",
+        "fire"
+      ],
+      "tier3": [
+        "6d6",
+        "fire"
+      ],
+      "tier4": [
+        "8d6",
+        "fire"
+      ],
+      "tier5": [
+        "10d6",
+        "fire"
+      ],
+      "tier6": [
+        "12d6",
+        "fire"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "fiend"
+    ],
+    "save_stat": "dex",
+    "dc_stat": [
+      "con",
+      "cha"
+    ],
+    "recharge": "5-6",
+    "aoe_targets": 2,
+    "on_save": "half",
+    "area": {
+      "type": "sphere",
+      "size": 10
+    }
+  },
+  {
+    "id": "brimstone_fumes",
+    "name": "Brimstone Fumes",
+    "action_type": "save",
+    "range": 10,
+    "uses_dex": false,
+    "description": "The creature vents choking sulfur fumes (10-foot radius centered on self). Each other creature in the area must succeed on a DC {dc} Constitution saving throw or be poisoned until the end of its next turn.",
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "brute",
+      "any"
+    ],
+    "tags": [
+      "fiend"
+    ],
+    "save_stat": "con",
+    "dc_stat": "con",
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "poisoned"
+      ],
+      "expires": "target-next-end"
+    },
+    "area": {
+      "type": "radius",
+      "size": 10
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "thorn_burst",
+    "name": "Thorn Burst",
+    "action_type": "save",
+    "range": 30,
+    "uses_dex": false,
+    "description": "The creature makes a knot of briars burst in a 10-foot radius centered on a point within range. Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} piercing damage on a failed save or half on success.",
+    "damage_fallback": [
+      "2d6",
+      "piercing"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "piercing"
+      ],
+      "tier2": [
+        "3d6",
+        "piercing"
+      ],
+      "tier3": [
+        "4d6",
+        "piercing"
+      ],
+      "tier4": [
+        "5d6",
+        "piercing"
+      ],
+      "tier5": [
+        "6d6",
+        "piercing"
+      ],
+      "tier6": [
+        "8d6",
+        "piercing"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "artillery",
+      "controller",
+      "any"
+    ],
+    "tags": [
+      "fey"
+    ],
+    "save_stat": "dex",
+    "dc_stat": [
+      "con",
+      "cha"
+    ],
+    "aoe_targets": 1.5,
+    "on_save": "half",
+    "area": {
+      "type": "sphere",
+      "size": 10
+    }
+  },
+  {
+    "id": "starfall",
+    "name": "Starfall",
+    "action_type": "save",
+    "range": 30,
+    "uses_dex": false,
+    "description": "The creature calls down a shower of falling starlight in a 10-foot radius centered on a point within range. Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} radiant damage on a failed save or half on success. Recharge 5-6.",
+    "damage_fallback": [
+      "2d6",
+      "radiant"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "radiant"
+      ],
+      "tier2": [
+        "4d6",
+        "radiant"
+      ],
+      "tier3": [
+        "6d6",
+        "radiant"
+      ],
+      "tier4": [
+        "8d6",
+        "radiant"
+      ],
+      "tier5": [
+        "10d6",
+        "radiant"
+      ],
+      "tier6": [
+        "12d6",
+        "radiant"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "fey"
+    ],
+    "save_stat": "dex",
+    "dc_stat": [
+      "con",
+      "cha"
+    ],
+    "recharge": "5-6",
+    "aoe_targets": 2,
+    "on_save": "half",
+    "area": {
+      "type": "sphere",
+      "size": 10
+    }
+  },
+  {
+    "id": "glimmer_dust",
+    "name": "Glimmer Dust",
+    "action_type": "save",
+    "range": 30,
+    "uses_dex": false,
+    "description": "The creature scatters a puff of glittering dust in a 10-foot radius centered on a point within range. Each creature in the area must succeed on a DC {dc} Constitution saving throw or be blinded until the end of its next turn.",
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "fey"
+    ],
+    "save_stat": "con",
+    "dc_stat": [
+      "wis",
+      "cha"
+    ],
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "blinded"
+      ],
+      "expires": "target-next-end"
+    },
+    "area": {
+      "type": "sphere",
+      "size": 10
+    }
+  },
+  {
+    "id": "steam_vent",
+    "name": "Steam Vent",
+    "action_type": "save",
+    "range": 10,
+    "uses_dex": false,
+    "description": "The creature vents scalding steam (10-foot radius centered on self). Each other creature in the area must succeed on a DC {dc} Constitution saving throw, taking {damage} fire damage on a failed save or half on success.",
+    "damage_fallback": [
+      "2d6",
+      "fire"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "fire"
+      ],
+      "tier2": [
+        "3d6",
+        "fire"
+      ],
+      "tier3": [
+        "4d6",
+        "fire"
+      ],
+      "tier4": [
+        "5d6",
+        "fire"
+      ],
+      "tier5": [
+        "6d6",
+        "fire"
+      ],
+      "tier6": [
+        "8d6",
+        "fire"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "controller",
+      "any"
+    ],
+    "tags": [
+      "construct"
+    ],
+    "save_stat": "con",
+    "dc_stat": "con",
+    "aoe_targets": 1.5,
+    "on_save": "half",
+    "area": {
+      "type": "radius",
+      "size": 10
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "shrapnel_burst",
+    "name": "Shrapnel Burst",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature fires a spray of nails, gears and broken plating (15-foot cone). Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} piercing damage on a failed save or half on success. Recharge 5-6.",
+    "damage_fallback": [
+      "2d6",
+      "piercing"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "piercing"
+      ],
+      "tier2": [
+        "4d6",
+        "piercing"
+      ],
+      "tier3": [
+        "6d6",
+        "piercing"
+      ],
+      "tier4": [
+        "8d6",
+        "piercing"
+      ],
+      "tier5": [
+        "10d6",
+        "piercing"
+      ],
+      "tier6": [
+        "12d6",
+        "piercing"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "construct"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "dex",
+    "recharge": "5-6",
+    "aoe_targets": 2,
+    "on_save": "half",
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "binding_cables",
+    "name": "Binding Cables",
+    "action_type": "save",
+    "range": 30,
+    "uses_dex": false,
+    "description": "The creature fires a tangle of cables that spreads over a 5-foot radius centered on a point within range. Each creature in the area must succeed on a DC {dc} Strength saving throw or be restrained until the start of the creature's next turn.",
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "construct"
+    ],
+    "save_stat": "str",
+    "dc_stat": "dex",
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "restrained"
+      ],
+      "expires": "source-next-start"
+    },
+    "area": {
+      "type": "sphere",
+      "size": 5
+    }
+  },
+  {
+    "id": "ember_snort",
+    "name": "Ember Snort",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature snorts a short gout of sparks and embers (15-foot cone). Each creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} fire damage on a failed save or half on success.",
+    "damage_fallback": [
+      "2d6",
+      "fire"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "fire"
+      ],
+      "tier2": [
+        "3d6",
+        "fire"
+      ],
+      "tier3": [
+        "4d6",
+        "fire"
+      ],
+      "tier4": [
+        "5d6",
+        "fire"
+      ],
+      "tier5": [
+        "6d6",
+        "fire"
+      ],
+      "tier6": [
+        "8d6",
+        "fire"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "skirmisher",
+      "any"
+    ],
+    "tags": [
+      "dragon"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "con",
+    "aoe_targets": 1.5,
+    "on_save": "half",
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "wing_gale",
+    "name": "Wing Gale",
+    "action_type": "save",
+    "range": 10,
+    "uses_dex": false,
+    "description": "The creature beats its wings hard enough to batter everything nearby (10-foot radius centered on self). Each other creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} bludgeoning damage on a failed save or half on success. Recharge 5-6.",
+    "damage_fallback": [
+      "2d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "4d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "6d6",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "8d6",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "10d6",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "12d6",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "artillery",
+      "any"
+    ],
+    "tags": [
+      "dragon"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "str",
+    "recharge": "5-6",
+    "aoe_targets": 2,
+    "on_save": "half",
+    "area": {
+      "type": "radius",
+      "size": 10
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "foul_vapor",
+    "name": "Foul Vapor",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature breathes out a puff of sour, stinging vapor (15-foot cone). Each creature in the area must succeed on a DC {dc} Constitution saving throw or be poisoned until the end of its next turn.",
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "brute",
+      "any"
+    ],
+    "tags": [
+      "dragon"
+    ],
+    "save_stat": "con",
+    "dc_stat": "con",
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "poisoned"
+      ],
+      "expires": "target-next-end"
+    },
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "frenzied_thrash",
+    "name": "Frenzied Thrash",
+    "action_type": "save",
+    "range": 10,
+    "uses_dex": false,
+    "description": "The creature thrashes with claws, horns and tail in every direction (10-foot radius centered on self). Each other creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} slashing damage on a failed save or half on success.",
+    "damage_fallback": [
+      "2d6",
+      "slashing"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "slashing"
+      ],
+      "tier2": [
+        "3d6",
+        "slashing"
+      ],
+      "tier3": [
+        "4d6",
+        "slashing"
+      ],
+      "tier4": [
+        "5d6",
+        "slashing"
+      ],
+      "tier5": [
+        "6d6",
+        "slashing"
+      ],
+      "tier6": [
+        "8d6",
+        "slashing"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "skirmisher",
+      "any"
+    ],
+    "tags": [
+      "monstrosity"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "str",
+    "aoe_targets": 1.5,
+    "on_save": "half",
+    "area": {
+      "type": "radius",
+      "size": 10
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "crushing_stomp",
+    "name": "Crushing Stomp",
+    "action_type": "save",
+    "range": 10,
+    "uses_dex": false,
+    "description": "The creature rears up and stamps down with its full weight (10-foot radius centered on self). Each other creature in the area must succeed on a DC {dc} Dexterity saving throw, taking {damage} bludgeoning damage on a failed save or half on success. Recharge 5-6.",
+    "damage_fallback": [
+      "2d6",
+      "bludgeoning"
+    ],
+    "damage_tiers": {
+      "tier1": [
+        "2d6",
+        "bludgeoning"
+      ],
+      "tier2": [
+        "4d6",
+        "bludgeoning"
+      ],
+      "tier3": [
+        "6d6",
+        "bludgeoning"
+      ],
+      "tier4": [
+        "8d6",
+        "bludgeoning"
+      ],
+      "tier5": [
+        "10d6",
+        "bludgeoning"
+      ],
+      "tier6": [
+        "12d6",
+        "bludgeoning"
+      ]
+    },
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "brute",
+      "skirmisher",
+      "any"
+    ],
+    "tags": [
+      "monstrosity"
+    ],
+    "save_stat": "dex",
+    "dc_stat": "str",
+    "recharge": "5-6",
+    "aoe_targets": 2,
+    "on_save": "half",
+    "area": {
+      "type": "radius",
+      "size": 10
+    },
+    "range_units": "self"
+  },
+  {
+    "id": "stiffening_gaze",
+    "name": "Stiffening Gaze",
+    "action_type": "save",
+    "range": 15,
+    "uses_dex": false,
+    "description": "The creature fixes a stare on those before it that stiffens flesh toward stone (15-foot cone). Each creature in the area must succeed on a DC {dc} Constitution saving throw or be restrained until the start of the creature's next turn.",
+    "cr_min": 0,
+    "cr_max": 30,
+    "chassis_affinity": [
+      "controller",
+      "brute",
+      "any"
+    ],
+    "tags": [
+      "monstrosity"
+    ],
+    "save_stat": "con",
+    "dc_stat": "con",
+    "aoe_targets": 1.5,
+    "on_save": "none",
+    "control": {
+      "conditions": [
+        "restrained"
+      ],
+      "expires": "source-next-start"
+    },
+    "area": {
+      "type": "cone",
+      "size": 15
+    },
+    "range_units": "self"
   }
 ]

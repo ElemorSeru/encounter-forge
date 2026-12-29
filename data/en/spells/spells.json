@@ -1,8 +1,9 @@
 [
   {
-    "name": "blade ward",
+    "name": "deflecting aura",
     "school": "abjuration",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "humanoid",
@@ -11,13 +12,14 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Concentration, up to 1 minute. Whenever a creature makes an attack roll against you before the spell ends, the attacker subtracts 1d4 from the attack roll."
+      "description": "Concentration, up to 1 minute. A creature that makes an attack roll against you subtracts 1d4 from it."
     }
   },
   {
     "name": "resistance",
     "school": "abjuration",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "humanoid",
@@ -26,13 +28,21 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Touch a willing creature. Once before the spell ends, it can roll a d4 and add it to one saving throw."
+      "description": "Touch a willing creature and choose Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Radiant, Slashing, or Thunder damage. For up to 1 minute with Concentration, the target can reduce damage of that type by 1d4, once per turn.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "range_units": "touch",
+      "rules": "2024"
     }
   },
   {
-    "name": "absorb elements",
+    "name": "elemental soak",
     "school": "abjuration",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "elemental",
@@ -42,13 +52,14 @@
     "fallback": {
       "type": "util",
       "activation_type": "reaction",
-      "description": "You gain resistance to the triggering damage type until the start of your next turn, and the next creature you hit takes an extra 1d6 of that damage type."
+      "description": "Cast when you take damage. You have Resistance to that damage type until the start of your next turn, and your next hit deals an extra 1d6 damage of that type."
     }
   },
   {
     "name": "mage armor",
     "school": "abjuration",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "humanoid",
@@ -57,13 +68,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "A willing creature's AC becomes 13 + its Dexterity modifier if it wears no armor."
+      "description": "A willing creature's AC becomes 13 + its Dexterity modifier if it wears no armor.",
+      "concentration": false,
+      "duration": {
+        "value": "8",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "protection from evil and good",
     "school": "abjuration",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "fiend",
@@ -72,13 +90,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target is protected against aberrations, celestials, elementals, fey, fiends, and undead. They have disadvantage on attack rolls and cannot charm, frighten, or possess the target."
+      "description": "The target is protected against aberrations, celestials, elementals, fey, fiends, and undead. They have disadvantage on attack rolls and cannot charm, frighten, or possess the target.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "shield",
     "school": "abjuration",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "any"
@@ -86,13 +111,20 @@
     "fallback": {
       "type": "util",
       "activation_type": "reaction",
-      "description": "You gain +5 to AC, including against the triggering attack, until the start of your next turn. Also blocks magic missile."
+      "description": "You gain +5 to AC, including against the triggering attack, until the start of your next turn. Also blocks magic missile.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "round"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "sanctuary",
     "school": "abjuration",
     "cantrip": false,
+    "level": 1,
     "tier_min": 2,
     "tags": [
       "humanoid",
@@ -101,13 +133,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Hostile creatures must succeed on a Wisdom saving throw to attack the warded creature. The spell ends if the warded creature attacks or casts an offensive spell."
+      "description": "Hostile creatures must succeed on a Wisdom saving throw to attack the warded creature. The spell ends if the warded creature attacks or casts an offensive spell.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "lesser restoration",
     "school": "abjuration",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "humanoid",
@@ -115,13 +154,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "End one disease or one condition (blinded, deafened, paralyzed, or poisoned) afflicting the target."
+      "description": "End one disease or one condition (blinded, deafened, paralyzed, or poisoned) afflicting the target.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "warding bond",
     "school": "abjuration",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "humanoid",
@@ -129,13 +175,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target gains +1 to AC and saving throws, and resistance to all damage. The caster takes the same amount of damage the target takes."
+      "description": "The target gains +1 to AC and saving throws, and resistance to all damage. The caster takes the same amount of damage the target takes.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "arcane lock",
     "school": "abjuration",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "construct",
@@ -143,13 +196,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Magically lock a door, window, or container. Only those with the password or the caster can open it normally."
+      "description": "Magically lock a door, window, or container. Only those with the password or the caster can open it normally.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "disp"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "counterspell",
     "school": "abjuration",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "aberration",
@@ -160,26 +220,40 @@
     "fallback": {
       "type": "util",
       "activation_type": "reaction",
-      "description": "The spellcasting creature makes a Constitution saving throw. On a failed save, the spell dissipates with no effect and, if cast with a slot, the slot is not expended by the caster."
+      "description": "The spellcasting creature makes a Constitution saving throw. On a failed save, the spell dissipates with no effect and, if cast with a slot, the slot is not expended by the caster.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "dispel magic",
     "school": "abjuration",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "any"
     ],
     "fallback": {
       "type": "util",
-      "description": "End one magical effect on a target. Effects of 4th level or higher require an ability check (DC 10 + spell level) to dispel."
+      "description": "End one magical effect on a target. Effects of 4th level or higher require an ability check (DC 10 + spell level) to dispel.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "magic circle",
     "school": "abjuration",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "fiend",
@@ -188,13 +262,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "A 10-foot-radius, 20-foot-tall cylinder bars one creature type from entering voluntarily and prevents them from charming, frightening, or possessing creatures inside."
+      "description": "A 10-foot-radius, 20-foot-tall cylinder bars one creature type from entering voluntarily and prevents them from charming, frightening, or possessing creatures inside.",
+      "concentration": false,
+      "duration": {
+        "value": "@item.level - 2",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "protection from energy",
     "school": "abjuration",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "elemental",
@@ -203,13 +284,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target has resistance to one chosen damage type (acid, cold, fire, lightning, or thunder) for the duration."
+      "description": "The target has resistance to one chosen damage type (acid, cold, fire, lightning, or thunder) for the duration.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "banishment",
     "school": "abjuration",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "fiend",
@@ -223,13 +311,20 @@
         "0",
         "force"
       ],
-      "description": "On a failed Charisma save, the target is banished to a harmless demiplane. If concentration is held for 1 minute, the banishment becomes permanent."
+      "description": "On a failed Charisma save, the target is banished to a harmless demiplane. If concentration is held for 1 minute, the banishment becomes permanent.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "death ward",
     "school": "abjuration",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "undead",
@@ -238,13 +333,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Once before the spell ends, if the target would drop to 0 HP it instead drops to 1 HP and the spell ends."
+      "description": "Once before the spell ends, if the target would drop to 0 HP it instead drops to 1 HP and the spell ends.",
+      "concentration": false,
+      "duration": {
+        "value": "8",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "stoneskin",
     "school": "abjuration",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "elemental",
@@ -253,13 +355,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target gains resistance to nonmagical bludgeoning, piercing, and slashing damage for the duration."
+      "description": "The target has resistance to bludgeoning, piercing, and slashing damage for the duration.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "globe of invulnerability",
     "school": "abjuration",
     "cantrip": false,
+    "level": 6,
     "tier_min": 5,
     "tags": [
       "dragon",
@@ -268,13 +377,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Spells of 5th level or lower cast from outside the 10-foot sphere cannot affect creatures or objects within it."
+      "description": "Spells of 5th level or lower cast from outside the 10-foot sphere cannot affect creatures or objects within it.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "wall of force",
     "school": "abjuration",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "aberration",
@@ -283,13 +399,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "An invisible, forceful wall springs into existence. It is immune to all damage and cannot be dispelled except by disintegrate or wish."
+      "description": "An invisible, forceful wall springs into existence. It is immune to all damage and cannot be dispelled except by disintegrate or wish.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "mind blank",
     "school": "abjuration",
     "cantrip": false,
+    "level": 8,
     "tier_min": 6,
     "tags": [
       "aberration",
@@ -298,13 +421,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target is immune to psychic damage and cannot be charmed, frightened, sensed, or targeted by divination magic for 24 hours."
+      "description": "The target is immune to psychic damage and can't be charmed. Magic can't sense its emotions, read its thoughts, detect its location, gather information about it, observe it remotely or control its mind for 24 hours.",
+      "concentration": false,
+      "duration": {
+        "value": "24",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "acid splash",
     "school": "evocation",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "elemental",
@@ -317,13 +447,26 @@
       "damage": [
         "1d6",
         "acid"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "range": 60,
+      "range_units": "ft",
+      "area": {
+        "type": "sphere",
+        "size": 5
+      }
     }
   },
   {
-    "name": "create bonfire",
+    "name": "ember patch",
     "school": "conjuration",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "elemental",
@@ -343,6 +486,7 @@
     "name": "fog cloud",
     "school": "conjuration",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "elemental",
@@ -351,13 +495,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "A 20-foot-radius sphere of fog heavily obscures all creatures inside. The fog can be dispersed by a strong wind."
+      "description": "A 20-foot-radius sphere of fog heavily obscures all creatures inside. The fog can be dispersed by a strong wind.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "grease",
     "school": "conjuration",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "elemental",
@@ -371,13 +522,20 @@
         "0",
         "bludgeoning"
       ],
-      "description": "The 10-foot square becomes difficult terrain. Creatures entering or starting their turn there make a Dexterity save or fall prone."
+      "description": "The 10-foot square becomes difficult terrain. Creatures entering or starting their turn there make a Dexterity save or fall prone.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "unseen servant",
     "school": "conjuration",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "undead",
@@ -386,13 +544,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "An invisible, mindless force performs simple tasks (carry, clean, pour, hold) within 60 feet at your command."
+      "description": "An invisible, mindless force performs simple tasks (carry, clean, pour, hold) within 60 feet at your command.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "misty step",
     "school": "conjuration",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "fey",
@@ -402,13 +567,20 @@
     "fallback": {
       "type": "util",
       "activation_type": "bonus",
-      "description": "Teleport up to 30 feet to an unoccupied space you can see."
+      "description": "Teleport up to 30 feet to an unoccupied space you can see.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "web",
     "school": "conjuration",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "beast",
@@ -422,13 +594,20 @@
         "0",
         "bludgeoning"
       ],
-      "description": "A 20-foot Cube fills with sticky webbing (Difficult Terrain). On a failed Dexterity save, creatures are Restrained while in the webs. A Restrained creature can take an action to make a Strength (Athletics) check against your spell save DC to break free. Webs are flammable."
+      "description": "A 20-foot Cube fills with sticky webbing (Difficult Terrain). On a failed Dexterity save, creatures are Restrained while in the webs. A Restrained creature can take an action to make a Strength (Athletics) check against your spell save DC to break free. Webs are flammable.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
-    "name": "cloud of daggers",
+    "name": "razor squall",
     "school": "conjuration",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "fiend",
@@ -448,6 +627,7 @@
     "name": "flaming sphere",
     "school": "conjuration",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "elemental",
@@ -460,13 +640,20 @@
       "damage": [
         "2d6",
         "fire"
-      ]
+      ],
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "sleet storm",
     "school": "conjuration",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "elemental",
@@ -480,13 +667,20 @@
         "0",
         "cold"
       ],
-      "description": "A 20-foot-tall, 40-foot-radius cylinder fills with freezing rain. The area is heavily obscured and difficult terrain. Creatures starting there make a Dexterity save or fall prone."
+      "description": "A 40-foot-tall, 20-foot-radius cylinder fills with sleet. The area is heavily obscured and difficult terrain. A creature that enters the area for the first time on a turn or starts its turn there makes a Dexterity save or falls prone and loses concentration.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "stinking cloud",
     "school": "conjuration",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "beast",
@@ -500,13 +694,20 @@
         "0",
         "poison"
       ],
-      "description": "A 20-foot-radius sphere of nauseating gas appears. On a failed Constitution save, a creature wastes its action on its turn (no movement, actions, or bonus actions)."
+      "description": "A 20-foot-radius sphere of nauseating gas appears. On a failed Constitution save, a creature wastes its action on its turn (no movement, actions, or bonus actions).",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
-    "name": "summon undead",
+    "name": "grave servant",
     "school": "conjuration",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "undead",
@@ -514,13 +715,14 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "An undead spirit (ghost, skeleton, or zombie form) appears and obeys your verbal commands for the duration."
+      "description": "A spirit of the dead takes shape nearby and does what you tell it until the spell ends."
     }
   },
   {
     "name": "conjure animals",
     "school": "conjuration",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "beast",
@@ -534,13 +736,20 @@
         "3d10",
         "slashing"
       ],
-      "description": "A Large pack of spectral animals appears at a point within range. Creatures within 10 feet of the pack make a Dexterity save or take 3d10 Slashing damage. You can move the pack 30 feet per turn as part of your move. A creature makes this save only once per turn."
+      "description": "A Large pack of spectral animals appears at a point within range. Creatures within 10 feet of the pack make a Dexterity save or take 3d10 Slashing damage. You can move the pack 30 feet per turn as part of your move. A creature makes this save only once per turn.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "dimension door",
     "school": "conjuration",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "aberration",
@@ -549,13 +758,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Teleport yourself to any location within 500 feet. You can bring one willing creature of your size or smaller."
+      "description": "Teleport yourself to any location within 500 feet. You can bring one willing creature of your size or smaller.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
-    "name": "evard's black tentacles",
+    "name": "black tentacles",
     "school": "conjuration",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "aberration",
@@ -563,17 +779,27 @@
     ],
     "fallback": {
       "type": "save",
-      "save_stat": "dex",
+      "save_stat": "str",
       "damage": [
         "3d6",
         "bludgeoning"
-      ]
+      ],
+      "on_save": "none",
+      "range": 90,
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024",
+      "description": "Choose a 20-foot square of visible ground within range. Tentacles make it Difficult Terrain for up to 1 minute with Concentration. Each creature there makes a Strength save. On failure, it takes {damage} damage and becomes Restrained until the spell ends. A successful save causes no damage or restraint. A creature also saves when it enters the area or ends its turn there, at most once per turn. A Restrained creature can spend an action on a Strength (Athletics) check against your spell save DC to free itself. The GM tracks the area, repeat saves, restraint and escape."
     }
   },
   {
     "name": "conjure elemental",
     "school": "conjuration",
     "cantrip": false,
+    "level": 5,
     "tier_min": 4,
     "tags": [
       "elemental",
@@ -581,13 +807,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "An elemental appears and obeys your verbal commands. If you lose concentration, it is no longer bound and may become hostile."
+      "description": "An elemental appears and obeys your verbal commands. If you lose concentration, it is no longer bound and may become hostile.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "cloudkill",
     "school": "conjuration",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "elemental",
@@ -600,13 +833,20 @@
       "damage": [
         "5d8",
         "poison"
-      ]
+      ],
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "teleportation circle",
     "school": "conjuration",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "aberration",
@@ -615,13 +855,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "A glowing 10-foot circle appears. Creatures inside are transported to a permanent circle whose sigil sequence you know."
+      "description": "A glowing 10-foot circle appears. Creatures inside are transported to a permanent circle whose sigil sequence you know.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "round"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "plane shift",
     "school": "conjuration",
     "cantrip": false,
+    "level": 7,
     "tier_min": 5,
     "tags": [
       "fiend",
@@ -635,13 +882,20 @@
         "0",
         "force"
       ],
-      "description": "On a failed Charisma save, the target is transported to a random location on another plane of existence."
+      "description": "On a failed Charisma save, the target is transported to a random location on another plane of existence.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "gate",
     "school": "conjuration",
     "cantrip": false,
+    "level": 9,
     "tier_min": 6,
     "tags": [
       "fiend",
@@ -650,13 +904,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "You conjure a portal to a named plane. A named extraplanar creature within 60 feet must succeed on a Charisma saving throw or be drawn through the portal."
+      "description": "You conjure a portal to a named plane. A named extraplanar creature within 60 feet must succeed on a Charisma saving throw or be drawn through the portal.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "guidance",
     "school": "divination",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "humanoid",
@@ -665,13 +926,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Touch a willing creature. Once before the spell ends, it can roll a d4 and add it to one ability check."
+      "description": "Touch a willing creature and choose a skill. Until the spell ends, it adds 1d4 to any ability check using that skill.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "true strike",
     "school": "divination",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "aberration",
@@ -680,26 +948,40 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Make one weapon attack using your spellcasting modifier instead of Strength or Dexterity. On a hit, add 1d6 radiant damage."
+      "description": "Make one attack with the weapon used to cast the spell, using your spellcasting ability for the attack and damage rolls instead of Strength or Dexterity. The damage can be radiant or the weapon's normal type. The attack deals extra radiant damage at levels 5 (1d6), 11 (2d6) and 17 (3d6).",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "detect magic",
     "school": "divination",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "any"
     ],
     "fallback": {
       "type": "util",
-      "description": "Sense the presence of magic within 30 feet. See a faint aura around magical objects and creatures, and know the school of each."
+      "description": "Sense the presence of magic within 30 feet. See a faint aura around magical objects and creatures, and know the school of each.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "identify",
     "school": "divination",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "construct",
@@ -708,13 +990,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Learn the properties of a magic item, how to use them, and whether any spells are affecting it."
+      "description": "Learn the properties of a magic item, how to use them, and whether any spells are affecting it.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "comprehend languages",
     "school": "divination",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "humanoid",
@@ -723,13 +1012,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Understand the literal meaning of any spoken language heard or any written language seen for 1 hour."
+      "description": "Understand the literal meaning of any spoken language heard or any written language seen for 1 hour.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "detect thoughts",
     "school": "divination",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "aberration",
@@ -738,13 +1034,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Read the surface thoughts of creatures within 30 feet. Probing deeper requires the target to succeed on a Wisdom save."
+      "description": "Read the surface thoughts of creatures within 30 feet. Probing deeper requires the target to succeed on a Wisdom save.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "see invisibility",
     "school": "divination",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "aberration",
@@ -753,13 +1056,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "See invisible creatures and objects as if they were visible, and see into the Ethereal Plane up to 60 feet."
+      "description": "See invisible creatures and objects as if they were visible, and see into the Ethereal Plane up to 60 feet.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "locate object",
     "school": "divination",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "construct",
@@ -768,13 +1078,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Sense the direction of a known object within 1,000 feet, or the nearest object of a specified kind."
+      "description": "Sense the direction of a known object within 1,000 feet, or the nearest object of a specified kind.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "find traps",
     "school": "divination",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "humanoid",
@@ -783,13 +1100,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Sense the presence (but not location or nature) of any trap within 120 feet."
+      "description": "Sense the presence (but not location or nature) of any trap within 120 feet.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "arcane eye",
     "school": "divination",
     "cantrip": false,
+    "level": 4,
     "tier_min": 3,
     "tags": [
       "aberration",
@@ -798,13 +1122,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "An invisible magical eye appears. See through it with darkvision up to 30 feet; move it 30 feet per turn."
+      "description": "An invisible magical eye appears. See through it with darkvision up to 30 feet; move it 30 feet per turn.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "clairvoyance",
     "school": "divination",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "aberration",
@@ -813,13 +1144,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Create a sensor at any location within 1 mile you know. See or hear through it as if you were standing there."
+      "description": "Create a sensor at any location within 1 mile you know. See or hear through it as if you were standing there.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "speak with dead",
     "school": "divination",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "undead",
@@ -828,13 +1166,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Imbue a corpse with a semblance of life. It can answer up to 5 questions about its knowledge and experiences."
+      "description": "Imbue a corpse with a semblance of life. It can answer up to 5 questions about its knowledge and experiences.",
+      "concentration": false,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "locate creature",
     "school": "divination",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "beast",
@@ -843,13 +1188,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Sense the direction and distance of a specific creature you describe or a familiar creature within 1,000 feet."
+      "description": "Sense the direction and distance of a specific creature you describe or a familiar creature within 1,000 feet.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "divination",
     "school": "divination",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "humanoid",
@@ -858,13 +1210,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Receive an omen about the outcome of a specific action you plan within the next 30 minutes."
+      "description": "Receive an omen about the outcome of a specific action you plan within the next 30 minutes.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "true seeing",
     "school": "divination",
     "cantrip": false,
+    "level": 6,
     "tier_min": 5,
     "tags": [
       "aberration",
@@ -873,13 +1232,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target gains truesight (120 ft radius), sees through magical darkness, invisible creatures, illusions, and into the Ethereal Plane."
+      "description": "The target gains truesight (120 ft radius), sees through magical darkness, invisible creatures, illusions, and into the Ethereal Plane.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "legend lore",
     "school": "divination",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "dragon",
@@ -888,13 +1254,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Learn the most noteworthy lore about a legendary person, place, or object; including any spells, weaknesses, or significant abilities."
+      "description": "Learn the most noteworthy lore about a legendary person, place, or object; including any spells, weaknesses, or significant abilities.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "scrying",
     "school": "divination",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "aberration",
@@ -908,13 +1281,20 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Wisdom save (with bonuses based on familiarity), you see and hear through a sensor near the target for up to 10 minutes."
+      "description": "On a failed Wisdom save (with bonuses based on familiarity), you see and hear through a sensor near the target for up to 10 minutes.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "find the path",
     "school": "divination",
     "cantrip": false,
+    "level": 6,
     "tier_min": 5,
     "tags": [
       "beast",
@@ -923,13 +1303,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "You always know the most direct physical route to a specific location you are familiar with on the same plane."
+      "description": "You always know the most direct physical route to a specific location you are familiar with on the same plane.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "day"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "foresight",
     "school": "divination",
     "cantrip": false,
+    "level": 9,
     "tier_min": 6,
     "tags": [
       "aberration",
@@ -938,13 +1325,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target cannot be surprised; has advantage on attack rolls, ability checks, and saving throws; and attacks against it have disadvantage."
+      "description": "The target has advantage on attack rolls, ability checks, and saving throws, and attacks against it have disadvantage.",
+      "concentration": false,
+      "duration": {
+        "value": "8",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "astral projection",
     "school": "divination",
     "cantrip": false,
+    "level": 9,
     "tier_min": 6,
     "tags": [
       "aberration",
@@ -953,13 +1347,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Your astral body enters the Astral Plane, leaving your physical body behind in suspended animation on the plane you left."
+      "description": "Your astral body enters the Astral Plane, leaving your physical body behind in suspended animation on the plane you left.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "disp"
+      },
+      "rules": "2024"
     }
   },
   {
-    "name": "friends",
+    "name": "honeyed word",
     "school": "enchantment",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "humanoid",
@@ -969,13 +1370,14 @@
     "fallback": {
       "type": "save",
       "save_stat": "wis",
-      "description": "Target makes a Wisdom saving throw or has the Charmed condition for the duration. The spell ends early if the target takes damage or if you make an attack roll, deal damage, or force anyone to make a saving throw. The target knows it was Charmed by you when the spell ends."
+      "description": "One creature makes a Wisdom save. On a failure it's Charmed by you until the spell ends. The spell ends early if the target is hurt, or if you attack, deal damage or make anyone roll a save. Afterward the target knows you charmed it."
     }
   },
   {
-    "name": "mind sliver",
+    "name": "jarring thought",
     "school": "enchantment",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "aberration",
@@ -989,13 +1391,15 @@
         "1d6",
         "psychic"
       ],
-      "description": "On a failed Intelligence save, the target takes 1d6 Psychic damage and subtracts 1d4 from the next saving throw it makes before the end of your next turn."
+      "description": "The target makes an Intelligence save. On a failure it takes {damage} damage, and it subtracts 1d4 from the next save it makes before your next turn ends.",
+      "range": 60
     }
   },
   {
     "name": "bane",
     "school": "enchantment",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "fiend",
@@ -1009,13 +1413,20 @@
         "0",
         "psychic"
       ],
-      "description": "Up to 3 creatures subtract 1d4 from all attack rolls and saving throws for the duration."
+      "description": "Up to 3 creatures subtract 1d4 from all attack rolls and saving throws for the duration.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "charm person",
     "school": "enchantment",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "fey",
@@ -1029,13 +1440,20 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Wisdom save, the target is charmed and regards you as a friendly acquaintance. It knows it was charmed when the spell ends."
+      "description": "On a failed Wisdom save, the target is charmed and regards you as a friendly acquaintance. It knows it was charmed when the spell ends.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "command",
     "school": "enchantment",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "fiend",
@@ -1049,13 +1467,20 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Wisdom save, the target obeys a one-word command (Approach, Drop, Flee, Grovel, Halt) on its next turn."
+      "description": "On a failed Wisdom save, the target obeys a one-word command (Approach, Drop, Flee, Grovel, Halt) on its next turn.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "dissonant whispers",
     "school": "enchantment",
     "cantrip": false,
+    "level": 1,
     "tier_min": 2,
     "tags": [
       "aberration",
@@ -1069,13 +1494,20 @@
         "3d6",
         "psychic"
       ],
-      "description": "On a failed Wisdom save, takes 3d6 Psychic damage and must immediately use its Reaction, if available, to move as far away from you as it can via the safest route. On a success, half damage only, no forced movement."
+      "description": "On a failed Wisdom save, takes 3d6 Psychic damage and must immediately use its Reaction, if available, to move as far away from you as it can via the safest route. On a success, half damage only, no forced movement.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "enthrall",
     "school": "enchantment",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "fey",
@@ -1089,13 +1521,20 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Wisdom save, the creature has disadvantage on Perception checks to notice anyone other than you for 1 minute."
+      "description": "On a failed Wisdom save, the creature has a -10 penalty to Wisdom (Perception) checks and passive Perception until the spell ends. A creature you or your companions are fighting succeeds automatically.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "hold person",
     "school": "enchantment",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "humanoid",
@@ -1109,13 +1548,20 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Wisdom save, the target is paralyzed. It repeats the save at the end of each of its turns."
+      "description": "On a failed Wisdom save, the target is paralyzed. It repeats the save at the end of each of its turns.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "suggestion",
     "school": "enchantment",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "fey",
@@ -1129,13 +1575,20 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Wisdom save, the target follows a reasonable suggestion for up to 8 hours, until completed, or until harmed."
+      "description": "On a failed Wisdom save, the target follows a reasonable suggestion for up to 8 hours, until completed, or until harmed.",
+      "concentration": true,
+      "duration": {
+        "value": "8",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "fear",
     "school": "enchantment",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "fiend",
@@ -1149,13 +1602,20 @@
         "0",
         "psychic"
       ],
-      "description": "Creatures in a 30-foot cone make a Wisdom save or become frightened and must use their movement to flee, dropping anything held."
+      "description": "Creatures in a 30-foot cone make a Wisdom save or become frightened and must use their movement to flee, dropping anything held.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "hypnotic pattern",
     "school": "enchantment",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "fey",
@@ -1169,13 +1629,20 @@
         "0",
         "psychic"
       ],
-      "description": "Creatures in a 30-foot cube make a Wisdom save or are incapacitated and have 0 speed for the duration. Being shaken or taking damage ends the effect."
+      "description": "Creatures in a 30-foot cube that can see the pattern make a Wisdom save or are charmed for the duration. While charmed, a creature is incapacitated and has a speed of 0. Taking damage, or someone using an action to shake it, ends the effect.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
-    "name": "enemies abound",
+    "name": "friend or foe",
     "school": "enchantment",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "aberration",
@@ -1189,13 +1656,14 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Intelligence save, the target loses the ability to distinguish friend from foe, treating all creatures as enemies until the spell ends."
+      "description": "The target makes an Intelligence save. On a failure it can't tell friend from foe until the spell ends, and treats every creature as an enemy."
     }
   },
   {
     "name": "charm monster",
     "school": "enchantment",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "fey",
@@ -1209,13 +1677,20 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Wisdom save (with advantage if the creature is hostile), the target is charmed for 1 hour or until harmed."
+      "description": "On a failed Wisdom save (with advantage if the creature is hostile), the target is charmed for 1 hour or until harmed.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "compulsion",
     "school": "enchantment",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "fey",
@@ -1229,13 +1704,20 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Wisdom save, you can force the target to move in a direction on each of its turns, using its movement toward a location."
+      "description": "On a failed Wisdom save, you can force the target to move in a direction on each of its turns, using its movement toward a location.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "dominate person",
     "school": "enchantment",
     "cantrip": false,
+    "level": 5,
     "tier_min": 4,
     "tags": [
       "fiend",
@@ -1249,13 +1731,20 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Wisdom save, the target is dominated. It obeys your mental commands and is incapacitated when told to act against its nature."
+      "description": "On a failed Wisdom save, the target is dominated. It obeys your mental commands and is incapacitated when told to act against its nature.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "hold monster",
     "school": "enchantment",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "fiend",
@@ -1269,13 +1758,20 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Wisdom save, the target is paralyzed. It repeats the save at the end of each of its turns."
+      "description": "On a failed Wisdom save, the target is paralyzed. It repeats the save at the end of each of its turns.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "dominate monster",
     "school": "enchantment",
     "cantrip": false,
+    "level": 8,
     "tier_min": 5,
     "tags": [
       "fiend",
@@ -1289,13 +1785,20 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Wisdom save, the target is dominated. It obeys your mental commands and takes actions you dictate."
+      "description": "On a failed Wisdom save, the target is dominated. It obeys your mental commands and takes actions you dictate.",
+      "concentration": true,
+      "duration": {
+        "value": "1 + (@item.level - 8) * 7",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "symbol",
     "school": "enchantment",
     "cantrip": false,
+    "level": 7,
     "tier_min": 5,
     "tags": [
       "fiend",
@@ -1309,13 +1812,20 @@
         "0",
         "psychic"
       ],
-      "description": "A glyph triggers one effect (hopelessness, insanity, pain, sleep, stunning, discord, fear, or death) on creatures that fail a saving throw appropriate to the chosen effect."
+      "description": "A glyph triggers one effect (hopelessness, insanity, pain, sleep, stunning, discord, fear, or death) on creatures that fail a saving throw appropriate to the chosen effect.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "dstr"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "feeblemind",
     "school": "enchantment",
     "cantrip": false,
+    "level": 8,
     "tier_min": 5,
     "tags": [
       "aberration",
@@ -1336,6 +1846,7 @@
     "name": "power word stun",
     "school": "enchantment",
     "cantrip": false,
+    "level": 8,
     "tier_min": 6,
     "tags": [
       "aberration",
@@ -1344,13 +1855,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "If the target has 150 Hit Points or fewer, it has the Stunned condition and makes a Constitution save at the end of each turn to end it. If it has more than 150 HP, its Speed is 0 until the start of your next turn instead."
+      "description": "If the target has 150 Hit Points or fewer, it has the Stunned condition and makes a Constitution save at the end of each turn to end it. If it has more than 150 HP, its Speed is 0 until the start of your next turn instead.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "fire bolt",
     "school": "evocation",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "elemental",
@@ -1362,13 +1880,20 @@
       "damage": [
         "1d10",
         "fire"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "eldritch blast",
     "school": "evocation",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "fiend",
@@ -1380,13 +1905,24 @@
       "damage": [
         "1d10",
         "force"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "attacks": 1,
+      "attack_scaling": "cantrip",
+      "range": 120,
+      "target_type": "creatureOrObject"
     }
   },
   {
     "name": "ray of frost",
     "school": "evocation",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "elemental",
@@ -1399,13 +1935,21 @@
         "1d8",
         "cold"
       ],
-      "description": "On a hit, takes 1d8 Cold damage and its Speed is reduced by 10 feet until the start of your next turn."
+      "description": "On a hit, takes {damage} damage and its Speed is reduced by 10 feet until the start of your next turn.",
+      "range": 60,
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "burning hands",
     "school": "evocation",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "elemental",
@@ -1418,13 +1962,25 @@
       "damage": [
         "3d6",
         "fire"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "range_units": "self",
+      "area": {
+        "type": "cone",
+        "size": 15
+      }
     }
   },
   {
     "name": "thunderwave",
     "school": "evocation",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "elemental",
@@ -1437,13 +1993,25 @@
       "damage": [
         "2d8",
         "thunder"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "range_units": "self",
+      "area": {
+        "type": "cube",
+        "size": 15
+      }
     }
   },
   {
     "name": "shatter",
     "school": "evocation",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "elemental",
@@ -1456,13 +2024,27 @@
       "damage": [
         "3d8",
         "thunder"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "range": 60,
+      "range_units": "ft",
+      "area": {
+        "type": "sphere",
+        "size": 10,
+        "affects": "creatureOrObject"
+      }
     }
   },
   {
     "name": "scorching ray",
     "school": "evocation",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "elemental",
@@ -1474,13 +2056,23 @@
       "damage": [
         "2d6",
         "fire"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "attacks": 3,
+      "range": 120,
+      "target_type": "creatureOrObject"
     }
   },
   {
     "name": "spiritual weapon",
     "school": "evocation",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "humanoid",
@@ -1496,13 +2088,20 @@
       "activation_type": "bonus",
       "description": "Bonus Action to cast. A spectral weapon appears within range and makes an immediate melee spell attack for 1d8 Force damage. Concentration, up to 1 minute. As a Bonus Action on later turns, move it 20 feet and attack again.",
       "melee": true,
-      "add_modifier": true
+      "add_modifier": true,
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "fireball",
     "school": "evocation",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "elemental",
@@ -1515,13 +2114,26 @@
       "damage": [
         "8d6",
         "fire"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "range": 150,
+      "range_units": "ft",
+      "area": {
+        "type": "sphere",
+        "size": 20
+      }
     }
   },
   {
     "name": "lightning bolt",
     "school": "evocation",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "elemental",
@@ -1534,13 +2146,26 @@
       "damage": [
         "8d6",
         "lightning"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "range_units": "self",
+      "area": {
+        "type": "line",
+        "size": 100,
+        "width": 5
+      }
     }
   },
   {
     "name": "call lightning",
     "school": "evocation",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "elemental",
@@ -1553,13 +2178,20 @@
       "damage": [
         "3d10",
         "lightning"
-      ]
+      ],
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "wall of fire",
     "school": "evocation",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "elemental",
@@ -1572,13 +2204,20 @@
       "damage": [
         "5d8",
         "fire"
-      ]
+      ],
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "ice storm",
     "school": "evocation",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "elemental",
@@ -1588,16 +2227,38 @@
     "fallback": {
       "type": "save",
       "save_stat": "dex",
-      "damage": [
-        "4d8",
-        "cold"
-      ]
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "damage_parts": [
+        [
+          "2d10",
+          "bludgeoning"
+        ],
+        [
+          "4d6",
+          "cold"
+        ]
+      ],
+      "range": 300,
+      "description": "Hail fills a 20-foot-radius, 40-foot-high Cylinder centered within range. Creatures in the area take {damage} damage on a failed save, or half as much on a successful save. The ground in the area is Difficult Terrain until the end of the caster's next turn.",
+      "on_save": "half",
+      "range_units": "ft",
+      "area": {
+        "type": "cylinder",
+        "size": 20,
+        "height": 40
+      }
     }
   },
   {
     "name": "cone of cold",
     "school": "evocation",
     "cantrip": false,
+    "level": 5,
     "tier_min": 4,
     "tags": [
       "elemental",
@@ -1610,13 +2271,25 @@
       "damage": [
         "8d8",
         "cold"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "range_units": "self",
+      "area": {
+        "type": "cone",
+        "size": 60
+      }
     }
   },
   {
     "name": "flame strike",
     "school": "evocation",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "fiend",
@@ -1626,16 +2299,38 @@
     "fallback": {
       "type": "save",
       "save_stat": "dex",
-      "damage": [
-        "4d6",
-        "fire"
-      ]
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "damage_parts": [
+        [
+          "5d6",
+          "fire"
+        ],
+        [
+          "5d6",
+          "radiant"
+        ]
+      ],
+      "range": 60,
+      "description": "Flame fills a 10-foot-radius, 40-foot-high Cylinder centered within range. Creatures in the area take {damage} damage on a failed save, or half as much on a successful save.",
+      "on_save": "half",
+      "range_units": "ft",
+      "area": {
+        "type": "cylinder",
+        "size": 10,
+        "height": 40
+      }
     }
   },
   {
     "name": "chain lightning",
     "school": "evocation",
     "cantrip": false,
+    "level": 6,
     "tier_min": 5,
     "tags": [
       "elemental",
@@ -1648,13 +2343,20 @@
       "damage": [
         "10d8",
         "lightning"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "sunburst",
     "school": "evocation",
     "cantrip": false,
+    "level": 8,
     "tier_min": 5,
     "tags": [
       "fey",
@@ -1667,13 +2369,26 @@
       "damage": [
         "12d6",
         "radiant"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "range": 150,
+      "range_units": "ft",
+      "area": {
+        "type": "sphere",
+        "size": 60
+      }
     }
   },
   {
     "name": "fire storm",
     "school": "evocation",
     "cantrip": false,
+    "level": 7,
     "tier_min": 5,
     "tags": [
       "elemental",
@@ -1686,13 +2401,28 @@
       "damage": [
         "7d10",
         "fire"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "range": 150,
+      "range_units": "ft",
+      "area": {
+        "type": "cube",
+        "size": 10,
+        "count": 10,
+        "contiguous": true
+      }
     }
   },
   {
-    "name": "power word pain",
+    "name": "wracking agony",
     "school": "evocation",
     "cantrip": false,
+    "level": 7,
     "tier_min": 5,
     "tags": [
       "fiend",
@@ -1706,13 +2436,14 @@
         "0",
         "psychic"
       ],
-      "description": "The target must succeed on a Constitution saving throw or be wracked with agony. While in pain, the target's Speed is 0, it can't take Reactions, and it has Disadvantage on attack rolls and ability checks. The target can repeat the save at the end of each of its turns, ending the effect on a success."
+      "description": "The target makes a Constitution save. On a failure pain overwhelms it: its Speed is 0, it can't take Reactions, and it has Disadvantage on attack rolls and ability checks. It repeats the save at the end of each of its turns, and a success ends the spell."
     }
   },
   {
     "name": "meteor swarm",
     "school": "evocation",
     "cantrip": false,
+    "level": 9,
     "tier_min": 6,
     "tags": [
       "dragon",
@@ -1722,16 +2453,39 @@
     "fallback": {
       "type": "save",
       "save_stat": "dex",
-      "damage": [
-        "20d6",
-        "fire"
-      ]
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "damage_parts": [
+        [
+          "20d6",
+          "fire"
+        ],
+        [
+          "20d6",
+          "bludgeoning"
+        ]
+      ],
+      "range": 1,
+      "range_units": "mi",
+      "description": "Choose four different points you can see within range. Each creates a 40-foot-radius Sphere. Creatures in any sphere take {damage} damage on a failed save, or half as much on a successful save. A creature in overlapping spheres is affected only once. Nonmagical objects in the area also take damage unless worn or carried, and flammable objects ignite.",
+      "on_save": "half",
+      "area": {
+        "type": "sphere",
+        "size": 40,
+        "count": 4,
+        "affects": "creatureOrObject"
+      }
     }
   },
   {
     "name": "minor illusion",
     "school": "illusion",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "fey",
@@ -1740,13 +2494,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Create a sound or image (up to 5 feet) within range. Creatures can use an action to make an Investigation check to disbelieve."
+      "description": "Create a sound or image (up to 5 feet) within range. Creatures can use an action to make an Investigation check to disbelieve.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "dancing lights",
     "school": "illusion",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "fey",
@@ -1755,13 +2516,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Up to 4 torch-sized lights appear and can move 60 feet per turn. They shed dim light but reveal your location."
+      "description": "Up to 4 torch-sized lights appear and can move 60 feet per turn. They shed dim light but reveal your location.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "silent image",
     "school": "illusion",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "fey",
@@ -1770,13 +2538,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Create a 15-foot cube image with no sound, smell, or other sensory effects. Creatures may use an action to disbelieve."
+      "description": "Create a 15-foot cube image with no sound, smell, or other sensory effects. Creatures may use an action to disbelieve.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "disguise self",
     "school": "illusion",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "fey",
@@ -1785,13 +2560,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Alter your appearance (height \u00b11 foot, weight, facial features). A creature touching you or succeeding on an Investigation check sees through the disguise."
+      "description": "Alter your appearance (height ±1 foot, weight, facial features). A creature touching you or succeeding on an Investigation check sees through the disguise.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "color spray",
     "school": "illusion",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "fey",
@@ -1805,13 +2587,20 @@
         "0",
         "radiant"
       ],
-      "description": "Each creature in a 15-foot Cone must succeed on a Constitution saving throw or have the Blinded condition until the end of your next turn. No HP threshold, all creatures are affected."
+      "description": "Each creature in a 15-foot Cone must succeed on a Constitution saving throw or have the Blinded condition until the end of your next turn. No HP threshold, all creatures are affected.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "mirror image",
     "school": "illusion",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "fey",
@@ -1820,13 +2609,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Three illusory duplicates appear. When targeted, roll to determine whether the attack hits a duplicate (which then disappears) or you."
+      "description": "Three illusory duplicates appear. When targeted, roll to determine whether the attack hits a duplicate (which then disappears) or you.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "blur",
     "school": "illusion",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "fey",
@@ -1835,13 +2631,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Attackers have disadvantage on attack rolls against you for the duration."
+      "description": "Attackers have disadvantage on attack rolls against you for the duration.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "invisibility",
     "school": "illusion",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "fey",
@@ -1850,13 +2653,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target becomes invisible until the spell ends, it attacks, or it casts a spell."
+      "description": "The target becomes invisible until the spell ends, it attacks, or it casts a spell.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "phantasmal force",
     "school": "illusion",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "fey",
@@ -1870,13 +2680,20 @@
         "2d8",
         "psychic"
       ],
-      "description": "On a failed Intelligence save, the target perceives a phantasmal object or creature only it can see. If the phantasm represents a threat, it can deal 2d8 Psychic damage per turn. The target can use a Study action (Intelligence Investigation vs. DC) to disbelieve and end the spell."
+      "description": "On a failed Intelligence save, the target perceives a phantasmal object or creature only it can see. If the phantasm represents a threat, it can deal 2d8 Psychic damage per turn. The target can use a Study action (Intelligence Investigation vs. DC) to disbelieve and end the spell.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
-    "name": "nathair's mischief",
+    "name": "fickle glamour",
     "school": "illusion",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "fey",
@@ -1890,13 +2707,14 @@
         "0",
         "psychic"
       ],
-      "description": "On a failed Dexterity save, creatures in a 20-foot cube are affected by a random magical effect: blinded, poisoned, incapacitated, or beset by flashes of light."
+      "description": "Each creature in a 20-foot cube makes a Dexterity save. On a failure a random effect takes hold of it: Blinded, Poisoned, Incapacitated, or dazzled by bursts of light."
     }
   },
   {
     "name": "major image",
     "school": "illusion",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "fey",
@@ -1905,13 +2723,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Create a 20-foot cube image with sound, smell, and temperature. Creatures may use an action to disbelieve with an Investigation check."
+      "description": "Create a 20-foot cube image with sound, smell, and temperature. Creatures may use an action to disbelieve with an Investigation check.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "phantom steed",
     "school": "illusion",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "fey",
@@ -1920,13 +2745,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "A Large quasi-real horse-like creature appears with 100-foot speed and can carry one rider. It disappears after 1 hour or if it drops to 0 HP."
+      "description": "A Large quasi-real horse-like creature appears with 100-foot speed and can carry one rider. It disappears after 1 hour or if it drops to 0 HP.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "greater invisibility",
     "school": "illusion",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "fey",
@@ -1935,13 +2767,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target becomes invisible for the duration. This invisibility does not end when it attacks or casts spells."
+      "description": "The target becomes invisible for the duration. This invisibility does not end when it attacks or casts spells.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "hallucinatory terrain",
     "school": "illusion",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "fey",
@@ -1950,13 +2789,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Up to a 150-foot cube of terrain is disguised as different terrain. Creatures physically interacting with it may make an Investigation check to disbelieve."
+      "description": "Up to a 150-foot cube of terrain is disguised as different terrain. Creatures physically interacting with it may make an Investigation check to disbelieve.",
+      "concentration": false,
+      "duration": {
+        "value": "24",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "phantasmal killer",
     "school": "illusion",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "fey",
@@ -1969,13 +2815,20 @@
       "damage": [
         "4d10",
         "psychic"
-      ]
+      ],
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "seeming",
     "school": "illusion",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "fey",
@@ -1984,13 +2837,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Change the appearance of any number of creatures within range. Each can look like any creature of similar size for 8 hours."
+      "description": "Change the appearance of any number of creatures within range. Each can look like any creature of similar size for 8 hours.",
+      "concentration": false,
+      "duration": {
+        "value": "8",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "mislead",
     "school": "illusion",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "fey",
@@ -1999,13 +2859,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "You become invisible and simultaneously create an illusory copy of yourself that you can move and speak through for 1 hour."
+      "description": "You become invisible and simultaneously create an illusory copy of yourself that you can move and speak through for 1 hour.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "weird",
     "school": "illusion",
     "cantrip": false,
+    "level": 9,
     "tier_min": 6,
     "tags": [
       "aberration",
@@ -2018,13 +2885,20 @@
       "damage": [
         "4d10",
         "psychic"
-      ]
+      ],
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "project image",
     "school": "illusion",
     "cantrip": false,
+    "level": 7,
     "tier_min": 6,
     "tags": [
       "fey",
@@ -2033,13 +2907,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Create an illusory copy of yourself at any location you know within 500 miles. You see and hear through it and can cast spells from its location."
+      "description": "Create an illusory copy of yourself at any location you know within 500 miles. You see and hear through it and can cast spells from its location.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "day"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "chill touch",
     "school": "necromancy",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "undead",
@@ -2052,14 +2933,22 @@
         "1d10",
         "necrotic"
       ],
-      "description": "Melee spell attack. On a hit, takes 1d10 Necrotic damage and can't regain Hit Points until the end of your next turn.",
-      "melee": true
+      "description": "Melee spell attack. On a hit, takes {damage} damage and can't regain Hit Points until the end of your next turn.",
+      "melee": true,
+      "range_units": "touch",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
-    "name": "toll the dead",
+    "name": "hasten the end",
     "school": "necromancy",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "undead",
@@ -2073,13 +2962,19 @@
         "1d8",
         "necrotic"
       ],
-      "description": "On a failed Wisdom save, takes 1d8 Necrotic damage or 1d12 Necrotic damage if the target is missing any Hit Points."
+      "description": "The target makes a Wisdom save. On a failure it takes {damage} damage, or {wounded_damage} damage if it's already missing Hit Points. A success means no damage.",
+      "range": 60,
+      "wounded_damage": [
+        "1d12",
+        "necrotic"
+      ]
     }
   },
   {
     "name": "inflict wounds",
     "school": "necromancy",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "undead",
@@ -2093,13 +2988,21 @@
         "2d10",
         "necrotic"
       ],
-      "description": "The target makes a Constitution saving throw, taking 2d10 Necrotic damage on a failed save or half as much on a successful one."
+      "description": "The target makes a Constitution saving throw, taking {damage} damage on a failed save or half as much on a successful one.",
+      "range_units": "touch",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "false life",
     "school": "necromancy",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "undead",
@@ -2108,13 +3011,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "You gain 2d4 + 4 Temporary Hit Points."
+      "description": "You gain 2d4 + 4 Temporary Hit Points.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "ray of sickness",
     "school": "necromancy",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "undead",
@@ -2127,13 +3037,21 @@
         "2d8",
         "poison"
       ],
-      "description": "On a hit, takes 2d8 Poison damage and has the Poisoned condition until the end of your next turn. No additional saving throw required."
+      "description": "On a hit, takes {damage} damage and has the Poisoned condition until the end of your next turn. No additional saving throw required.",
+      "range": 60,
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "blindness/deafness",
     "school": "necromancy",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "undead",
@@ -2147,13 +3065,20 @@
         "0",
         "necrotic"
       ],
-      "description": "On a failed Constitution save, the target is blinded or deafened (your choice) until the spell ends. It repeats the save at the end of each of its turns."
+      "description": "On a failed Constitution save, the target is blinded or deafened (your choice) until the spell ends. It repeats the save at the end of each of its turns.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "ray of enfeeblement",
     "school": "necromancy",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "undead",
@@ -2167,13 +3092,20 @@
         "0",
         "necrotic"
       ],
-      "description": "On a failed Constitution save, target has Disadvantage on Strength-based D20 Tests and subtracts 1d8 from all its damage rolls for the duration. Repeats save at end of each turn. On a successful save, only has Disadvantage on its next attack roll."
+      "description": "On a failed Constitution save, target has Disadvantage on Strength-based D20 Tests and subtracts 1d8 from all its damage rolls for the duration. Repeats save at end of each turn. On a successful save, only has Disadvantage on its next attack roll.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "gentle repose",
     "school": "necromancy",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "undead",
@@ -2181,13 +3113,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Ward a corpse from decay and from being raised as undead for 10 days."
+      "description": "Ward a corpse from decay and from being raised as undead for 10 days.",
+      "concentration": false,
+      "duration": {
+        "value": "10",
+        "units": "day"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "animate dead",
     "school": "necromancy",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "undead",
@@ -2195,13 +3134,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Animate up to 3 piles of bones or corpses as undead (skeletons or zombies). They obey your spoken commands."
+      "description": "Animate up to 3 piles of bones or corpses as undead (skeletons or zombies). They obey your spoken commands.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "bestow curse",
     "school": "necromancy",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "undead",
@@ -2215,13 +3161,20 @@
         "0",
         "necrotic"
       ],
-      "description": "On a failed Wisdom save, the target is cursed. Options: disadvantage on all checks with one ability; disadvantage on saves against your spells; waste action on Wisdom check or do nothing; take extra 1d8 necrotic from your attacks."
+      "description": "On a failed Wisdom save, the target is cursed. Options: disadvantage on all checks with one ability; disadvantage on saves against your spells; waste action on Wisdom check or do nothing; take extra 1d8 necrotic from your attacks.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "vampiric touch",
     "school": "necromancy",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "undead",
@@ -2235,13 +3188,20 @@
         "necrotic"
       ],
       "melee": true,
-      "description": "Melee spell attack, dealing {damage} damage. The caster regains HP equal to half the damage dealt."
+      "description": "Melee spell attack, dealing {damage} damage. The caster regains HP equal to half the damage dealt.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "blight",
     "school": "necromancy",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "undead",
@@ -2254,13 +3214,20 @@
       "damage": [
         "8d8",
         "necrotic"
-      ]
+      ],
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
-    "name": "shadow of moil",
+    "name": "shroud of black flame",
     "school": "necromancy",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "undead",
@@ -2269,13 +3236,14 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Flames of darkness surround you. Creatures that hit you take 2d8 necrotic damage. All nonmagical light within 10 feet of you is extinguished."
+      "description": "Dark fire wraps around you until the spell ends. A creature that hits you takes 2d8 necrotic damage, and nonmagical light within 10 feet of you goes out."
     }
   },
   {
-    "name": "danse macabre",
+    "name": "rouse the fallen",
     "school": "necromancy",
     "cantrip": false,
+    "level": 5,
     "tier_min": 4,
     "tags": [
       "undead",
@@ -2283,13 +3251,14 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Animate up to 5 corpses as skeletons or zombies that obey your verbal commands for the duration."
+      "description": "Up to 5 corpses rise as skeletons or zombies and follow your spoken orders until the spell ends."
     }
   },
   {
     "name": "contagion",
     "school": "necromancy",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "undead",
@@ -2297,19 +3266,28 @@
       "elemental"
     ],
     "fallback": {
-      "type": "attack",
+      "type": "save",
+      "save_stat": "con",
       "damage": [
-        "0",
-        "poison"
+        "11d8",
+        "necrotic"
       ],
-      "description": "On a hit with a melee spell attack, the target becomes poisoned. After 3 failed Constitution saves, it succumbs to a disease (Blinding Sickness, Filth Fever, Flesh Rot, Mindfire, Seizure, or Slimy Doom).",
-      "melee": true
+      "on_save": "none",
+      "description": "The target makes a Constitution save. On a failure it takes {damage} damage and is poisoned. Choose an ability when you cast the spell: while poisoned, the target has disadvantage on saves with it. The target repeats the save at the end of each of its turns. After three successes the spell ends, and after three failures it lasts 7 days.",
+      "range_units": "touch",
+      "concentration": false,
+      "duration": {
+        "value": "7",
+        "units": "day"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "antilife shell",
     "school": "necromancy",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "undead",
@@ -2318,13 +3296,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "A shimmering barrier prevents living creatures (not undead or constructs) from entering within 10 feet of you."
+      "description": "A shimmering barrier prevents living creatures (not undead or constructs) from entering within 10 feet of you.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "circle of death",
     "school": "necromancy",
     "cantrip": false,
+    "level": 6,
     "tier_min": 5,
     "tags": [
       "undead",
@@ -2335,15 +3320,28 @@
       "type": "save",
       "save_stat": "con",
       "damage": [
-        "8d6",
+        "8d8",
         "necrotic"
-      ]
+      ],
+      "range": 150,
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024",
+      "range_units": "ft",
+      "area": {
+        "type": "sphere",
+        "size": 60
+      }
     }
   },
   {
     "name": "harm",
     "school": "necromancy",
     "cantrip": false,
+    "level": 6,
     "tier_min": 5,
     "tags": [
       "undead",
@@ -2356,13 +3354,20 @@
         "14d6",
         "necrotic"
       ],
-      "save_stat": "con"
+      "save_stat": "con",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "finger of death",
     "school": "necromancy",
     "cantrip": false,
+    "level": 7,
     "tier_min": 6,
     "tags": [
       "undead",
@@ -2373,15 +3378,23 @@
       "type": "save",
       "save_stat": "con",
       "damage": [
-        "7d8",
+        "7d8+30",
         "necrotic"
-      ]
+      ],
+      "range": 60,
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "power word kill",
     "school": "enchantment",
     "cantrip": false,
+    "level": 9,
     "tier_min": 6,
     "tags": [
       "undead",
@@ -2390,13 +3403,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "If the target has 100 Hit Points or fewer, it dies instantly. If it has more than 100 HP, it takes 12d12 Psychic damage. No saving throw."
+      "description": "If the target has 100 Hit Points or fewer, it dies instantly. If it has more than 100 HP, it takes 12d12 Psychic damage. No saving throw.",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "shillelagh",
     "school": "transmutation",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "beast",
@@ -2404,20 +3424,23 @@
       "elemental"
     ],
     "fallback": {
-      "type": "attack",
-      "damage": [
-        "1d8",
-        "bludgeoning"
-      ],
-      "melee": true,
-      "description": "Melee spell attack, dealing {damage} damage. The weapon is empowered by nature magic and uses the caster's spellcasting modifier for attack and damage rolls.",
-      "add_modifier": true
+      "type": "util",
+      "activation_type": "bonus",
+      "range_units": "self",
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "description": "Empower a Club or Quarterstaff you're holding for 1 minute. Its melee attacks can use your spellcasting ability for attack and damage, and its damage die becomes a d8. Choose Force damage or the weapon's normal damage type when an attack deals damage. The die becomes a d10 at level 5, a d12 at level 11, and 2d6 at level 17. Recasting this spell or letting go of the weapon ends the effect. Apply these changes to the weapon before attacking.",
+      "concentration": false,
+      "rules": "2024"
     }
   },
   {
     "name": "poison spray",
-    "school": "transmutation",
+    "school": "necromancy",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "beast",
@@ -2425,18 +3448,25 @@
       "aberration"
     ],
     "fallback": {
-      "type": "save",
-      "save_stat": "con",
+      "type": "attack",
       "damage": [
         "1d12",
         "poison"
-      ]
+      ],
+      "range": 30,
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
-    "name": "thunderclap",
+    "name": "concussive pulse",
     "school": "transmutation",
     "cantrip": true,
+    "level": 0,
     "tier_min": 1,
     "tags": [
       "elemental",
@@ -2456,6 +3486,7 @@
     "name": "expeditious retreat",
     "school": "transmutation",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "beast",
@@ -2465,13 +3496,20 @@
     "fallback": {
       "type": "util",
       "activation_type": "bonus",
-      "description": "Take the Dash action as a bonus action on each of your turns for the duration."
+      "description": "Take the Dash action as a bonus action on each of your turns for the duration.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "jump",
     "school": "transmutation",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "beast",
@@ -2480,13 +3518,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target's jumping distance triples for the duration."
+      "description": "Once on each of its turns until the spell ends, the target can jump up to 30 feet by spending 10 feet of movement.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "longstrider",
     "school": "transmutation",
     "cantrip": false,
+    "level": 1,
     "tier_min": 1,
     "tags": [
       "beast",
@@ -2495,13 +3540,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target's speed increases by 10 feet for the duration."
+      "description": "The target's speed increases by 10 feet for the duration.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "alter self",
     "school": "transmutation",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "aberration",
@@ -2510,13 +3562,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Transform to gain one of: different appearance, natural weapons (2d6 bludgeoning, +3 to hit), or the ability to breathe water."
+      "description": "Transform to gain one of: a different appearance, natural weapons (unarmed strikes deal 1d6 damage and use your spellcasting ability), or gills and a swim speed equal to your speed.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "enlarge/reduce",
     "school": "transmutation",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "construct",
@@ -2525,13 +3584,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "On a failed Constitution save, the target grows to Large size (advantage on Strength, +1d4 to weapon damage) or shrinks to Tiny size (disadvantage on Strength, -1d4 to weapon damage)."
+      "description": "On a failed Constitution save, the target grows to Large size (advantage on Strength, +1d4 to weapon damage) or shrinks to Tiny size (disadvantage on Strength, -1d4 to weapon damage).",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "spider climb",
     "school": "transmutation",
     "cantrip": false,
+    "level": 2,
     "tier_min": 2,
     "tags": [
       "beast",
@@ -2540,13 +3606,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target can climb difficult surfaces including ceilings without ability checks for the duration."
+      "description": "The target can climb difficult surfaces including ceilings without ability checks for the duration.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "gaseous form",
     "school": "transmutation",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "elemental",
@@ -2555,13 +3628,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "Transform into a cloud of mist with a fly speed of 10 feet. Immune to nonmagical B/P/S damage, resistant to all other damage, and can't speak."
+      "description": "Transform into a misty cloud with a fly speed of 10 feet that can hover. The target has resistance to bludgeoning, piercing, and slashing damage, is immune to the prone condition, has advantage on Strength, Dexterity, and Constitution saves, and can't talk, attack or cast spells.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "fly",
     "school": "transmutation",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "fey",
@@ -2570,13 +3650,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target gains a flying speed of 60 feet for the duration."
+      "description": "The target gains a flying speed of 60 feet for the duration.",
+      "concentration": true,
+      "duration": {
+        "value": "10",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "haste",
     "school": "transmutation",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "humanoid",
@@ -2585,13 +3672,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "The target's speed doubles, it gains +2 to AC and advantage on Dexterity saves, and it can take one additional action each turn."
+      "description": "The target's speed doubles, it gains +2 to AC and advantage on Dexterity saves, and it can take one additional action each turn.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "slow",
     "school": "transmutation",
     "cantrip": false,
+    "level": 3,
     "tier_min": 3,
     "tags": [
       "construct",
@@ -2605,13 +3699,20 @@
         "0",
         "psychic"
       ],
-      "description": "Up to six creatures in a 40-foot Cube make a Wisdom save. On a failure: Speed halved, -2 to AC and Dexterity saves, no Reactions, only an action or bonus action per turn (not both), and only one attack per Attack action. Somatic spells have a 25% failure chance. Target repeats the save at end of each turn."
+      "description": "Up to six creatures in a 40-foot Cube make a Wisdom save. On a failure: Speed halved, -2 to AC and Dexterity saves, no Reactions, only an action or bonus action per turn (not both), and only one attack per Attack action. Somatic spells have a 25% failure chance. Target repeats the save at end of each turn.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "polymorph",
     "school": "transmutation",
     "cantrip": false,
+    "level": 4,
     "tier_min": 4,
     "tags": [
       "fey",
@@ -2625,13 +3726,20 @@
         "0",
         "force"
       ],
-      "description": "On a failed Wisdom save, the target transforms into a Beast with CR equal to or less than its own CR (or challenge rating). It assumes the Beast's statistics."
+      "description": "On a failed Wisdom save, the target transforms into a Beast with CR equal to or less than its own CR (or challenge rating). It assumes the Beast's statistics.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
-    "name": "transmute rock",
+    "name": "sinking mire",
     "school": "transmutation",
     "cantrip": false,
+    "level": 5,
     "tier_min": 4,
     "tags": [
       "elemental",
@@ -2645,13 +3753,14 @@
         "0",
         "bludgeoning"
       ],
-      "description": "Up to a 40-foot cube of rock becomes thick, flowing mud (or mud becomes rock) with no saving throw. Creatures in mud must make a Dexterity save or be restrained."
+      "description": "Rock in up to a 40-foot cube turns to deep mud, or mud to rock. Each creature in the mud makes a Dexterity save and is Restrained on a failure."
     }
   },
   {
     "name": "passwall",
     "school": "transmutation",
     "cantrip": false,
+    "level": 5,
     "tier_min": 5,
     "tags": [
       "construct",
@@ -2660,13 +3769,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "A passage up to 20 feet deep, 5 feet wide, and 8 feet tall appears through a wooden, plaster, or stone wall for 1 hour."
+      "description": "A passage up to 20 feet deep, 5 feet wide, and 8 feet tall appears through a wooden, plaster, or stone wall for 1 hour.",
+      "concentration": false,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "disintegrate",
     "school": "transmutation",
     "cantrip": false,
+    "level": 6,
     "tier_min": 5,
     "tags": [
       "aberration",
@@ -2677,15 +3793,24 @@
       "type": "save",
       "save_stat": "dex",
       "damage": [
-        "10d6",
+        "10d6+40",
         "force"
-      ]
+      ],
+      "range": 60,
+      "on_save": "none",
+      "concentration": false,
+      "duration": {
+        "value": "",
+        "units": "inst"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "flesh to stone",
     "school": "transmutation",
     "cantrip": false,
+    "level": 6,
     "tier_min": 5,
     "tags": [
       "aberration",
@@ -2699,13 +3824,20 @@
         "0",
         "force"
       ],
-      "description": "On 3 failed Constitution saves (made once per turn), the target is restrained (1 failure), petrified (2 failures), fully petrified (3 failures)."
+      "description": "The target makes a Constitution save. On a failure it's restrained for the duration, and on a success its speed is 0 until the start of your next turn. A restrained target saves again at the end of each of its turns: three successes end the spell, and three failures petrify it.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "minute"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "etherealness",
     "school": "transmutation",
     "cantrip": false,
+    "level": 7,
     "tier_min": 5,
     "tags": [
       "undead",
@@ -2714,13 +3846,20 @@
     ],
     "fallback": {
       "type": "util",
-      "description": "You step into the Border Ethereal. You can see and hear the material plane but cannot affect or be affected by it."
+      "description": "You step into the Border Ethereal. You can see and hear the material plane but cannot affect or be affected by it.",
+      "concentration": false,
+      "duration": {
+        "value": "8",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   },
   {
     "name": "true polymorph",
     "school": "transmutation",
     "cantrip": false,
+    "level": 9,
     "tier_min": 6,
     "tags": [
       "fey",
@@ -2734,7 +3873,13 @@
         "0",
         "force"
       ],
-      "description": "On a failed Wisdom save, the target permanently transforms into a Beast, creature, or Object. Concentration for 1 hour makes the effect permanent."
+      "description": "On a failed Wisdom save, the target permanently transforms into a Beast, creature, or Object. Concentration for 1 hour makes the effect permanent.",
+      "concentration": true,
+      "duration": {
+        "value": "1",
+        "units": "hour"
+      },
+      "rules": "2024"
     }
   }
 ]

@@ -1,62 +1,95 @@
-.header-control.ef-update-badge {
-  color: #f2c14e;
+.application.encounter-forge .window-header .ef-update-badge {
+  color: var(--ef-gold-hi);
 }
 
-.header-control.ef-update-badge::before {
-  filter: drop-shadow(0 0 3px rgba(242, 193, 78, 0.65));
+.application.encounter-forge .window-header .ef-update-badge:hover {
+  color: var(--ef-strong);
 }
 
-.header-control.ef-update-badge:hover {
-  color: #ffd772;
+.application.encounter-forge.ef-update-dialog .window-content {
+  padding: 14px 16px;
 }
 
-.ef-update-dialog .ef-update-changelog {
-  font-size: 13px;
-  color: #ddd;
+.application.encounter-forge.ef-update-dialog .dialog-form,
+.application.encounter-forge.ef-update-dialog .dialog-content {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.application.encounter-forge.ef-update-dialog .dialog-content {
   overflow-y: auto;
-  max-height: 60vh;
-  padding-right: 4px;
 }
 
-.ef-update-release {
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid #3a3a3a;
+.application.encounter-forge.ef-update-dialog .ef-update-changelog {
+  padding: 4px 2px;
+  font-size: 12px;
+  color: var(--ef-text);
 }
 
-.ef-update-release:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.application.encounter-forge.ef-update-dialog .ef-update-release {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--ef-border);
+}
 
-.ef-update-release-head {
+.application.encounter-forge.ef-update-dialog .ef-update-release-head {
   display: flex;
   align-items: baseline;
   gap: 8px;
   margin-bottom: 4px;
 }
 
-.ef-update-version { font-size: 14px; font-weight: 700; color: #eee; }
-.ef-update-date { font-size: 11px; color: #999; }
+.application.encounter-forge.ef-update-dialog .ef-update-version {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ef-strong);
+}
 
-.ef-update-changelog h4 {
+.application.encounter-forge.ef-update-dialog .ef-update-date {
   font-size: 11px;
+  color: var(--ef-muted);
+}
+
+.application.encounter-forge.ef-update-dialog .ef-update-changelog h4 {
+  margin: 6px 0 3px;
+  border: none;
+  font-family: var(--ef-heading);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #5dade2;
-  margin: 8px 0 4px;
+  text-shadow: none;
+  color: var(--ef-gold-hi);
 }
 
-.ef-update-changelog ul { margin: 0 0 6px; padding-left: 18px; }
-.ef-update-changelog li { margin-bottom: 3px; line-height: 1.45; }
-.ef-update-changelog p { margin: 0 0 6px; line-height: 1.45; }
+.application.encounter-forge.ef-update-dialog .ef-update-changelog p,
+.application.encounter-forge.ef-update-dialog .ef-update-changelog li {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0 0 3px;
+}
 
-.ef-update-foot {
+.application.encounter-forge.ef-update-dialog .ef-update-changelog ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.application.encounter-forge.ef-update-dialog .ef-update-foot {
   margin-top: 4px;
-  text-align: right;
-}
-
-.ef-update-foot a {
   font-size: 11px;
-  color: #5dade2;
-  text-decoration: none;
+  text-align: left;
+  color: var(--ef-muted);
 }
 
-.ef-update-foot a:hover { text-decoration: underline; }
+.application.encounter-forge.ef-update-dialog .ef-update-foot a[href],
+.application.encounter-forge.ef-update-dialog .ef-update-changelog a[href] {
+  font-size: inherit;
+  color: var(--ef-gold-hi);
+  text-decoration: underline;
+}
+
+.application.encounter-forge.ef-update-dialog .form-footer {
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--ef-gold);
+}

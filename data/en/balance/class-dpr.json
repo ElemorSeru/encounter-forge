@@ -46,7 +46,7 @@
     },
     "bard": {
       "role": "support",
-      "levels": [4.9, 4.9, 4.9, 5.5, 5.5, 5.5, 5.5, 6.2, 6.2, 6.2, 6.2, 6.2, 6.2, 6.2, 6.2, 6.2, 6.2, 6.2, 6.2, 6.2]
+      "levels": [4.9, 4.9, 4.9, 5.5, 7.8, 7.8, 7.8, 8.5, 8.5, 8.5, 10.7, 10.7, 10.7, 10.7, 10.7, 10.7, 13.0, 13.0, 13.0, 13.0]
     }
   },
   "subclass_modifiers": {
@@ -61,6 +61,6 @@
     "warlock": { "fiend": 1.0, "great_old_one": 0.95, "archfey": 0.95, "hexblade": 1.1 },
     "druid": { "moon": 1.1, "land": 0.95, "stars": 0.9, "sea": 0.9 },
     "cleric": { "war": 1.05, "light": 1.05, "life": 0.9, "trickery": 0.95 },
-    "bard": { "swords": 1.1, "valor": 1.05, "lore": 0.9, "creation": 0.9 }
+    "bard": { "dance": 1.05, "valor": 1.05, "lore": 0.9, "glamour": 0.9 }
   }
 }

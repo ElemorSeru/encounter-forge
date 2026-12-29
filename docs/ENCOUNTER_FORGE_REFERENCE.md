@@ -8,15 +8,19 @@ This document covers all content options used during creature generation: what e
 
 When a GM generates an encounter, Encounter Forge:
 
-1. Sizes the **whole encounter** to the party's capability and the chosen difficulty (the "encounter envelope" (see Calibrate to Party)), then splits that into a per-creature HP/DPR target and finds the CR whose DMG baseline most closely matches it. That CR is used only to pick a flavor tier (chassis stats, traits, actions, spells, AC/save DC), not as the creature's final HP/DPR.
+1. Sizes the **whole encounter** to the party's capability, the fight length and the chosen difficulty (the "encounter envelope", see Calibrate to Party), then splits that into a per-creature HP/DPR target. Each enemy is built at a CR from the 2024 encounter XP, its share of a Medium fight for the party's level (`groupStatCR`, or `bossStatCR` for a Solo Boss). That CR picks the tier (chassis stats, traits, actions, spells, AC/save DC), not the creature's final HP/DPR. The CR on the sheet is its share of the XP for the difficulty (`groupLabelCR`, `bossLabelCR`).
 2. Picks a **chassis** (the creature's combat archetype).
 3. Draws **traits** from the general pool, filtered by CR and theme.
-4. Picks **actions** (attacks and special moves), filtered by CR, chassis, and theme. By default, damage uses a fixed dice formula per tier from each action's `damage_tiers` table. If **Precision Damage Scaling** is enabled (Module Settings), dice counts are instead derived from the per-creature DPR target at this step: the die size is taken from `damage_fallback` and the count is calculated to hit the target.
+4. Picks **actions** (attacks and special moves), filtered by CR, chassis, and theme. Damage uses a fixed dice formula per tier from each action's `damage_tiers` table.
 5. Optionally selects **spells** for spellcasting chassis.
-6. Tunes the creature's HP, AC, and damage to hit its per-creature envelope target.
+6. Tunes the creature's HP and damage to hit its per-creature envelope target. With selected characters, the group's totals are first adjusted by test fights against their sheets.
 7. Writes the creature to a Foundry NPC actor with all stats, items, and resources set.
 
-In **Solo Boss** mode, the single creature's envelope target is amplified (HP x1.5, DPR x1.3) to compensate for the action economy disadvantage of facing a full party alone, and it additionally gets AC +2, 3 guaranteed actions, and a draw from the legendary trait pool. Legendary resources (the 3/3 action counter, lair resource, resistance counter) only appear when a trait that requires them was actually drawn.
+In **Solo Boss** mode, the single creature's envelope comes from the Solo Boss rows of the balance table, planned for Fight Length + 1 rounds and a third of the way to the next difficulty. It gets AC +2 and a kit by party level (`bossKit()` in `scripts/solo-boss.js`): Multiattack, a signature on a recharge, a bonus action and a reaction, legendary actions and Legendary Resistance from level 5, Last Stand from 11, and a change at half HP from its creature type (`BOSS_SHIFTS`), again at a quarter from 17. The WIKI's Solo Boss section has the details.
+
+When more enemies are asked for than the fight can hold and the GM picks **Minions**, the rest are copies of one brute from the theme, with one plain attack (fixed damage, `add_modifier: false`, rider and recharge removed), no traits, no legendary traits and no spells. They have 1 HP at every level. Their sheet gets a Minion feature, and their creature data carries `minion: true` and `minionName`. With mobs, the same minion sheet is copied once per group with `mob` set to its members, 1 HP a member, the swarm label, and a Mob feature (mob, attack and overkill rules) in place of the Minion one.
+
+An enemy that draws **Call of the Kin** shares its budget with two kin: it keeps two thirds of its HP and damage target, and each kin gets a sixth of both (`kinBudget()` in `scripts/minions.js`). The kin are one plain brute of the same theme, built at the CR that sixth comes to and fitted to it like any enemy. Their sheet is created as a second actor named after the caller, and the caller's creature data carries it as `kin`.
 
 ---
 
@@ -95,7 +99,7 @@ Chassis also determines guaranteed skills:
 | `name`          | Display name shown on the Foundry item.                                                      |
 | `category`      | `defensive`, `offensive`, `passive`, `movement`, `senses`, `reactions`, or `legendary`.     |
 | `cr_min`        | Minimum CR (numeric) the creature must be to draw this trait.                                |
-| `cr_max`        | Maximum CR. Set to 15 for no upper limit.                                                    |
+| `cr_max`        | Maximum CR, up to 30. Leave it out for no upper limit.                                       |
 | `cr_adjustment` | How much this trait spends from the CR budget when selected. Positive = stronger. Negative = drawback. |
 | `weight`        | Relative draw frequency. Higher weight = appears more often when the pool is shuffled.       |
 | `tags`          | Which themes can receive this trait. `any` means all. Empty array also means all.            |
@@ -103,7 +107,7 @@ Chassis also determines guaranteed skills:
 | `effect`        | Optional stat changes: `ac_bonus`, `hp_bonus`, `resistance`, `immunity`, `condition_immunity`, `speed`. |
 
 **Placeholders in descriptions:**
-- `{dc}` - `8 + proficiency bonus + highest mental stat modifier`
+- `{dc}` - 8 + proficiency bonus + the creature's Wisdom or Charisma modifier, or the modifier of the ability the feature uses when that's higher. That's Constitution for what a creature breathes or sheds, Strength for brute force and Dexterity for what it throws or aims. A low score never takes a DC under 8 + proficiency bonus, and no DC is more than 2 over the DMG's for the CR the creature is built at (`stats.maxDC`). A trait names its ability with `dc_stat`, one ability or a list
 - `{prof}` - creature's proficiency bonus
 
 ### Action Fields
@@ -115,14 +119,15 @@ Chassis also determines guaranteed skills:
 | `range_long`      | Long range for ranged attacks (disadvantage beyond normal range).                        |
 | `uses_dex`        | If true, Dex modifier is used for attack rolls instead of Str.                           |
 | `damage_tiers`    | Damage formula per tier (`tier1`-`tier6`). Scales automatically with CR tier.           |
-| `damage_fallback` | Used if no tier match is found. In **Precision Damage Scaling** mode, the die size from this field (e.g. the `d8` from `"2d8"`) is also the source for calculating calibrated dice counts, so this field must be present and in `XdY` format for custom or built-in actions to work correctly in that mode. |
+| `damage_fallback` | Used if no tier match is found. Custom actions only have this formula. |
 | `chassis_affinity`| Which chassis types can receive this action. `any` means all chassis.                   |
 | `recharge`        | Optional. `"5-6"` or `"6"`. Ability recharges on that roll at the start of the creature's turn. Reduces the action's DPR contribution in calibration math to reflect limited availability. |
+| `daily_uses`      | Optional. Uses per day on the sheet item, restored on a long rest.                      |
 | `aoe_targets`     | Optional. Estimated number of targets for AoE abilities. Multiplies effective DPR in calibration math. Defaults to 1 when absent. |
-| `effect`          | Optional. Object: `{ condition, dc_stat, save_stat, duration }`. Generates a Foundry ActiveEffect on the item and wires it to the action for one-click GM application. `condition` must be a valid dnd5e status ID (e.g. `"grappled"`, `"prone"`, `"poisoned"`, `"frightened"`). `dc_stat` sets which creature ability drives the `{dc}` formula (e.g. `"str"`, `"dex"`, `"con"`); omit to default to highest mental stat. `save_stat` notes which ability the target rolls to resist. Mechanical for `save`-type actions, informational for `mwak` attacks where the save is described in text. `duration` is `"turn"` (1 round) or `"minute"` (10 rounds). |
+| `effect`          | Optional. Object: `{ condition, dc_stat, save_stat, duration }`. Generates a Foundry ActiveEffect on the item and wires it to the action for one-click GM application. `condition` must be a valid dnd5e status ID (e.g. `"grappled"`, `"prone"`, `"poisoned"`, `"frightened"`). `dc_stat` names the ability the `{dc}` formula can use in place of Wisdom or Charisma when it's higher (e.g. `"str"`, `"dex"`, `"con"`), or a list of them. What a weapon attack delivers can also use the ability the attack uses. `save_stat` notes which ability the target rolls to resist. Mechanical for `save`-type actions, informational for `mwak` attacks where the save is described in text. `duration` is `"turn"` (1 round) or `"minute"` (10 rounds). |
 
 **Placeholders in action descriptions:**
-- `{dc}` - `8 + proficiency bonus + modifier`. Which modifier depends on `effect.dc_stat` if present; otherwise uses the creature's highest mental stat (INT/WIS/CHA).
+- `{dc}` - `8 + proficiency bonus + modifier`. A `save` action names its ability with a top-level `dc_stat`, and what a weapon attack delivers with `effect.dc_stat`, where the attack's own ability counts too. Either can be a list. The highest of those, Wisdom and Charisma counts, a negative modifier counts as 0, and the DC stops at `stats.maxDC`, the DMG's DC for the build CR + 2.
 - `{prof}` - creature's proficiency bonus
 
 ### Legendary Trait Fields
@@ -131,6 +136,7 @@ Chassis also determines guaranteed skills:
 |-------------------|------------------------------------------------------------------------------------------|
 | `legendary_type`  | `action`, `lair`, `resistance`, or `passive`.                                            |
 | `legendary_cost`  | For `action` type: legendary action charges it costs (1 or 2).                          |
+| `legendary_attack_cost` | Optional, for `action` type: the option also lets the creature make one of its attacks for this many charges. Budgeted and played in test fights as that attack. |
 | `resistance_uses` | For `resistance` type: uses per day. Sets the `legres` resource counter.                |
 
 ### Spell Fields
@@ -216,6 +222,7 @@ General traits are drawn during normal assembly. Each creature draws 1-4 traits 
 | Memory Theft          | 5      | aberration, fey, undead                 | Critical hit: lose spell slot or feature on Int save          |
 | Mark of Doom          | 5      | undead, fiend                           | Death saves at disadvantage; no resurrection 24 hrs            |
 | Doom Mark             | 5      | undead, fiend                           | (same as Mark of Doom - see legendary.json for entry)         |
+| Wounds That Remember  | 2      | any, undead, fiend, aberration          | Melee hit: 1d4 necrotic at the start of the target's next turn |
 
 ### Passive Traits
 
@@ -277,6 +284,19 @@ General traits are drawn during normal assembly. Each creature draws 1-4 traits 
 | Liquid Form       | 4      | elemental, aberration                   | Squeeze through 1 inch gaps; resistance to physical attacks  |
 | Mist Form         | 5      | undead, fey, elemental                  | Bonus action: immune to damage until next turn, pass any gap |
 | Temporal Skip     | 6      | any, construct, aberration, fey         | Reaction: miss an attack, skip forward in time, reappear next turn |
+| Slip Away         | 0      | any                                     | Bonus action: Disengage                                      |
+| Closing Rush      | 0      | any                                     | Bonus action: move up to its speed toward a hostile creature |
+| Duck from Sight   | 0      | any                                     | Bonus action: Hide                                           |
+| Bounding Leap     | 0      | beast                                   | Bonus action: leap 20 ft, no opportunity attacks             |
+| Grave Burrow      | 0      | undead                                  | Bonus action: burrow 15 ft through soil, no opportunity attacks |
+| Boneless Squeeze  | 0      | aberration                              | Bonus action: move 15 ft through creatures and 1-inch gaps, no opportunity attacks |
+| Fighting Retreat  | 0      | humanoid                                | Bonus action: move half its speed, no opportunity attacks    |
+| Surging Flow      | 0      | elemental                               | Bonus action: surge 20 ft in a line, no opportunity attacks  |
+| Infernal Exchange | 0      | fiend                                   | Bonus action: swap places with a willing ally within 15 ft   |
+| Twilight Step     | 0      | fey                                     | Bonus action: teleport 10 ft                                 |
+| Gear Surge        | 0      | construct                               | Bonus action: Dash                                           |
+| Wing Hop          | 0      | dragon                                  | Bonus action: fly 20 ft to a space it can land, no opportunity attacks |
+| Predator's Lunge  | 0      | monstrosity                             | Bonus action: lunge 20 ft toward a visible creature, no opportunity attacks |
 
 ### Senses Traits
 
@@ -305,6 +325,7 @@ Note: base senses are also assigned automatically per theme regardless of these 
 | Fey Sight             | 2      | fey, aberration                         | Sees through illusions and polymorph; advantage on charm saves|
 | Truth Sense           | 3      | any, fey, fiend, aberration             | Knows when creatures within 30 ft are lying                  |
 | Truesight             | 5      | any, fiend, aberration, dragon, construct | 10 ft truesight                                            |
+| Grave Sense           | 1      | undead, fiend                           | Knows where every living creature within 60 ft is, through walls, and how many HP it has |
 
 ### Reactions
 
@@ -330,12 +351,19 @@ Note: base senses are also assigned automatically per theme regardless of these 
 | Dragon Retaliation  | 4      | dragon, monstrosity                     | Take 15+ damage: one melee attack if attacker is in reach    |
 | Arcane Deflection   | 5      | any, construct, dragon, aberration      | Pass a spell save: 1d8 force to a creature within 30 ft      |
 | Spell Deflect       | 5      | any, construct, dragon, aberration      | (same as Arcane Deflection - see reactions.json)             |
+| Bodyguard           | 1      | any, humanoid, construct                | Ally within 5 ft targeted: swap places and take the attack   |
+| Turn Aside          | 0      | any, humanoid, fiend                    | Melee hit: add proficiency bonus to AC (Parry rule)          |
+| Bracing Guard       | 0      | beast, dragon, elemental, monstrosity   | Melee hit: add proficiency bonus to AC (Parry rule)          |
+| Unfeeling Guard     | 0      | undead, construct                       | Melee hit: add proficiency bonus to AC (Parry rule)          |
+| Slip Aside          | 0      | any, fey, aberration                    | Hit by an attack: halve its damage                           |
+| Snap Back           | 0      | beast, fiend, dragon, humanoid, monstrosity | Missed by a melee attack: one melee attack against the attacker with advantage |
+| Interpose           | 0      | any, construct, undead                  | Ally within 5 ft targeted: swap places and take the attack   |
 
 ---
 
 ## Legendary Trait Pool
 
-Legendary traits are drawn separately. Non-solo high tier creatures (tier 5+) draw one. Solo bosses draw one guaranteed `action` type and one from everything else, subject to CR filtering. If no traits clear the filter, no legendary resources appear on the sheet.
+Legendary traits are drawn separately. Group enemies built at tier 5+ draw one, subject to CR filtering. A Solo Boss's legendary actions come from its kit instead. If no traits clear the filter, no legendary resources appear on the sheet.
 
 All legendary traits have `cr_min: 5` or higher.
 
@@ -351,7 +379,7 @@ All legendary traits have `cr_min: 5` or higher.
 | Legendary Action: Wail of the Forsaken | action | 5    | undead, fiend                     | 1 charge: Wis save or frightened                            |
 | Legendary Action: Mind Shatter    | action     | 5      | aberration, fiend                 | 2 charges: Int save or 4d6 psychic + stunned                |
 | Legendary Action: Vanishing Step  | action     | 5      | fey, undead                       | 1 charge: turn invisible until next turn or attack          |
-| Legendary Action: Apex Strike     | action     | 5      | beast, monstrosity, dragon        | 2 charges: advantage attack + 2d8 bonus + Str save or prone |
+| Legendary Action: Apex Strike     | action     | 5      | beast, monstrosity, dragon        | 2 charges: one melee attack for 2d8 slashing + Str modifier |
 | Legendary Action: Cursed Strike   | action     | 5      | undead, fey, fiend                | 2 charges: attack + curse (disadvantage on saves until removed)|
 | Legendary Healing: Drain the Fallen | passive  | 9      | undead, fiend, aberration         | Regain 20 HP when a creature within 30 ft drops to 0        |
 | Legendary Resilience: Breath Recharge | passive| 9      | dragon, elemental                 | d6 at start of turn; 5-6 recharges breath/area attack       |
@@ -361,7 +389,7 @@ All legendary traits have `cr_min: 5` or higher.
 
 ## Actions
 
-Each creature receives 1-3 actions based on tier, or always 3 for solo bosses. When a creature receives more than one action, a Multiattack item is also generated describing which attacks it makes. Damage scales automatically with the creature's tier via `damage_tiers`.
+Each creature receives 1-3 actions based on tier, and a Solo Boss gets its own kit. From party level 5, most enemies get at least 2 (`encounterKits()` in `scripts/encounter-kit.js`). The biggest type in a group of 6 or more draws attacks only below level 11 (`special: "none"` in its kit). Minions get exactly 1. Artillery with no melee attack also gets a `closeAction`, half the time one of the push attacks in the melee table, outside the damage budget. When a creature receives more than one action, a Multiattack item is also generated describing which attacks it makes. Damage scales automatically with the creature's tier via `damage_tiers`.
 
 ### Melee Actions
 
@@ -431,6 +459,28 @@ Each creature receives 1-3 actions based on tier, or always 3 for solo bosses. W
 | Overhead Smash       | mwak | 5     | 0      | brute, any                     | any                                    | bludgeoning | -                                                      |
 | Pommel Crack         | mwak | 5     | 0      | skirmisher, lurker, any        | humanoid                               | bludgeoning | Target has disadvantage on next attack roll            |
 | Battering Rush       | mwak | 5     | 0      | brute, skirmisher, any         | any                                    | bludgeoning | Target pushed 10 ft on hit                             |
+| Repelling Touch      | msak | 5     | 0      | controller, leader, artillery  | any                                    | force       | Push 10 ft (Large or smaller). A caster's opening touch or artillery's close-range attack |
+| Primal Rebuke        | msak | 5     | 0      | controller, leader, artillery  | beast                                  | thunder     | Push 10 ft (Large or smaller). A caster's opening touch or artillery's close-range attack |
+| Grave Rebuke         | msak | 5     | 0      | controller, leader, artillery  | undead                                 | necrotic    | Push 10 ft (Large or smaller). A caster's opening touch or artillery's close-range attack |
+| Warping Touch        | msak | 5     | 0      | controller, leader, artillery  | aberration                             | force       | Push 10 ft (Large or smaller). A caster's opening touch or artillery's close-range attack |
+| Arcane Rebuff        | msak | 5     | 0      | controller, leader, artillery  | humanoid                               | force       | Push 10 ft (Large or smaller). A caster's opening touch or artillery's close-range attack |
+| Gale Palm            | msak | 5     | 0      | controller, leader, artillery  | elemental                              | thunder     | Push 10 ft (Large or smaller). A caster's opening touch or artillery's close-range attack |
+| Hellfire Rebuke      | msak | 5     | 0      | controller, leader, artillery  | fiend                                  | fire        | Push 10 ft (Large or smaller). A caster's opening touch or artillery's close-range attack |
+| Gossamer Burst       | msak | 5     | 0      | controller, leader, artillery  | fey                                    | radiant     | Push 10 ft (Large or smaller). A caster's opening touch or artillery's close-range attack |
+| Repulsor Pulse       | msak | 5     | 0      | controller, leader, artillery  | construct                              | force       | Push 10 ft (Large or smaller). A caster's opening touch or artillery's close-range attack |
+| Draconic Rebuke      | msak | 5     | 0      | controller, leader, artillery  | dragon                                 | thunder     | Push 10 ft (Large or smaller). A caster's opening touch or artillery's close-range attack |
+| Shoving Strike       | mwak | 5     | 0      | artillery                      | any                                    | bludgeoning | Push 10 ft (Large or smaller). Artillery's close-range attack |
+| Hind Kick            | mwak | 5     | 0      | artillery                      | beast                                  | bludgeoning | Push 10 ft (Large or smaller). Artillery's close-range attack |
+| Rattling Shove       | mwak | 5     | 0      | artillery                      | undead                                 | bludgeoning | Push 10 ft (Large or smaller). Artillery's close-range attack |
+| Flailing Shove       | mwak | 5     | 0      | artillery                      | aberration                             | bludgeoning | Push 10 ft (Large or smaller). Artillery's close-range attack |
+| Driving Kick         | mwak | 5     | 0      | artillery                      | humanoid                               | bludgeoning | Push 10 ft (Large or smaller). Artillery's close-range attack |
+| Buffeting Slam       | mwak | 5     | 0      | artillery                      | elemental                              | bludgeoning | Push 10 ft (Large or smaller). Artillery's close-range attack |
+| Cloven Kick          | mwak | 5     | 0      | artillery                      | fiend                                  | bludgeoning | Push 10 ft (Large or smaller). Artillery's close-range attack |
+| Springheel Kick      | mwak | 5     | 0      | artillery                      | fey                                    | bludgeoning | Push 10 ft (Large or smaller). Artillery's close-range attack |
+| Recoil Ram           | mwak | 5     | 0      | artillery                      | construct                              | bludgeoning | Push 10 ft (Large or smaller). Artillery's close-range attack |
+| Tail Flick           | mwak | 5     | 0      | artillery                      | dragon                                 | bludgeoning | Push 10 ft (Large or smaller). Artillery's close-range attack |
+| Feral Rebuke         | msak | 5     | 0      | controller, leader, artillery  | monstrosity                            | force       | Push 10 ft (Large or smaller). A caster's opening touch or artillery's close-range attack |
+| Head Butt            | mwak | 5     | 0      | artillery                      | monstrosity                            | bludgeoning | Push 10 ft (Large or smaller). Artillery's close-range attack |
 
 ### Ranged Actions
 
@@ -507,7 +557,40 @@ Each creature receives 1-3 actions based on tier, or always 3 for solo bosses. W
 | Fear Wave             | save | 30    | 4      | leader, controller, any   | dragon, monstrosity, fiend, beast | psychic  | 30 ft; Wis save or drop items and flee                 |
 | Necrotic Wave         | save | 15    | 4      | controller, leader, any   | undead, fiend, aberration      | necrotic    | 15 ft radius; Con save or necrotic + HP max reduced     |
 | Void Pulse            | save | 15    | 5      | controller, artillery, any| aberration, construct, any     | force       | 15 ft radius; Con save or lose concentration + suppress low magic |
-| Call of the Kin       | util | 30    | 5      | leader, controller, any   | beast, undead, fiend, any      | -           | d6 roll: 4+ summons 1d4 lesser creatures               |
+| Call of the Kin       | util | 30    | 5      | leader, controller, any   | beast, undead, fiend, any      | -           | Once per fight, in place of its attacks: 2 lesser kin  |
+| Wide Sweep            | save | 15    | 0      | brute, skirmisher, any    | any                            | bludgeoning | 15 ft cone; Dex save, half                             |
+| Hammering Slam        | save | 10    | 0      | brute, artillery, any     | any                            | bludgeoning | 10 ft radius on self; Dex save, half; Recharge 5-6     |
+| Blinding Grit         | save | 15    | 0      | controller, skirmisher, any | any                            | -           | 15 ft cone; Dex save or blinded until end of its next turn |
+| Quill Spray           | save | 15    | 0      | brute, skirmisher, any    | beast                          | piercing    | 15 ft cone; Dex save, half                             |
+| Venom Spray           | save | 15    | 0      | brute, artillery, any     | beast                          | poison      | 15 ft cone; Con save, half; Recharge 5-6               |
+| Musk Cloud            | save | 10    | 0      | controller, brute, any    | beast                          | -           | 10 ft radius on self; Con save or poisoned until end of its next turn |
+| Grave Chill           | save | 15    | 0      | brute, controller, any    | undead                         | cold        | 15 ft cone; Con save, half                             |
+| Bone Volley           | save | 30    | 0      | brute, artillery, any     | undead                         | piercing    | 10 ft radius at range; Dex save, half; Recharge 5-6    |
+| Grasping Dead         | save | 30    | 0      | controller, brute, any    | undead                         | -           | 10 ft radius at range; Str save or restrained until start of the creature's next turn |
+| Mind Static           | save | 30    | 0      | artillery, controller, any | aberration                     | psychic     | 10 ft radius at range; Int save, half                  |
+| Caustic Gout          | save | 15    | 0      | brute, artillery, any     | aberration                     | acid        | 15 ft cone; Dex save, half; Recharge 5-6               |
+| Clinging Slime        | save | 15    | 0      | controller, brute, any    | aberration                     | -           | 15 ft cone; Str save or restrained until start of the creature's next turn |
+| Scatter Shot          | save | 15    | 0      | artillery, skirmisher, any | humanoid                       | piercing    | 15 ft cone; Dex save, half                             |
+| Fire Bomb             | save | 30    | 0      | brute, artillery, any     | humanoid                       | fire        | 10 ft radius at range; Dex save, half; Recharge 5-6    |
+| Weighted Net          | save | 20    | 0      | controller, artillery, any | humanoid                       | -           | 5 ft radius at range; Dex save or restrained until start of the creature's next turn |
+| Crackling Arc         | save | 15    | 0      | brute, controller, any    | elemental                      | lightning   | 15 ft cone; Dex save, half                             |
+| Thunderclap Burst     | save | 10    | 0      | brute, artillery, any     | elemental                      | thunder     | 10 ft radius on self; Con save, half; Recharge 5-6     |
+| Cinder Cloud          | save | 10    | 0      | controller, brute, any    | elemental                      | -           | 10 ft radius on self; Con save or blinded until end of its next turn |
+| Wave of Malice        | save | 15    | 0      | brute, controller, any    | fiend                          | psychic     | 15 ft cone; Wis save, half                             |
+| Hellfire Burst        | save | 30    | 0      | brute, artillery, any     | fiend                          | fire        | 10 ft radius at range; Dex save, half; Recharge 5-6    |
+| Brimstone Fumes       | save | 10    | 0      | controller, brute, any    | fiend                          | -           | 10 ft radius on self; Con save or poisoned until end of its next turn |
+| Thorn Burst           | save | 30    | 0      | artillery, controller, any | fey                            | piercing    | 10 ft radius at range; Dex save, half                  |
+| Starfall              | save | 30    | 0      | brute, artillery, any     | fey                            | radiant     | 10 ft radius at range; Dex save, half; Recharge 5-6    |
+| Glimmer Dust          | save | 30    | 0      | controller, artillery, any | fey                            | -           | 10 ft radius at range; Con save or blinded until end of its next turn |
+| Steam Vent            | save | 10    | 0      | brute, controller, any    | construct                      | fire        | 10 ft radius on self; Con save, half                   |
+| Shrapnel Burst        | save | 15    | 0      | brute, artillery, any     | construct                      | piercing    | 15 ft cone; Dex save, half; Recharge 5-6               |
+| Binding Cables        | save | 30    | 0      | controller, artillery, any | construct                      | -           | 5 ft radius at range; Str save or restrained until start of the creature's next turn |
+| Ember Snort           | save | 15    | 0      | brute, skirmisher, any    | dragon                         | fire        | 15 ft cone; Dex save, half                             |
+| Wing Gale             | save | 10    | 0      | brute, artillery, any     | dragon                         | bludgeoning | 10 ft radius on self; Dex save, half; Recharge 5-6     |
+| Foul Vapor            | save | 15    | 0      | controller, brute, any    | dragon                         | -           | 15 ft cone; Con save or poisoned until end of its next turn |
+| Frenzied Thrash       | save | 10    | 0      | brute, skirmisher, any    | monstrosity                    | slashing    | 10 ft radius on self; Dex save, half                   |
+| Crushing Stomp        | save | 10    | 0      | brute, skirmisher, any    | monstrosity                    | bludgeoning | 10 ft radius on self; Dex save, half; Recharge 5-6     |
+| Stiffening Gaze       | save | 15    | 0      | controller, brute, any    | monstrosity                    | -           | 15 ft cone; Con save or restrained until start of the creature's next turn |
 
 ---
 
@@ -525,11 +608,11 @@ Spells are only available to controller (always), leader (always), and artillery
 
 The casting stat is the creature's highest mental stat (INT, WIS, or CHA). Spell DC and attack bonus are derived from that stat plus the creature's proficiency bonus.
 
-The pool contains 160 spells across 8 schools (abjuration, conjuration, divination, enchantment, evocation, illusion, necromancy, transmutation), with 18 cantrips and 142 leveled spells.
+The pool contains 159 spells across 8 schools (abjuration, conjuration, divination, enchantment, evocation, illusion, necromancy, transmutation), with 18 cantrips and 141 leveled spells. Fifteen of them aren't SRD spells and are the module's own, each with its own name and text: concussive pulse, deflecting aura, elemental soak, ember patch, fickle glamour, friend or foe, grave servant, hasten the end, honeyed word, jarring thought, razor squall, rouse the fallen, shroud of black flame, sinking mire and wracking agony.
 
-**Cantrips:** acid splash, blade ward, chill touch, create bonfire, dancing lights, eldritch blast, fire bolt, friends, guidance, mind sliver, minor illusion, poison spray, ray of frost, resistance, shillelagh, thunderclap, toll the dead, true strike
+**Cantrips:** acid splash, chill touch, concussive pulse, dancing lights, deflecting aura, eldritch blast, ember patch, fire bolt, guidance, hasten the end, honeyed word, jarring thought, minor illusion, poison spray, ray of frost, resistance, shillelagh, true strike
 
-**Leveled spells:** absorb elements, alter self, animate dead, antilife shell, arcane eye, arcane lock, astral projection, bane, banishment, bestow curse, blight, blindness/deafness, blur, burning hands, call lightning, chain lightning, charm monster, charm person, circle of death, clairvoyance, cloud of daggers, cloudkill, color spray, command, comprehend languages, compulsion, cone of cold, conjure animals, conjure elemental, contagion, counterspell, danse macabre, death ward, detect magic, detect thoughts, dimension door, disguise self, disintegrate, dispel magic, dissonant whispers, dominate monster, dominate person, enemies abound, enlarge/reduce, enthrall, etherealness, evard's black tentacles, expeditious retreat, false life, fear, feeblemind, find the path, find traps, finger of death, fire storm, fireball, flame strike, flaming sphere, flesh to stone, fly, fog cloud, foresight, gaseous form, gate, gentle repose, globe of invulnerability, grease, greater invisibility, hallucinatory terrain, harm, haste, hold monster, hold person, hypnotic pattern, ice storm, identify, inflict wounds, invisibility, jump, legend lore, lesser restoration, lightning bolt, locate creature, locate object, longstrider, mage armor, magic circle, major image, meteor swarm, mind blank, mirror image, mislead, misty step, nathair's mischief, passwall, phantasmal force, phantasmal killer, phantom steed, plane shift, polymorph, power word kill, power word pain, power word stun, project image, protection from energy, protection from evil and good, ray of enfeeblement, ray of sickness, sanctuary, scorching ray, scrying, see invisibility, seeming, shadow of moil, shatter, shield, silent image, sleet storm, slow, speak with dead, spider climb, spiritual weapon, stinking cloud, stoneskin, suggestion, summon undead, sunburst, symbol, teleportation circle, thunderwave, transmute rock, true polymorph, true seeing, unseen servant, vampiric touch, warding bond, wall of fire, wall of force, web, weird
+**Leveled spells:** alter self, animate dead, antilife shell, arcane eye, arcane lock, astral projection, bane, banishment, bestow curse, black tentacles, blight, blindness/deafness, blur, burning hands, call lightning, chain lightning, charm monster, charm person, circle of death, clairvoyance, cloudkill, color spray, command, comprehend languages, compulsion, cone of cold, conjure animals, conjure elemental, contagion, counterspell, death ward, detect magic, detect thoughts, dimension door, disguise self, disintegrate, dispel magic, dissonant whispers, divination, dominate monster, dominate person, elemental soak, enlarge/reduce, enthrall, etherealness, expeditious retreat, false life, fear, feeblemind, fickle glamour, find the path, find traps, finger of death, fire storm, fireball, flame strike, flaming sphere, flesh to stone, fly, fog cloud, foresight, friend or foe, gaseous form, gate, gentle repose, globe of invulnerability, grave servant, grease, greater invisibility, hallucinatory terrain, harm, haste, hold monster, hold person, hypnotic pattern, ice storm, identify, inflict wounds, invisibility, jump, legend lore, lesser restoration, lightning bolt, locate creature, locate object, longstrider, mage armor, magic circle, major image, meteor swarm, mind blank, mirror image, mislead, misty step, passwall, phantasmal force, phantasmal killer, phantom steed, plane shift, polymorph, power word kill, power word stun, project image, protection from energy, protection from evil and good, ray of enfeeblement, ray of sickness, razor squall, rouse the fallen, sanctuary, scorching ray, scrying, see invisibility, seeming, shatter, shield, shroud of black flame, silent image, sinking mire, sleet storm, slow, speak with dead, spider climb, spiritual weapon, stinking cloud, stoneskin, suggestion, sunburst, symbol, teleportation circle, thunderwave, true polymorph, true seeing, unseen servant, vampiric touch, wall of fire, wall of force, warding bond, web, weird, wracking agony
 
 ---
 
@@ -556,55 +639,61 @@ Key rules for editing `data/en/` directly:
 
 ## Calibrate to Party
 
-Encounter Forge sizes every generated encounter to the party's actual capability and the chosen difficulty, using an "encounter envelope": the total enemy's DPR and HP needed for the WHOLE fight to land at the selected difficulty against this party, split evenly across however many enemies are requested. This always runs, "Calibrate to Party" only changes where the party's DPR/HP numbers come from.
+Encounter Forge sizes every generated encounter to the party's capability, the fight length and the chosen difficulty, using an "encounter envelope": the total enemy HP and DPR the whole fight needs, split across however many enemies are requested. This always runs. "Calibrate to Party" changes where the party's DPR/HP numbers come from, and adds test fights against the selected characters.
 
 ### The encounter envelope
 
-For a party with estimated `dpr` and `hp`, and a difficulty with target round counts:
-
-| Difficulty | Rounds to Defeat | Rounds to Threaten | Resulting Outlook |
-|------------|-------------------|----------------------|--------------------|
-| Easy       | 2                 | 6                    | Easy               |
-| Medium     | 3                 | 5.4                  | Manageable         |
-| Hard       | 4                 | 4.4                  | Risky              |
-| Deadly     | 5                 | 3.5                  | Dangerous          |
-
 ```
-groupHP  = party.dpr * roundsToDefeat
-groupDPR = (party.hp / roundsToThreaten) * economyFactor
+groupHP  = party.dpr * rounds * fit.hp
+groupDPR = party.hp * share / rounds * fit.dpr
 ```
 
-`economyFactor` is a small bonus for more enemies (`1 + 0.04 * (enemyCount - 1)`, capped at `1.2`) reflecting that more attackers contribute slightly more total damage per round - it does not change `groupHP`. Both totals are then divided by `enemyCount` to get each creature's HP/DPR target. Because the envelope is derived directly from the difficulty's target ratio, the resulting Outlook stays the same regardless of enemy count - adding enemies redistributes the total threat instead of stacking a new full-strength threat on top.
+| Difficulty | `share` of party HP | Target: someone drops | Resulting Outlook |
+|------------|---------------------|-----------------------|-------------------|
+| Easy       | 0.15                | 3% of fights          | Easy              |
+| Medium     | 0.4                 | 10% of fights         | Manageable        |
+| Hard       | 0.65                | 40% of fights         | Risky             |
+| Deadly     | 1                   | 75% of fights         | Dangerous         |
 
-For **Solo Boss**, `enemyCount` is 1 and the single creature's HP/DPR targets are further multiplied by 1.5 / 1.3 to offset its action-economy disadvantage.
+`rounds` is the Fight Length (1-10, default 3). `share` is scaled by `1 + 0.12 * combatIntensity`. `fit` comes from `encounterCalibration()` in `scripts/encounter-calibration.js`, a table fitted offline with the combat simulator against class-average parties on levels 1/5/11/17, 1/2/4/6/10 players, 1/2/4/8 enemies and 2/3/5/8 rounds, plus Solo Boss rows, interpolated in between. The drop targets apply to four or more characters and fall to 2 / 6 / 25 / 50% for one, and fits won't accept more than 3% wipes for groups.
 
-The per-creature HP/DPR target is then matched against `cr-baseline.json` to pick a "flavor CR." This only drives chassis stats, trait/action/spell tier, and AC/save DC, not the creature's final HP/DPR.
+The totals are split across enemies by chassis (`allocateHitPoints`, `allocateDamage` in `scripts/encounter-budget.js`), with at least 5 HP and 1 DPR each. A fitted attack rolls at least 1 damage on a hit. When those minimums add more than a round (`tooLong`) or over a third more damage (`tooHard`), the dialog and results warn that the enemies don't fit.
+
+Each enemy is built at `groupStatCR(level, players, enemies)` in `scripts/cr-engine.js`: the CR of its share of a Medium fight's 2024 XP (Moderate x characters / enemies, a minion counting as `MINION_SHARE`). A Solo Boss uses `bossStatCR(level)`, a Medium boss for four characters. This drives chassis stats, trait/action/spell tier, AC and save DCs, not the creature's final HP/DPR. The sheet shows `groupLabelCR(level, players, difficulty, enemies, share)`, the same split of the XP for the difficulty (Low, Moderate, High, and High + (High - Moderate) for Deadly), with `share` a quarter for a minion and a quarter a member for a mob. dnd5e takes proficiency from the sheet's CR, so the actor creator adds the difference back on attacks, the spell save DC and skills. Kin are built at half the caller's CR and never bigger than it (`kinFor`).
+
+### Crowds
+
+`heldEnemies()` in `scripts/combat-estimator.js` finds how many full enemies the fight holds: the largest count up to `players * rounds * attacks * 0.4` (attacks 1 below level 5, 2 below level 11, else 3, at most 8) whose envelope is neither `tooLong` nor `tooHard`. With `crowd: "minions"`, the rest become minions. `crowdBudget()` in `scripts/minions.js` gives four minions the damage budget of one full enemy, and `minionSheet()` sets each minion's fixed damage, with a lower to-hit (`hit_penalty`) when its damage would round below 1. Every minion has 1 HP (`MINION_HP`), as in 4e, and the simulator drops it on any damage except from a miss or a successful save. A weapon (non-spell) attack's leftover damage drops more minions of the same kind, one per point, in roster order (overkill, reach assumed). Without selected characters, `minionCalibration()` in `scripts/minion-calibration.js` scales the crowd from a separate table.
+
+With `mobs` set, `mobSizes()` splits the minions into that many groups as evenly as possible, the extra members going to the first groups, and `mobSheet()` makes each group one creature with `stats.hp` = members and `mob` = members. Its attack damage is written as `mobDamageFormula()`, the minion's flat damage times `@attributes.hp.value`, so dnd5e rolls a member's damage for each member left. In the simulator a mob is a minion with `minion.memberHP` (1): every damage formula it deals is multiplied by its members left (`multiplyDamage()` in `scripts/probability.mjs`), misses and successful saves still never hurt it, every point of damage takes a member, spells included, and a weapon hit's leftover damage takes members from the next crowd member of the same kind in roster order (a minion is dropped whole, a mob loses as many members as the damage covers). `crowdCombat()` gives the generator's fit and the dev adapters the same combat entry. Without selected characters, mobs read `MOB_CALIBRATION`, the minion table with the group count as a fifth axis (`MOB_GROUPS`: 1, 2, 3, 4, 6), interpolated the same way.
 
 ### Pre-generation readout
 
-As the player count, level, enemy count, and difficulty fields change, the dialog recalculates and displays:
+As the fields change, the dialog recalculates and displays:
 
-- **Target CR** - the flavor CR described above.
-- **Enemy DPR / HP** - the envelope's total group DPR and HP targets.
 - **Party DPR / HP** - the party's estimated damage output and durability (generic, based on class averages, unless Calibrate to Party is enabled with actors selected).
-- **Rounds (defeat / threaten)** - how many rounds the party needs to defeat the encounter, and how many rounds the encounter needs to threaten the party.
-- **Outlook** - a qualitative label (`Easy`, `Manageable`, `Risky`, `Dangerous`) derived from those round counts, color-coded in the UI. This matches the difficulty's row in the table above.
+- **Enemy DPR / HP** - the envelope's total group DPR and HP targets, minions included. `computeReadout()` in `scripts/dialog.js` scales a crowd with `minionCalibration()` the way `generate()` does, so picking Mobs or changing how many groups moves these totals. With characters selected, the test fights can still move what gets built.
+- **Estimated rounds** - to defeat the enemies, and to exhaust the party's HP, with the table's correction divided back out. For a crowd with minions, `plannedRounds()` gives the requested length and length divided by the difficulty's share, because 1 HP minions don't add up as HP. For a Solo Boss both numbers are stretched by `bossStretch()` to count its extra round, so the outlook stays the same. The results window does the same.
+- **Outlook** - a qualitative label (`Easy`, `Manageable`, `Risky`, `Dangerous`) derived from the round estimate, color-coded in the UI. This matches the difficulty's row in the table above.
+- **XP budget CR** - the CR the enemies' sheets will show, described above. Its tooltip says HP and damage are sized to the party and Fight Length.
 
-### Actor picker
+### Actor picker and test fights
 
-Enabling the **Calibrate to Party** toggle reveals a list of player owned actors (portrait, name, owning player). Checking actors feeds their actual HP, AC, saves, and level into the party estimate (and derives Player Count/Level from the selection), used to compute the envelope above. If no actors are selected, the envelope falls back to the generic party estimate based on Player Count/Level.
+Enabling the **Calibrate to Party** toggle reveals a list of player owned actors (portrait, name, owning player). Checking actors uses their max HP and main class's DPR curve at their level for the party estimate, and derives Number of Players and Player Level from the selection. If no actors are selected, the envelope falls back to the generic estimate.
+
+With actors selected, `tuneGeneratedEncounter()` (`scripts/encounter-fitting.js`) reads each sheet with `readActorCombatOptions()` and `tuneEncounter()` (`scripts/party-tune.mjs`) runs up to 9 batches of 128 simulated fights in a worker, for about 2.5 seconds at most. It moves the group's HP toward the requested length and its damage toward the drop target, within 0.15-3x HP and 0.3-3x damage of the table budget, and keeps the best batch. Enemies pick targets at random, and in one fight out of four they all go for the weakest character. The result is reported as `tuning`, see [Test fight result](ENCOUNTER_FORGE_API.md#test-fight-result).
 
 ### Calibration tuning pass
 
 Every generated creature is adjusted to hit its per-creature envelope target before its actor is created:
 
 - **HP** is set directly to the target (rounded, minimum 1).
-- **AC** is nudged by at most +/-2: +/-1 when the HP target is more than 30% above/below the chassis baseline, and another +/-1 when the DPR target deviates from the chassis baseline by more than 15%.
-- **Damage** is tuned in two passes. First, if the DPR target deviates from the chassis baseline by more than 15%, one of the creature's actions is swapped for a same-tier, theme/chassis-compatible action from the action pool whose damage-per-round is closest to the target. Second, whatever gap remains between the creature's action DPR and its target is closed by adding a flat damage bonus (or penalty) across all of its actions. The action pool's dice tiers alone usually can't reach the envelope's DPR targets, so this step makes sure the final DPR lands on target regardless of what's available. For **Solo** creatures, the action-DPR target is solved so that the boosted action damage *and* the legendary actions' extra "swings" (which scale off per-action DPR) land on the overall target together, rather than the legendary bonus compounding on top of an already-boosted action DPR. When **Precision Damage Scaling** is enabled, dice counts were pre-calibrated to the DPR target during assembly, so these two passes correct smaller residual gaps rather than the full gap.
+- **AC** isn't changed. It's the chassis's AC for the build CR, plus 2 for a Solo Boss.
+- **Damage** is tuned in two passes. First, if the DPR target deviates from the chassis baseline by more than 15%, one of the creature's actions is swapped for a same-tier, theme/chassis-compatible action from the action pool whose damage-per-round is closest to the target. Second, whatever gap remains between the creature's action DPR and its target is closed by adding a flat damage bonus (or penalty) across all of its actions. The action pool's dice tiers alone usually can't reach the envelope's DPR targets, so this step makes sure the final DPR lands on target regardless of what's available. For a creature with legendary actions, the action-DPR target is solved with them: each option is worth its own damage, or one of the creature's attacks where it has a `legendary_attack_cost`, and three charges are spent on the best of those each round. The actions get what's left of the target.
 
 ### Post-generation results
 
-After generation, a results dialog lists each created creature (portrait, name, CR, HP, AC, DPR) alongside the group's combined stats versus the party estimate, the rounds-to-defeat/threaten, and the same outlook label shown in the pre-generation readout but now based on the creatures' actual rolled stats.
+After generation, a results dialog lists each created creature (portrait, name, CR, Minion or Mob of N, HP, AC, DPR, and a click opens its sheet) alongside the group's combined stats versus the party estimate, the estimated rounds, and the same outlook label shown in the pre-generation readout but now based on the creatures' actual rolled stats. With selected characters it also reports the test fights' length and drop share.
 
 ---
 
@@ -620,9 +709,11 @@ const forge = game.modules.get("encounter-forge").api;
 
 ---
 
-### `api.generate(options)` -> `Promise<Actor[]>`
+### `api.generate(options, controls)` -> `Promise<Actor[]>`
 
 Generates one or more NPC actors and returns them. All options are optional.
+
+The optional second argument accepts `signal`, `onProgress` and `fit`. Selected-party generation returns `tuning` alongside the basic estimates. See [Generation controls](ENCOUNTER_FORGE_API.md#generation-controls) and [Test fight result](ENCOUNTER_FORGE_API.md#test-fight-result) for cancellation, progress and the test fight fields.
 
 ```js
 const actors = await game.modules.get("encounter-forge").api.generate({
@@ -630,8 +721,12 @@ const actors = await game.modules.get("encounter-forge").api.generate({
   playerLevel: 5,
   enemyCount: 3,
   difficulty: "hard",
+  rounds: 3, // fight length
   theme: "undead",
   solo: false,
+  matching: false,
+  crowd: "full", // or "minions"
+  mobs: 0, // with "minions", how many mobs to put them in
   name: "", // leave blank to use a generated name
   img: "", // leave blank to use a theme-matched portrait
   tokenImg: "", // leave blank to use a theme-matched token
@@ -645,31 +740,41 @@ const actors = await game.modules.get("encounter-forge").api.generate({
 
 | Option        | Type    | Default    | Description                                                      |
 |---------------|---------|------------|--------------------------------------------------------------------|
-| `playerCount` | number  | `4`        | Number of players. Clamped 1-8.                                  |
+| `playerCount` | number  | `4`        | Number of players. Clamped 1-10.                                 |
 | `playerLevel` | number  | `1`        | Average player level. Clamped 1-20.                              |
-| `enemyCount`  | number  | `1`        | Number of creatures to generate. Clamped 1-10. Ignored if `solo` is true. |
+| `enemyCount`  | number  | `1`        | Number of creatures to generate. Clamped 1-10, or 1-20 with `crowd: "minions"`. Ignored if `solo` is true. |
 | `difficulty`  | string  | `"medium"` | `"easy"`, `"medium"`, `"hard"`, or `"deadly"`.                  |
+| `rounds`      | number  | `3`        | Fight length in rounds. Clamped 1-10. |
+| `matching`    | boolean | `false`    | Builds 4 or more enemies as 2 or 3 kinds that share a stat block and art. |
+| `crowd`       | string  | `"full"`   | `"minions"` builds the enemies past what the fight holds as minions. `"full"` builds every enemy at full strength, up to 10. |
+| `mobs`        | number  | `0`        | With `crowd: "minions"`, puts the minions in this many mobs. `0` gives each its own actor, and more groups than minions makes a mob of 1 each. |
 | `theme`       | string  | `"any"`    | Creature type filter. See Themes section for valid values.       |
-| `solo`        | boolean | `false`    | If true: generates exactly one creature with HP x1.5, AC +2, 3 actions, and legendary trait draws. |
+| `solo`        | boolean | `false`    | If true: generates exactly one creature with Solo Boss balance and its kit by party level. |
 | `name`        | string  | `""`       | Override the generated name. Leave empty to use a generated one. |
 | `img`         | string  | `""`       | Override the portrait image path. Leave empty to use a theme-matched image. |
 | `tokenImg`    | string  | `""`       | Override the token image path. Leave empty to match the portrait. |
 | `disposition` | number  | `-1`       | Token disposition: `-1` Hostile, `0` Neutral, `1` Friendly, `-2` Secret. Maps to `CONST.TOKEN_DISPOSITIONS`. |
 | `folder`      | string  | `""`       | Actor folder name. Overrides the default folder setting; created if missing. |
-| `calibrate`     | boolean  | `false` | When true, derives the party's DPR/HP from `partyActorIds` instead of generic Player Count/Level estimates. The encounter envelope and per-creature calibration always run regardless of this flag. See "Calibrate to Party" below. |
+| `calibrate`     | boolean  | `false` | When true, derives the party's DPR/HP from `partyActorIds` instead of generic Player Count/Level estimates and runs test fights against them. The encounter envelope and per-creature calibration always run regardless of this flag. See "Calibrate to Party" above. |
 | `partyActorIds` | string[] | `[]`    | Actor IDs of the real party, used as the party estimate when `calibrate` is true. |
 
 **Returns:** An array of the created `Actor` documents, with extra properties attached for the calibration/estimate data:
 
 | Property        | Type     | Description                                                  |
 |------------------|----------|---------------------------------------------------------------|
-| `results`        | Array    | Per-creature `{ name, img, cr, profile: { hp, ac, dpr } }`.  |
+| `results`        | Array    | Per-creature `{ id, name, img, cr, profile: { hp, ac, dpr } }` with the actor's `id`, `minion: true` on minions and mobs, and `mob` (starting members) on mobs. |
 | `partyEstimate`  | object   | `{ dpr, hp }` for the party (real actors if calibrated, else generic). |
 | `groupActual`    | object   | `{ hp, ac, dpr }` summed/averaged across the generated creatures. |
 | `groupExpected`  | object   | `{ hp, ac, dpr }` - the encounter envelope's group-wide HP/DPR totals (`groupActual.ac` is reused for `ac`). |
-| `rounds`         | object   | `{ roundsToDefeat, roundsToThreaten }`.                       |
+| `rounds`         | object   | `{ roundsToDefeat, roundsToThreaten }`. A Solo Boss's count its extra round. |
 | `outcome`        | string   | `"easy"`, `"manageable"`, `"risky"`, or `"dangerous"`.        |
-| `targetCR`       | number/string | The flavor CR nearest the per-creature envelope target (drives chassis/traits/actions/spells/AC, not the final HP/DPR). |
+| `targetCR`       | number/string | The CR on each requested enemy's sheet (`groupLabelCR`), or a Solo Boss's label (`bossLabelCR`). |
+| `minions`        | number   | How many minions there are, every member of a mob included. |
+| `mobs`           | number   | How many mob actors there are. |
+| `solo`           | boolean  | `true` for a Solo Boss. |
+| `budgetFeasible` | boolean  | `false` when the enemies don't fit the fight length and difficulty, or the test fights ended far off. |
+| `tuning`         | object   | Only with selected characters: the test fight report. |
+| `balancePreview`, `estimation` | | Always `false` and `null`, kept from the retired playtest settings for integrations that read them. |
 
 The array will be empty if generation failed for all creatures.
 
@@ -697,7 +802,7 @@ await forge.generate({
 
 ### `api.openDialog()`
 
-Opens the Encounter Forge dialog window, the same one the toolbar button triggers. Useful for macros or your modules.
+Opens the Encounter Forge dialog window, the same one the Actors directory button triggers. Useful for macros or your modules. If it's already open, it comes to the front with its values kept.
 
 ```js
 game.modules.get("encounter-forge").api.openDialog();
@@ -707,7 +812,7 @@ game.modules.get("encounter-forge").api.openDialog();
 
 ### `api.openDialogFor(overrides)` -> `Promise<Actor[] | null>`
 
-Opens the same dialog as `openDialog()`, but lets another module pre-configure it for a single-NPC use case (my use case was for GM Toos: Lore-Reference-Board: "generate a stat block for this lore token entry") and get the result back. Resolves with the `generate()` result once the GM clicks Generate, or `null` if they close the dialog without generating. Pass `null` (or call with no arguments) for the same behavior as `openDialog()`.
+Opens the same dialog as `openDialog()`, but lets another module pre-configure it for a single-NPC use case (my use case was for GM Tools: Lore Reference Board: "generate a stat block for this lore token entry") and get the result back. Resolves with the `generate()` result once the GM clicks Generate, or `null` if they close the dialog without generating. Pass `null` (or call with no arguments) for the same dialog as `openDialog()`, opened fresh so the promise can resolve. Only one generator dialog is open at a time: if one is already open, it's closed first and whoever opened it gets `null`.
 
 ```js
 const ef = game.modules.get("encounter-forge");
@@ -730,7 +835,7 @@ const actors = await ef.api.openDialogFor({
 | `lockEnemyCount` | boolean | Disables the **Number of Enemies** field. |
 | `enemyCount` | number | 1-10. The value the **Number of Enemies** field is locked to when `lockEnemyCount` is true. |
 
-All fields are optional. When `lockEnemyCount` is true and `enemyCount` is greater than 1, the **Solo Boss** toggle is hidden (Solo always forces a single enemy, which would conflict with the lock). When `enemyCount` is 1, Solo remains available. The GM can still opt into Solo's stat boosts and legendary traits for a single locked NPC.
+All fields are optional. When `lockEnemyCount` is true and `enemyCount` is greater than 1, the **Solo Boss** toggle is hidden (Solo always forces a single enemy, which would conflict with the lock). When `enemyCount` is 1, Solo remains available. A locked count gets no crowd question, so every enemy is built at full strength. The GM can still opt into Solo's stat boosts and legendary traits for a single locked NPC.
 
 When any overrides are passed, the dialog neither reads nor writes the GM's saved "last used values." It's treated as a one-off generation for the calling module, not a change to the GM's normal defaults.
 
@@ -788,11 +893,15 @@ Hooks.on("encounterForge.generationStarted", (data) => {
   // data.playerLevel  {number}
   // data.enemyCount   {number}
   // data.difficulty   {string}
+  // data.requestedRounds {number}  fight length
   // data.theme        {string}
-  // data.targetCR     {number|string}  the flavor CR ("1/4", 5, etc.) for the per-creature envelope target
+  // data.targetCR     {number|string}  the CR on the requested enemies' sheets ("1/4", 5, etc.)
   // data.solo         {boolean}
+  // data.matching     {boolean}
+  // data.minions      {number}  how many will be minions
+  // data.mobs         {number}  how many mobs they'll share, 0 for separate tokens
   // data.calibrate    {boolean}
-  // data.dprFirst     {boolean}  whether Precision Damage Scaling (playtest) was active
+  // data.dprFirst, data.balancePreview, data.estimation  always false, false, null (retired settings)
 });
 ```
 
@@ -806,12 +915,13 @@ Hooks.on("encounterForge.creatureCreated", ({ actor, creatureData }) => {
   //
   // creatureData fields:
   //   .name                 {string}
-  //   .cr                   {number|string}
+  //   .cr                   {number|string}   the label on the sheet
+  //   .builtCR              {number|string}   the CR its stats come from, on full enemies only
   //   .theme                {string}
   //   .chassisType          {string}   "brute"|"lurker"|"skirmisher"|"controller"|"artillery"|"leader"
   //   .profBonus            {number}
   //   .solo                 {boolean}
-  //   .stats                {object}   { str, dex, con, int, wis, cha, hp, ac, size, speeds }
+  //   .stats                {object}   { str, dex, con, int, wis, cha, hp, ac, size, speeds, maxDC }
   //   .skills               {object}   e.g. { prc: 1, ste: 2 }  (value 1=prof, 2=expertise)
   //   .senses               {object}   { darkvision, blindsight, tremorsense, truesight }
   //   .traits               {Array}    trait objects drawn from the pool
@@ -821,6 +931,10 @@ Hooks.on("encounterForge.creatureCreated", ({ actor, creatureData }) => {
   //   .conditionImmunities  {string[]}
   //   .creatureType         {string}
   //   .spellInfo            {object|null}
+  //   .closeAction          {object|null}  artillery's close-range attack, outside the damage budget
+  //   .minion, .minionName  {boolean, string}  on minions and mobs only
+  //   .mob                  {number}           a mob's starting members
+  //   .openSheet            {boolean}  true when only one creature is generated
 });
 ```
 
@@ -836,13 +950,18 @@ Hooks.on("encounterForge.encounterComplete", (data) => {
   // data.count         {number}       actual number created (may be less than requested on error)
   // data.solo          {boolean}
   // data.calibrate     {boolean}
-  // data.dprFirst      {boolean}      whether Precision Damage Scaling (playtest) was active
-  // data.results       {Array}        per-creature { name, img, cr, profile: { hp, ac, dpr } }
+  // data.minions       {number}       how many minions, every member of a mob included
+  // data.mobs          {number}       how many mob actors
+  // data.results       {Array}        per-creature { id, name, img, cr, profile: { hp, ac, dpr } }, minion: true on minions and mobs, mob on mobs
   // data.partyEstimate {object}        { dpr, hp } for the party (real actors if calibrated, else generic)
   // data.groupActual   {object}        { hp, ac, dpr } summed/averaged across the generated creatures
   // data.groupExpected {object}        { hp, ac, dpr } encounter envelope group-wide totals
   // data.rounds        {object}        { roundsToDefeat, roundsToThreaten }
   // data.outcome       {string}        "easy"|"manageable"|"risky"|"dangerous"
+  // data.requestedRounds {number}      fight length
+  // data.budgetFeasible {boolean}
+  // data.tuning        {object}        selected characters only, see the API doc's Test fight result
+  // data.dprFirst, data.balancePreview, data.estimation  always false, false, null (retired settings)
 });
 ```
 

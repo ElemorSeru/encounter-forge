@@ -5,7 +5,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -22,7 +22,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -44,7 +44,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -65,7 +65,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -90,7 +90,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -100,7 +100,7 @@
     ],
     "description": "The creature's body absorbs impact well, granting resistance to bludgeoning damage from nonmagical attacks.",
     "effect": {
-      "resistance": [
+      "nonmagical_attack_resistance": [
         "bludgeoning"
       ]
     }
@@ -111,7 +111,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -133,7 +133,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -154,7 +154,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -170,7 +170,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -187,7 +187,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -203,7 +203,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -220,7 +220,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -237,7 +237,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -248,6 +248,9 @@
     "effect": {
       "resistance": [
         "necrotic"
+      ],
+      "prevent_zero_hp": [
+        "necrotic"
       ]
     }
   },
@@ -257,7 +260,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -273,7 +276,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -294,7 +297,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 2,
     "weight": 1,
     "tags": [
@@ -310,7 +313,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -332,7 +335,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -354,7 +357,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -375,7 +378,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 2,
     "weight": 1,
     "tags": [
@@ -383,7 +386,9 @@
       "construct"
     ],
     "description": "Once per day, when the creature is reduced to 0 hit points, its skeletal framework reassembles itself. The creature immediately returns to 1 hit point and stands.",
-    "activation_type": "reaction"
+    "activation_type": "",
+    "daily_uses": 1,
+    "activation_cost": null
   },
   {
     "id": "fey_veil",
@@ -391,14 +396,18 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
       "fey",
       "aberration"
     ],
-    "description": "The creature wraps itself in shifting illusions. Whenever it takes damage, the attacker must succeed on a DC {dc} Wisdom saving throw or have disadvantage on the next attack they make against the creature before the start of their next turn."
+    "description": "The creature wraps itself in shifting illusions. Whenever it takes damage, the attacker must succeed on a DC {dc} Wisdom saving throw or have disadvantage on the next attack they make against the creature before the start of their next turn.",
+    "dc_stat": [
+      "wis",
+      "cha"
+    ]
   },
   {
     "id": "spore_ward",
@@ -406,7 +415,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 1,
     "tags": [
@@ -415,6 +424,7 @@
       "elemental"
     ],
     "description": "The creature releases a cloud of spores when struck in melee. The attacker must succeed on a DC {dc} Constitution saving throw or have their speed halved until the start of their next turn.",
+    "dc_stat": "con",
     "effect": {}
   },
   {
@@ -423,7 +433,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -441,7 +451,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -456,7 +466,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1.5,
     "weight": 1,
     "tags": [
@@ -472,7 +482,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -486,7 +496,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -506,7 +516,7 @@
     "type": "feature",
     "category": "defensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -514,10 +524,11 @@
     ],
     "description": "Thick metal plating covers the creature's frame. It has resistance to piercing damage from nonmagical attacks, but its movement speed is reduced by 5 feet.",
     "effect": {
-      "resistance": [
+      "ac_bonus": 1,
+      "speed_bonus": -5,
+      "nonmagical_attack_resistance": [
         "piercing"
-      ],
-      "ac_bonus": 1
+      ]
     }
   }
 ]

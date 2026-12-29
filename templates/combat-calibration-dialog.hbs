@@ -16,6 +16,7 @@
     </button>
   </div>
   <p class="ef-cal-step-label">{{stepLabel}}</p>
+  <p class="ef-cal-damage">{{damageScale}}</p>
 
   <div class="ef-pip-row">
     {{#each pips}}
@@ -37,28 +38,33 @@
 
     <div class="ef-cal-legend">
       <span class="ef-legend-item">
-        <span class="ef-legend-dot ef-legend-dot-defeat"></span>
-        {{localize "ENCOUNTERFORGE.Calibration.RoundsDefeat"}}
+        <span class="ef-legend-swatch"></span>
+        {{localize "ENCOUNTERFORGE.Calibration.LegendNow"}}
       </span>
+      {{#unless isDefault}}
+        <span class="ef-legend-item">
+          <span class="ef-legend-mark ef-legend-mark-standard"></span>
+          {{localize "ENCOUNTERFORGE.Calibration.LegendStandard"}}
+        </span>
+      {{/unless}}
       <span class="ef-legend-item">
-        <span class="ef-legend-dot ef-legend-dot-drain"></span>
-        {{localize "ENCOUNTERFORGE.Calibration.RoundsDrain"}}
+        <span class="ef-legend-mark ef-legend-mark-full"></span>
+        {{localize "ENCOUNTERFORGE.Calibration.WholeParty"}}
       </span>
     </div>
 
     {{#each diffRows}}
       <div class="ef-cal-diff-row">
         <span class="ef-cal-diff-label">{{this.label}}</span>
-        <div class="ef-cal-bars">
-          <div class="ef-bar-track" title="{{localize "ENCOUNTERFORGE.Calibration.RoundsDefeat"}}: {{this.defeat}}">
-            <div class="ef-bar-defeat" style="width: {{this.defeatWidth}}%;"></div>
-          </div>
-          <div class="ef-bar-track" title="{{localize "ENCOUNTERFORGE.Calibration.RoundsDrain"}}: {{this.drain}}">
-            <div class="ef-bar-drain" style="width: {{this.drainWidth}}%;"></div>
-          </div>
+        <div class="ef-share-track" title="{{this.tooltip}}">
+          <div class="ef-share-bar" style="width: {{this.width}}%;"></div>
+          <span class="ef-share-mark ef-share-mark-full" style="left: {{../fullAt}}%;"></span>
+          {{#unless ../isDefault}}
+            <span class="ef-share-mark ef-share-mark-standard" style="left: {{this.standardAt}}%;"></span>
+          {{/unless}}
         </div>
         <div class="ef-cal-stat" data-outcome="{{this.outcome}}">
-          <span class="ef-cal-rounds">{{this.defeat}}r / {{this.drain}}r</span>
+          <span class="ef-cal-share">{{this.percent}}%</span>
           <span class="ef-cal-outcome">{{this.outcomeLabel}}</span>
         </div>
       </div>

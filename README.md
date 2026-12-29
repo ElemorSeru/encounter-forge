@@ -7,24 +7,24 @@
 
 **Encounter Forge** is a Foundry VTT (v12-v14) module for D&D 5e that builds brand-new, balanced NPCs on demand, sized to *your* party, not a generic XP table or basic CR.
 
-Instead of pulling a stat block from a compendium and hoping the CR math works out, Encounter Forge assembles a creature from a chassis, traits, actions, and (optionally) spells, then tunes its HP, AC, and damage toward the difficulty you asked for. The estimate is built from party HP and damage per round, so it can't account for tactics, terrain, control effects, or what your party has left in the tank. Read the creature before you run it.
+Instead of pulling a stat block from a compendium and hoping the CR math works out, Encounter Forge assembles a creature from a chassis, traits, actions, and (optionally) spells, then tunes its HP and damage toward the fight length and difficulty you asked for. With Calibrate to Party and selected characters, it also runs quick test fights against those characters' sheets and adjusts the enemies to fit. Tactics, terrain and abilities the test fights don't use can still change the outcome. Read the creature before you run it.
 
 > **Status:** Actively developed. Foundry v12-v14, dnd5e system 4.0+ (verified on 5.3.3 and 6.0.5).
 
 ---
 
 ## Why Encounter Forge is different
-<img width="605" height="590" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_MainScreen_Generic.png" />
+<img width="720" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_MainScreen_Generic.png" />
 
 Most CR generators (and most homebrew stat blocks) work backwards from the Dungeon Master's Guide CR/XP tables: pick a CR, look up its "expected" HP and damage, and build (or pull) a creature around those numbers. The problem is that those tables assume a "standard" party, and most parties aren't standard. A CR 5 monster can be a joke or a TPK depending on who's sitting at the table.
 
 Encounter Forge flips that process around:
 
-1. It estimates **your party's** actual damage output and durability, either generically from player count/level, or (with **Calibrate to Party**) from the real PCs' HP, AC, saves, and levels.
-2. It uses your chosen **difficulty** (Easy/Medium/Hard/Deadly) to compute an **encounter envelope**, the total HP and DPR (Damage Per Round) the enemy side needs, as a whole, to make that fight play out the way that difficulty implies.
-3. It splits that envelope across however many enemies you asked for (or amplifies it for a Solo Boss).
-4. *Then* it picks a CR, but only to decide what kind of creature this is (its chassis, traits, actions, spell tier, AC baseline). The CR does **not** set the creature's final HP or damage.
-5. Finally, it tunes the assembled creature's HP, AC, and damage output to hit its slice of the envelope exactly, so the finished NPC actually performs the way the difficulty setting promised (give or take).
+1. It estimates **your party's** actual damage output and durability, either generically from player count/level, or (with **Calibrate to Party**) from the real PCs' max HP, levels and classes.
+2. It uses your chosen **fight length** in rounds and **difficulty** (Easy/Medium/Hard/Deadly) to compute an **encounter envelope**, the total HP and DPR (Damage Per Round) the enemy side needs, as a whole, so the fight lasts about that long and costs the party what that difficulty implies.
+3. It splits that envelope across however many enemies you asked for, or puts it all into one Solo Boss. Each combat role keeps its own share, so a brute gets more HP than an artillery caster.
+4. *Then* it picks a CR from the 2024 encounter XP, each enemy's share of a Medium fight for your party's level, to decide what kind of creature this is (its chassis, traits, actions, spell tier, AC and save DCs). The CR on its sheet is its share of the XP for the difficulty you picked. The CR does **not** set the creature's final HP or damage.
+5. Finally, it tunes the assembled creature's HP and damage output to hit its slice of the envelope. With selected characters it then plays quick test fights against their sheets and adjusts the group until the fights land on the length and difficulty you set (give or take).
 
 In short: a "Hard" fight with two generated enemies and a "Hard" fight with four generated enemies should both *feel* like a Hard fight for your specific table, just split up differently. That's not something CR-table-driven generators do well enough, because they're matching a number on a chart, not your party, and not by output.
 
@@ -37,20 +37,22 @@ Encounter Forge contains/requires **no AI and no language model.** Every creatur
 ---
 
 ## Features
-<img width="605" height="590" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_MainScreenWParty.png" />
+<img width="720" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_MainScreenWParty.png" />
 
 - **Procedural creature assembly** - chassis (combat role), traits (defensive/offensive/passive/movement/senses/reactions/legendary), actions (melee/ranged/special), and spells are drawn from filterable (through code) content pools based on theme, CR tier, and chassis.
-- **Encounter envelope balancing** - the whole encounter is sized to the party and difficulty first, then split across enemies. See [The Math](#the-math) below.
-- **Calibrate to Party** - pull real HP/AC/saves/level from your players' actors instead of using generic class-average estimates.
-- **Solo Boss mode** - a single creature gets HP x1.5, DPR x1.3, AC +2, three guaranteed actions, and a draw from the legendary trait pool (legendary actions, lair actions, legendary resistance) so it can stand up to a full party alone.
-- **Live pre-generation readout** - as you adjust player count, level, enemy count, and difficulty, the dialog shows the target CR, projected enemy/party DPR and HP, rounds-to-defeat/threaten, and a color-coded outlook (Easy/Manageable/Risky/Dangerous) - *before* you generate anything.
-- **Combat Intensity Calibration** - a GM-only setting (Module Settings -> Combat Intensity Calibration) that shifts how aggressively enemies are sized across all difficulties, on a -3 to +3 scale. The live-preview chart in the calibration dialog shows how each step affects drain time across Easy/Medium/Hard/Deadly for a reference party. Intended for playtesting; leave at 0 for the baseline math.
-- **Precision Damage Scaling (Playtest)** - a GM only module setting that changes how action dice counts are assigned during creature assembly. Standard fixed dice is on by default (original v1.0 implementation). When enabled, dice counts are calculated from each creature's actual DPR target rather than a fixed tier table, which tightens the ceiling on high-variance attacks like multi-hit melee actions whose tier-based dice would otherwise spike above the intended damage budget. Enable from Module Settings to compare balance outcomes against the v1.0 approach.
-- **Post-generation results summary** - after generation, see each creature's actual rolled HP/AC/DPR and CR, plus the group's combined stats versus the party and the same outlook label, now based on real numbers.
-- **10 themes / creature types** - beast, undead, aberration, humanoid, elemental, fey, fiend, dragon, construct, monstrosity, or "any".
+- **Encounter envelope balancing** - the whole encounter is sized to the party, fight length and difficulty first, then split across enemies. See [The Math](#the-math) below.
+- **Fight Length** - pick how many rounds the fight should last (1-10, 3 by default) and enemy HP and damage are sized around it.
+- **Calibrate to Party** - pull real max HP, level and class from your players' actors instead of using generic class-average estimates, then fit the enemies to those characters' sheets with quick test fights.
+- **Solo Boss mode** - one creature built to take on the whole party. Its turn, bonus action, reaction and legendary actions grow with the party's level, and the first time it drops to half its HP it changes depending on its type: the dead rise, the ground burns, it splits into doubles. From level 11 it also gets a Last Stand. Encounter Forge can make those changes for you, or post a card for you to apply.
+- **Matching Enemies** - build 4 or more enemies as 2 or 3 kinds that share a stat block and art, like 4 soldiers, 3 archers and a captain. Off by default, so each enemy is rolled on its own.
+- **Crowds and minions** - ask for more enemies than the fight can hold (up to 20) and the window asks what the rest should be: minions, every enemy at full strength, or leave them out. Like 4e minions they have 1 HP, so any hit drops them, and a weapon hit's leftover damage drops more of them. They're copies of one brute from your theme, numbered 1 to however many you asked for. Or put them in a few mobs instead: each mob is one token with a hit point per member, and makes one attack roll that hits harder the more members are left, so you can have 20 on the map without running 20 turns.
+- **Live pre-generation readout** - as you adjust player count, level, enemy count, fight length and difficulty, the dialog shows the projected enemy/party DPR and HP, rounds-to-defeat/threaten, a color-coded outlook (Easy/Manageable/Risky/Dangerous) and the XP budget CR - *before* you generate anything.
+- **Combat Intensity Calibration** - a GM-only setting (Module Settings -> Combat Intensity Calibration) that changes how hard enemies hit at every difficulty, on a -3 to +3 scale. Its window charts how much of the party's HP each difficulty's enemies deal over a fight at that step. Leave it at 0 for the standard balance.
+- **Post-generation results summary** - after generation, see each creature's actual rolled HP/AC/DPR and CR, plus the group's combined stats versus the party and the same outlook label, now based on real numbers. With selected characters it also says how long the test fights lasted and how often someone dropped. Click a creature to open its sheet.
+- **11 themes / creature types** - beast, undead, aberration, humanoid, elemental, fey, fiend, dragon, construct, monstrosity, or "any".
 - **6 chassis archetypes** - brute, lurker, skirmisher, controller, artillery, leader; each with its own stat spread, size progression, guaranteed skills, and action/spell affinities.
 - **Full Foundry actor integration** - generated NPCs are written as dnd5e actors with stats, skills, senses, resistances/immunities, items (traits, actions, multiattack, spells), and legendary resources fully configured and ready to drop on a scene. Actions that apply conditions (grapple, prone, poisoned, frightened, etc.) include wired Foundry ActiveEffects so you can apply them after rolling.
-- **Disposition, folder, and naming controls** - set token disposition, target an actor folder, and override the generated name/portrait/token image.
+- **Disposition, folder, and naming controls** - set token disposition, target an actor folder, and override the generated name/portrait/token image. Hostile tokens hide their name from players, unless you've set your own default for token names.
 - **Public API + Hooks** - generate creatures from macros or other modules, open a pre-configured dialog for "generate me an NPC for this" workflows, and listen for generation lifecycle hooks. See the [Wiki](docs/WIKI.md) for full API docs and code samples.
 - **Remember last used** - the dialog remembers your last settings (per-client), with a one-click reset from module settings.
 - **Custom content** - export any feat, weapon, or spell from its item sheet into the trait/action/spell randomization pools, with a 2-column dialog covering CR range, theme tags, chassis affinity, damage, and (for spells) school and tier. **ReSync** re-pulls the latest stats and description from the original item with one click. A **Custom Content** manager (Actors sidebar or module settings) lets you enable/disable, ReSync, or delete entries, and **export/import** your whole custom content pool as a JSON file to share homebrew between worlds. See the [Wiki](docs/WIKI.md) for the full walkthrough.
@@ -66,55 +68,61 @@ This section is a summary, see the [Wiki](docs/WIKI.md) for the full breakdown w
 A party estimate is `{ dpr, hp }`:
 
 - **Generic:** derived from player count and average level using per-class DPR curves and a flat HP-per-level model.
-- **Calibrated:** derived from the actual selected player actors' HP/AC/saves/levels.
+- **Calibrated:** derived from the selected player actors' max HP, plus the DPR curve for each one's main class at its level.
 
 ### 2. The encounter envelope
 
-Each difficulty maps to a target "rounds to defeat the enemy" and "rounds the enemy needs to threaten the party":
+The fight length sets how much HP the enemies need, and the difficulty sets how much of the party's HP they should take over the fight:
 
-| Difficulty | Rounds to Defeat | Rounds to Threaten | Outlook    |
-|------------|-------------------|----------------------|------------|
-| Easy       | 2                 | 6                    | Easy       |
-| Medium     | 3                 | 5.4                  | Manageable |
-| Hard       | 4                 | 4.4                  | Risky      |
-| Deadly     | 5                 | 3.5                  | Dangerous  |
+| Difficulty | Share of party HP | Someone drops in | Outlook    |
+|------------|-------------------|------------------|------------|
+| Easy       | 15%               | about 3% of fights  | Easy       |
+| Medium     | 40%               | about 10% of fights | Manageable |
+| Hard       | 65%               | about 40% of fights | Risky      |
+| Deadly     | 100%              | about 75% of fights | Dangerous  |
 
 ```
-groupHP  = party.dpr * roundsToDefeat
-groupDPR = (party.hp / roundsToThreaten) * economyFactor
+groupHP  = party.dpr * rounds * tableHP
+groupDPR = party.hp * share / rounds * tableDPR
 ```
 
-`economyFactor` is a small multiplier (`1 + 0.04 * (enemyCount - 1)`, capped at `1.2`) that accounts for more attackers contributing slightly more total damage per round. Both totals are then divided by the enemy count to get each creature's HP/DPR target. **Solo Boss** further multiplies its single creature's targets by HP x1.5 / DPR x1.3.
+`rounds` is the Fight Length you set. `tableHP` and `tableDPR` come from a balance table built from simulated fights against class-average parties, at levels 1, 5, 11 and 17, 1 to 10 players, 1 to 8 enemies and 2 to 8 rounds, read in between for everything else. They cover what the simple formula misses, like missed attacks and enemies dropping partway through, so the fights land on the length you set and the drop rates above. In those fights the enemies mostly spread their attacks and sometimes all go for the weakest character.
 
-### 3. Picking a flavor CR
+The drop rates are for four or more characters, and smaller parties aim lower. Deadly can land below its rate, since a fit won't let the whole party go down in more than 3% of fights. Both totals are then divided across the enemies to get each creature's HP/DPR target. A **Solo Boss** has its own rows in the table, built for a fight one round longer and a bit harder than a group at the same difficulty.
 
-The per-creature HP/DPR target is matched against a CR baseline table to find the closest CR. That CR drives **only** the chassis stat tier, trait/action/spell availability, and AC/save-DC baseline, it is not the creature's final HP or DPR.
+### 3. Picking a CR
+
+Each enemy is built at its share of a Medium fight's 2024 XP for your party's level, so fewer enemies are each stronger, and the same enemies have the same AC at every difficulty. A Solo Boss is built as a Medium boss for four characters of that level. That CR drives the chassis stat tier, trait/action/spell availability, AC and save DCs, not the creature's final HP or DPR. A save DC is never more than 2 over the DMG's for that CR.
+
+The CR on the sheet is a label for the fight: the enemy's share of the XP for the difficulty you picked, so it can be higher than the CR it was built at.
 
 ### 4. Calibration pass
 
 Every generated creature is then tuned to hit its envelope target exactly:
 
 - **HP** is set directly to the target.
-- **AC** is nudged by up to +/-2 based on how far the HP/DPR targets deviate from the chassis baseline.
-- **Damage** is tuned in two passes: first an action may be swapped for a same-tier alternative closer to the target DPR, then any remaining gap is closed with a flat damage bonus/penalty spread across the creature's actions. It's solved so that, for Solo creatures, legendary "extra swings" land on target *together* with the base action damage rather than stacking on top of it.
+- **AC** stays the chassis's for its CR, plus 2 for a Solo Boss.
+- **Damage** is tuned in two passes: first an action may be swapped for a same-tier alternative closer to the target DPR, then any remaining gap is closed with a flat damage bonus/penalty spread across the creature's actions. A creature's legendary actions count for what they deal in a round, so its actions and its legendary actions land on the target together.
 
 The result: the pre-generation readout and the post-generation results should track closely, regardless of party size, level, enemy count, or Solo Boss status.
 
-### 5. Precision Damage Scaling (optional)
+### 5. Test fights (selected characters)
 
-A world setting (`dprFirstDamage`, Boolean, default off) changes how action dice counts are assigned during creature assembly. In the default tier-based path, each action uses a fixed dice formula per tier (example, a multi-hit melee action always uses its tier 3 formula at CR 5-7, regardless of the creature's actual DPR target). When enabled, dice counts are instead derived from the per-creature DPR target values: the engine extracts the die size from the action's `damage_fallback` and computes how many dice of that size are needed to hit the target DPR. Calibration (step 4) still runs afterward and closes any gap. The effect is a closer ceiling on high-variance attacks. An action at tier 3 uses the number of dice appropriate for that creature's budget, not a tier-baked maximum. Intended for playtesting balance comparisons so I can get input on the better approach; leave off for the standard v 1.0 path if you prefer.
+With **Calibrate to Party** and selected characters, Encounter Forge plays quick test fights between those characters and the enemies before creating them. It adjusts the group's HP until the fights last as long as you set, and its damage until someone drops about as often as the difficulty says. The results window tells you what the test fights found.
+
+The test fights use each character's current HP, AC, saves, prepared attacks, spells and healing, and the spell slots and uses they have left. They don't play everything a player would. Damage a class feature adds to an attack (Sneak Attack, Divine Smite), Action Surge, weapon masteries, reactions like Shield, spells that leave an effect or need concentration, and buff spells that aren't already active are left out, and an area spell counts as hitting one enemy. A party that leans on those, like one with a rogue or a paladin, does a lot less damage in the test fights than at a real table, so its fight comes out easier than you asked for. The WIKI lists everything that's left out. If the test fights can't run, the enemies are sized from the table and the results window says so.
 
 ### 6. Combat Intensity Calibration (optional)
-<img width="387" height="368" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_GeneratedResults.png" />
-<img width="676" height="590" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_ConfigurationSettings.png" />
+<img width="340" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_GeneratedResults.png" />
+<img width="520" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_ConfigurationSettings.png" />
 
-A world setting (`combatIntensity`, integer -3 to +3, default 0) scales the `roundsToThreaten` target before the envelope is computed:
+A world setting (`combatIntensity`, integer -3 to +3, default 0) scales the difficulty's share of party HP before the envelope is computed:
 
 ```
-adjustedRoundsToThreaten = roundsToThreaten / (1 + offset * 0.12)
+adjustedShare = share * (1 + offset * 0.12)
 ```
 
-Positive offset = shorter drain time = enemies built to hit harder. Negative = longer drain = softer enemies. `roundsToDefeat` is never changed. Set from **Module Settings -> Combat Intensity Calibration**; changes take effect immediately for the next generation.
+Positive offset = enemies built to hit harder. Negative = softer enemies. Enemy HP and the fight length don't change. With selected characters the shift goes on after the test fights, so they don't undo it. Set from **Module Settings -> Combat Intensity Calibration**. Changes take effect immediately for the next generation.
 
 ---
 
@@ -134,18 +142,18 @@ Or find it on the Foundry package list: `GM Tools: Encounter Forge`
 ---
 
 ## Quick Start
-<img alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_AccessButtons.png" />
+<img width="300" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_AccessButtons.png" />
 
 1. Open your **Actors** sidebar tab, you'll see a new **Generate** button (wizard hat icon) in the header.
-2. Set your party size/level (or enable **Calibrate to Party** and pick actors), pick a difficulty, theme, and number of enemies.
+2. Set your party size/level (or enable **Calibrate to Party** and pick actors), pick a difficulty, fight length, theme, and number of enemies.
 3. Watch the live readout to see the projected outlook before you commit.
-4. Click **Generate**. New NPC actor(s) appear in your Actors directory, ready to drag onto a scene. Dumped into the root, or into a specific folder if you set one in the module settings.
+4. Click **Generate**. New NPC actor(s) appear in your Actors directory, ready to drag onto a scene. Dumped into the root, or into a specific folder if you set one in the module settings. When you make a single creature its sheet opens too.
 5. Review the results summary to see how the actual creature(s) compare to the initial projection.
 
 ---
 
 ## Custom Content
-<img width="440" height="349" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_ItemExport.png" /><img width="466" height="590" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_ExportEditScreen.png" />
+<img width="400" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_ItemExport.png" /><img width="400" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_ExportEditScreen.png" />
 
 Add your own homebrew feats, weapons, and spells to the randomization pools without editing JSON:
 
@@ -171,8 +179,23 @@ Full API reference, options tables, hook payloads, and code samples live in the 
 
 ---
 ## Screenshots
-<img width="568" height="498" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_Settings.png" />
-<img width="453" height="320" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_CustomContent.png" />
+<img width="520" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_Settings.png" />
+<img width="400" alt="image" src="https://github.com/ElemorSeru/encounter-forge/blob/master/assets/screenshots/EF_CustomContent.png" />
+
+---
+
+## Translations
+
+Encounter Forge is available in:
+
+- **English**
+- **Português (Brasil)**, translated by [Andersants](https://github.com/Andersants)
+
+Each player and GM sees it in whatever language they've picked under **Language Preference** in Foundry's settings.
+
+The `lang` folder also has **Español**, **Français**, **Русский**, **日本語**, **简体中文** and **Հայերեն** files. They're machine translated, so they stay switched off until a native speaker has checked them.
+
+Want it in your language, or spotted a wrong word in one of the machine translations? Copy `lang/en.json` (or the file for your language), fix or translate the text and send it my way through an issue or pull request. Everyone who translates gets credited here. The [Wiki](docs/WIKI.md#adding-a-translation) has a few tips.
 
 ---
 

@@ -5,7 +5,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 7,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -23,7 +23,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -38,6 +38,7 @@
     "legendary_type": "lair",
     "action_type": "save",
     "save_stat": "dex",
+    "dc_stat": "str",
     "damage_fallback": [
       "0",
       "bludgeoning"
@@ -49,7 +50,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -68,7 +69,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -87,7 +88,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 2,
     "tags": [
@@ -97,7 +98,8 @@
     "activation_type": "",
     "activation_cost": null,
     "legendary_type": "action",
-    "legendary_cost": 1
+    "legendary_cost": 1,
+    "legendary_attack_cost": 2
   },
   {
     "id": "legendary_wail",
@@ -105,7 +107,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -113,12 +115,20 @@
       "fiend"
     ],
     "description": "As a legendary action, the creature emits a mournful wail. Each creature within 30 feet that can hear it must succeed on a DC {dc} Wisdom saving throw or become frightened until the end of its next turn.",
+    "effect": {
+      "condition": "frightened",
+      "expires": "target-next-end"
+    },
     "activation_type": "",
     "activation_cost": null,
     "legendary_type": "action",
     "legendary_cost": 1,
     "action_type": "save",
     "save_stat": "wis",
+    "dc_stat": [
+      "cha",
+      "str"
+    ],
     "damage_fallback": [
       "0",
       "psychic"
@@ -130,7 +140,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 9,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -149,24 +159,35 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
       "aberration",
       "fiend"
     ],
-    "description": "As a legendary action (costs 2), the creature targets one creature it can see within 60 feet. That creature must succeed on a DC {dc} Intelligence saving throw or take 4d6 psychic damage and be stunned until the end of its next turn.",
+    "description": "As a legendary action (costs 2), the creature targets one creature it can see within 60 feet. That creature must succeed on a DC {dc} Intelligence saving throw or take {damage} psychic damage and be stunned until the end of its next turn.",
     "activation_type": "",
     "activation_cost": null,
     "legendary_type": "action",
     "legendary_cost": 2,
     "action_type": "save",
     "save_stat": "int",
+    "dc_stat": [
+      "int",
+      "wis",
+      "cha"
+    ],
     "damage_fallback": [
       "4d6",
       "psychic"
-    ]
+    ],
+    "range": 60,
+    "on_save": "none",
+    "control": {
+      "condition": "stunned",
+      "expires": "target-next-end"
+    }
   },
   {
     "id": "legendary_fey_vanish",
@@ -174,7 +195,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -193,7 +214,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -201,7 +222,7 @@
       "monstrosity",
       "dragon"
     ],
-    "description": "As a legendary action (costs 2 actions), the creature makes one attack with advantage. On a hit, the attack deals an additional 2d8 damage and the target must succeed on a DC {dc} Strength saving throw or be knocked prone.",
+    "description": "As a legendary action (costs 2 actions), the creature lunges and makes one melee attack. On a hit the target takes {damage} slashing damage plus the creature's Strength modifier.",
     "activation_type": "",
     "activation_cost": null,
     "legendary_type": "action",
@@ -218,7 +239,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 9,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -236,7 +257,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -249,10 +270,17 @@
     "legendary_type": "lair",
     "action_type": "save",
     "save_stat": "wis",
+    "dc_stat": [
+      "int",
+      "wis",
+      "cha"
+    ],
     "damage_fallback": [
       "2d6",
       "psychic"
-    ]
+    ],
+    "on_save": "none",
+    "lair_targets": "all"
   },
   {
     "id": "legendary_construct_rebuild",
@@ -260,7 +288,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 9,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -277,7 +305,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -291,10 +319,16 @@
     "legendary_type": "lair",
     "action_type": "save",
     "save_stat": "dex",
+    "dc_stat": [
+      "con",
+      "cha"
+    ],
     "damage_fallback": [
       "2d6",
       "fire"
-    ]
+    ],
+    "on_save": "none",
+    "lair_targets": 2
   },
   {
     "id": "legendary_action_curse",
@@ -302,7 +336,7 @@
     "type": "feature",
     "category": "legendary",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [

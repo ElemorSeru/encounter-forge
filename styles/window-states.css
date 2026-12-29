@@ -1,0 +1,223 @@
+
+.application.encounter-forge,
+.application.encounter-forge :is(button, a.button, input, select, textarea) {
+  --button-focus-outline-color: transparent;
+  --input-focus-outline-color: var(--ef-gold-hi);
+  --button-hover-background-color: rgba(159, 146, 117, 0.22);
+  --button-hover-text-color: var(--ef-strong);
+  --button-hover-border-color: var(--ef-gold);
+  --color-shadow-primary: var(--ef-gold);
+  --color-scrollbar: var(--ef-gold);
+  --input-box-shadow: none;
+}
+
+.application.encounter-forge :is(button, a, summary, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [tabindex]):focus-visible {
+  outline: 2px solid var(--ef-gold-hi);
+  outline-offset: 1px;
+}
+
+.application.encounter-forge :is(button, input, select, textarea):disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.application.encounter-forge .window-content :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea):focus {
+  outline: none;
+  border-color: var(--ef-gold-hi);
+  box-shadow: 0 0 6px var(--ef-gold);
+}
+
+.application.encounter-forge .window-content textarea {
+  font-family: inherit;
+}
+
+.application.encounter-forge a:hover {
+  text-shadow: 0 0 8px var(--ef-gold);
+}
+
+.application.encounter-forge input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--ef-gold);
+  border-radius: 3px;
+  background: var(--ef-input);
+  cursor: pointer;
+}
+
+.application.encounter-forge input[type="checkbox"]::before,
+.application.encounter-forge input[type="checkbox"]:checked::before {
+  content: none;
+}
+
+.application.encounter-forge input[type="checkbox"]:checked {
+  border-color: var(--ef-gold-hi);
+  background: var(--ef-gold-fill);
+}
+
+.application.encounter-forge input[type="checkbox"]:checked::after {
+  content: "\f00c";
+  width: auto;
+  height: auto;
+  font-family: var(--font-awesome, "Font Awesome 6 Pro");
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ef-ink);
+}
+
+.application.encounter-forge input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--ef-gold-hi);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.application.encounter-forge input[type="checkbox"]:disabled {
+  cursor: default;
+}
+
+body.ef-legacy-theme.theme-light .application.encounter-forge {
+  --background: var(--color-cool-5-90);
+  --color-text-primary: var(--color-light-2);
+  --color-header-background: rgba(0, 0, 0, 0.5);
+  --color-fieldset-border: var(--color-light-6);
+  --color-form-hint: var(--color-light-5);
+  --color-form-hint-hover: var(--color-light-4);
+  --color-form-label: var(--color-light-4);
+  --color-form-label-hover: var(--color-light-2);
+  --color-select-option-bg: transparent;
+}
+
+body.ef-legacy-theme.theme-light .application.encounter-forge :is(input, select) {
+  --input-background-color: var(--color-cool-4);
+  --input-border-color: transparent;
+  --input-text-color: var(--color-light-3);
+  --input-placeholder-color: var(--color-light-4);
+}
+
+body.ef-legacy-theme.theme-light .application.encounter-forge .window-content :is(a.button, button) {
+  --button-background-color: var(--color-cool-5-50);
+  --button-border-color: var(--color-light-5);
+  --button-text-color: var(--color-light-3);
+}
+
+body.ef-legacy-theme.theme-light .application.encounter-forge .window-content :is(a.button, button):disabled {
+  --button-background-color: var(--color-cool-5);
+  --button-border-color: transparent;
+  --button-text-color: var(--color-light-5);
+}
+
+body.ef-legacy-theme.theme-light .application.encounter-forge .window-resize-handle {
+  filter: invert(1);
+}
+
+:where(body.ef-legacy-theme .application.encounter-forge) {
+  line-height: 1.25;
+}
+
+body.ef-legacy-theme .application.encounter-forge,
+body.ef-legacy-theme .application.encounter-forge :is(button, a.button, input, select, textarea) {
+  --color-shadow-primary: transparent;
+}
+
+:where(body.ef-legacy-theme .application.encounter-forge) button {
+  width: auto;
+  height: var(--button-size, 2em);
+  min-height: var(--button-size, 2em);
+  margin: 0;
+  gap: 0.25rem;
+  font-weight: inherit;
+  line-height: normal;
+}
+
+:where(body.ef-legacy-theme .application.encounter-forge .standard-form) button {
+  --button-size: var(--input-height);
+}
+
+:where(body.ef-legacy-theme .application.encounter-forge .standard-form .form-footer) > button {
+  --button-size: calc(1.25 * var(--input-height));
+}
+
+:where(body.ef-legacy-theme .application.encounter-forge) .standard-form .form-footer > button {
+  min-width: auto;
+}
+
+body.ef-legacy-theme .application.encounter-forge {
+  color-scheme: dark;
+}
+
+:where(body.ef-legacy-theme .application.encounter-forge) input[type="file"] {
+  font: inherit;
+}
+
+:where(body.ef-legacy-theme) .application:where(.encounter-forge) textarea {
+  min-height: 60px;
+  line-height: inherit;
+}
+
+:where(body.ef-legacy-theme) .application:where(.encounter-forge) input[type="range"] {
+  --range-track-border-color: var(--input-border-color);
+  height: var(--input-height);
+  border-radius: 4px;
+}
+
+:where(body.ef-legacy-theme) .application:where(.encounter-forge) input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--range-track-color);
+  border: 1px solid var(--range-track-border-color);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+:where(body.ef-legacy-theme) .application:where(.encounter-forge) input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: var(--range-track-color);
+  border: 1px solid var(--range-track-border-color);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+:where(body.ef-legacy-theme) .application:where(.encounter-forge) input[type="range"]::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  background: var(--range-thumb-background-color);
+  border: 1px solid var(--range-thumb-border-color);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+:where(body.ef-legacy-theme) .application:where(.encounter-forge) input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--range-thumb-background-color);
+  border: 1px solid var(--range-thumb-border-color);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+body.ef-legacy-theme .application.encounter-forge input[type="range"]:disabled {
+  filter: grayscale(1);
+}
+
+:where(body.ef-legacy-theme .application.encounter-forge) img:where(:not(figure img)) {
+  border: none;
+  border-radius: 0;
+}
+
+:where(body.ef-legacy-theme .application.encounter-forge) select {
+  cursor: pointer;
+}
+
+:where(body.ef-legacy-theme .application).encounter-forge button > i {
+  margin-right: 0;
+}
+
+body.ef-legacy-theme .application.encounter-forge .window-header button.header-control:hover {
+  background: var(--button-hover-background-color);
+}

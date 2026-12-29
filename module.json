@@ -2,7 +2,7 @@
   "id": "encounter-forge",
   "title": "GM Tools: Encounter Forge",
   "description": "Generate balanced, dynamically assembled encounters for D&D 5e. Combines archetypes, traits, and actions into unique creatures at any challenge rating.",
-  "version": "2.3.0",
+  "version": "3.0.0",
   "compatibility": {
     "minimum": "12.328",
     "verified": "14"
@@ -19,13 +19,19 @@
   ],
   "styles": [
     "styles/encounter-forge.css",
-    "styles/update-checker.css"
+    "styles/update-checker.css",
+    "styles/window-states.css"
   ],
   "languages": [
     {
       "lang": "en",
       "name": "English",
       "path": "lang/en.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
     }
   ],
   "url": "https://github.com/ElemorSeru/encounter-forge",

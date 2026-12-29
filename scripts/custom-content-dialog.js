@@ -1,5 +1,7 @@
-import { getCustomContent, deleteCustomEntry, setCustomEntryEnabled, exportCustomContent, importCustomContent } from "./custom-content.js";
+import { getCustomContent, deleteCustomEntry, setCustomEntryEnabled, exportCustomContent, importCustomContent, registerCacheInvalidator, savesWaiting } from "./custom-content.js";
 import EncounterForgeExportDialog from "./export-dialog.js";
+import { escapeHTML } from "./compat.js";
+import { showWindow, pinAutoHeight } from "./utils.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -25,10 +27,23 @@ function entryCategoryLabel(kind, entry) {
   return game.i18n.localize(`ENCOUNTERFORGE.Category.${capitalize(entry.category)}`);
 }
 
+const DIALOG_ID = "encounter-forge-custom-content-dialog";
+
+registerCacheInvalidator(() => {
+  const app = foundry.applications.instances.get(DIALOG_ID);
+  if (!app?.rendered || savesWaiting()) return;
+  const body = app.element?.querySelector(".window-content");
+  const top = body?.scrollTop ?? 0;
+  app.render().then(() => {
+    const again = app.element?.querySelector(".window-content");
+    if (again) again.scrollTop = top;
+  });
+});
+
 export default class EncounterForgeCustomContentDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
-    id: "encounter-forge-custom-content-dialog",
-    classes: ["encounter-forge"],
+    id: DIALOG_ID,
+    classes: ["encounter-forge", "themed", "theme-dark"],
     window: {
       title: "ENCOUNTERFORGE.CustomContent.Title",
       icon: "fas fa-list",
@@ -50,6 +65,11 @@ export default class EncounterForgeCustomContentDialog extends HandlebarsApplica
       template: "modules/encounter-forge/templates/custom-content-dialog.hbs"
     }
   };
+
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+    pinAutoHeight(this);
+  }
 
   async _prepareContext(_options) {
     const data = getCustomContent();
@@ -79,29 +99,37 @@ export default class EncounterForgeCustomContentDialog extends HandlebarsApplica
     await setCustomEntryEnabled(kind, id, target.checked);
   }
 
-  static _onResync(_event, target) {
+  static async _onResync(_event, target) {
     const { id, kind } = target.dataset;
     const entry = (getCustomContent()[kind] ?? []).find(e => e.id === id);
     if (!entry) return;
 
-    const dialog = new EncounterForgeExportDialog({ entry });
-    Hooks.once("closeEncounterForgeExportDialog", () => this.render());
-    dialog.render(true);
+    await showWindow("encounter-forge-export-dialog", () => new EncounterForgeExportDialog({ entry }), open => open.entry?.id === entry.id);
+    if (this._exportClosed) Hooks.off("closeEncounterForgeExportDialog", this._exportClosed);
+    this._exportClosed = Hooks.once("closeEncounterForgeExportDialog", () => {
+      this._exportClosed = null;
+      if (this.rendered) this.render();
+    });
   }
 
-  static _onDelete(_event, target) {
+  static async _onDelete(_event, target) {
     const { id, kind } = target.dataset;
     const entry = (getCustomContent()[kind] ?? []).find(e => e.id === id);
     if (!entry) return;
 
-    Dialog.confirm({
-      title: game.i18n.localize("ENCOUNTERFORGE.CustomContent.DeleteConfirmTitle"),
-      content: `<p>${game.i18n.format("ENCOUNTERFORGE.CustomContent.DeleteConfirmBody", { name: entry.name })}</p>`,
-      yes: async () => {
-        await deleteCustomEntry(kind, id);
-        this.render();
-      }
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      classes: ["encounter-forge", "themed", "theme-dark"],
+      position: { width: 400 },
+      window: { title: "ENCOUNTERFORGE.CustomContent.DeleteConfirmTitle", icon: "fas fa-trash" },
+      content: `<p>${game.i18n.format("ENCOUNTERFORGE.CustomContent.DeleteConfirmBody", { name: escapeHTML(entry.name) })}</p>`,
+      yes: { label: "ENCOUNTERFORGE.CustomContent.Delete", icon: "fas fa-trash" },
+      no: { label: "ENCOUNTERFORGE.Dialog.Cancel", icon: "fas fa-times" },
+      rejectClose: false,
+      modal: true
     });
+    if (!confirmed) return;
+    await deleteCustomEntry(kind, id);
+    if (this.rendered) this.render();
   }
 
   static _onExport(_event, _target) {

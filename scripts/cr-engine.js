@@ -80,4 +80,44 @@ function halfCR(cr) {
   return crToDisplay(floor);
 }
 
-export { CR_XP_MAP, crToNumber, getProfBonus, getCRTier, crToDisplay, halfCR };
+const ENCOUNTER_XP_2024 = [[50, 75, 100], [100, 150, 200], [150, 225, 400], [250, 375, 500], [500, 750, 1100], [600, 1000, 1400],
+  [750, 1300, 1700], [1000, 1700, 2100], [1300, 2000, 2600], [1600, 2300, 3100], [1900, 2900, 4100], [2200, 3700, 4700], [2600, 4200, 5400],
+  [2900, 4900, 6200], [3300, 5400, 7800], [3800, 6100, 9800], [4500, 7200, 11700], [5000, 8700, 14200], [5500, 10700, 17200], [6400, 13200, 22000]];
+const XP_DIFFICULTIES = ["easy", "medium", "hard", "deadly"];
+
+function crForXP(xp) {
+  let best = "0";
+  for (const [cr, value] of Object.entries(CR_XP_MAP)) if (value <= xp && crToNumber(cr) > crToNumber(best)) best = cr;
+  return best;
+}
+
+function encounterXP(level, difficulty, between = 0) {
+  const [low, moderate, high] = ENCOUNTER_XP_2024[Math.min(20, Math.max(1, Math.round(level))) - 1], step = high - moderate;
+  const tiers = [low, moderate, high, high + step, high + 2 * step], at = XP_DIFFICULTIES.indexOf(difficulty);
+  return tiers[at] + (tiers[at + 1] - tiers[at]) * between;
+}
+
+const groupStatCR = (level, players, enemies) => crForXP(encounterXP(level, "medium") * players / Math.max(1, enemies));
+
+const groupLabelCR = (level, players, difficulty, enemies, share = 1) => crForXP(encounterXP(level, difficulty) * players / Math.max(1, enemies) * share);
+
+const ABILITIES = ["str", "dex", "con", "int", "wis", "cha"];
+
+function dcStatOf(source) {
+  const named = source?.dc_stat ?? source?.effect?.dc_stat ?? null;
+  if (!["mwak", "rwak", "msak", "rsak"].includes(source?.action_type)) return named;
+  const attack = source.attack_ability ?? (source.uses_dex || ["rwak", "rsak"].includes(source.action_type) ? "dex" : "str");
+  return [named, attack].flat().filter(Boolean);
+}
+
+function saveDC(prof, stats, stat) {
+  const mod = key => {
+    const score = Number(stats?.[key]);
+    return Math.floor(((Number.isFinite(score) ? score : 10) - 10) / 2);
+  };
+  const named = [stat].flat().filter(key => ABILITIES.includes(key));
+  const dc = 8 + (Number(prof) || 0) + Math.max(0, ...[...named, "wis", "cha"].map(mod));
+  return Number.isFinite(stats?.maxDC) ? Math.min(stats.maxDC, dc) : dc;
+}
+
+export { CR_XP_MAP, crToNumber, getProfBonus, getCRTier, crToDisplay, halfCR, dcStatOf, saveDC, XP_DIFFICULTIES, crForXP, encounterXP, groupStatCR, groupLabelCR };

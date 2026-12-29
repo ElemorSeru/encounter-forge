@@ -1,9 +1,10 @@
 import { VALID_DAMAGE_TYPES } from "./actor-creator.js";
 import { addCustomEntry, updateCustomEntry, deleteCustomEntry } from "./custom-content.js";
+import { pinAutoHeight, plainText } from "./utils.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
-const THEMES = ["any", "beast", "undead", "aberration", "humanoid", "elemental", "fiend", "fey", "construct", "dragon"];
+const THEMES = ["any", "beast", "undead", "aberration", "humanoid", "elemental", "fiend", "fey", "construct", "dragon", "monstrosity"];
 const CHASSIS_TYPES = ["any", "brute", "lurker", "skirmisher", "controller", "artillery", "leader"];
 const TRAIT_CATEGORIES = ["defensive", "offensive", "movement", "senses", "passive", "reactions", "legendary"];
 const ACTION_CATEGORIES = ["melee", "ranged", "special"];
@@ -98,7 +99,7 @@ function extractItemSnapshot(item) {
     sourceName: item.name,
     itemType: item.type,
     name: item.name,
-    description: item.system?.description?.value ?? "",
+    description: plainText(item.system?.description?.value),
     damage_fallback: damageFallback,
     action_type: extractActionType(item),
     range: range.value,
@@ -149,7 +150,7 @@ function buildAbilityOptions(current) {
 export default class EncounterForgeExportDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "encounter-forge-export-dialog",
-    classes: ["encounter-forge"],
+    classes: ["encounter-forge", "themed", "theme-dark"],
     tag: "form",
     form: {
       handler: EncounterForgeExportDialog._onSubmit,
@@ -269,6 +270,11 @@ export default class EncounterForgeExportDialog extends HandlebarsApplicationMix
     };
   }
 
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+    pinAutoHeight(this);
+  }
+
   _onRender(context, options) {
     super._onRender(context, options);
     const root = this.element;
@@ -333,10 +339,10 @@ export default class EncounterForgeExportDialog extends HandlebarsApplicationMix
   static async _onSubmit(_event, _form, formData) {
     const data = foundry.utils.expandObject(formData.object);
 
-    const tags = Array.isArray(data.tags) ? data.tags : (data.tags ? [data.tags] : []);
-    const chassisAffinity = Array.isArray(data.chassisAffinity)
+    const tags = (Array.isArray(data.tags) ? data.tags : (data.tags ? [data.tags] : [])).filter(Boolean);
+    const chassisAffinity = (Array.isArray(data.chassisAffinity)
       ? data.chassisAffinity
-      : (data.chassisAffinity ? [data.chassisAffinity] : ["any"]);
+      : (data.chassisAffinity ? [data.chassisAffinity] : ["any"])).filter(Boolean);
 
     const isSpell = this.entry ? this.entry.kind === "spell" : this.snapshot?.itemType === "spell";
     const kind = isSpell ? "spell" : (data.kind ?? this.entry?.kind ?? "trait");
@@ -351,8 +357,8 @@ export default class EncounterForgeExportDialog extends HandlebarsApplicationMix
       name: data.name,
       description: data.description ?? "",
       tags,
-      cr_min: data.crMin !== "" && data.crMin !== undefined ? Number(data.crMin) : undefined,
-      cr_max: data.crMax !== "" && data.crMax !== undefined ? Number(data.crMax) : undefined,
+      cr_min: data.crMin !== "" && data.crMin != null ? Number(data.crMin) : undefined,
+      cr_max: data.crMax !== "" && data.crMax != null ? Number(data.crMax) : undefined,
       _fullClone: this.snapshot?._fullClone ?? this.entry?._fullClone
     };
 
@@ -378,11 +384,11 @@ export default class EncounterForgeExportDialog extends HandlebarsApplicationMix
       entry.category = data.categoryAction || "special";
       entry.action_type = data.actionType || "mwak";
       if (entry.action_type === "save") entry.save_stat = data.actionSaveStat || "wis";
-      entry.range = data.range !== "" && data.range !== undefined ? Number(data.range) : undefined;
-      entry.range_long = data.rangeLong !== "" && data.rangeLong !== undefined ? Number(data.rangeLong) : undefined;
+      entry.range = data.range !== "" && data.range != null ? Number(data.range) : undefined;
+      entry.range_long = data.rangeLong !== "" && data.rangeLong != null ? Number(data.rangeLong) : undefined;
       const actionDamageType = data.damageTypeAction === "none" ? "force" : data.damageTypeAction;
       entry.damage_fallback = data.damageFormulaAction ? [data.damageFormulaAction, actionDamageType] : null;
-      entry.chassis_affinity = chassisAffinity;
+      entry.chassis_affinity = chassisAffinity.length ? chassisAffinity : ["any"];
       if (data.recharge && data.recharge !== "none") entry.recharge = data.recharge;
     } else if (kind === "spell") {
       entry.school = data.school || "evo";

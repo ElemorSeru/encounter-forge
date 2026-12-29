@@ -5,7 +5,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -13,7 +13,8 @@
       "beast",
       "aberration"
     ],
-    "description": "When this creature hits with a melee attack, the target must succeed on a DC {dc} Constitution saving throw or become poisoned until the end of its next turn."
+    "description": "When this creature hits with a melee attack, the target must succeed on a DC {dc} Constitution saving throw or become poisoned until the end of its next turn.",
+    "dc_stat": "con"
   },
   {
     "id": "frightful_presence",
@@ -21,7 +22,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 2,
     "tags": [
@@ -33,6 +34,10 @@
     "description": "Each creature of the creature's choice that is within 60 feet and aware of it must succeed on a DC {dc} Wisdom saving throw or become frightened for 1 minute. A creature can repeat the saving throw at the end of each of its turns.",
     "action_type": "save",
     "save_stat": "wis",
+    "dc_stat": [
+      "cha",
+      "str"
+    ],
     "activation_type": "action"
   },
   {
@@ -41,7 +46,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -58,7 +63,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -74,7 +79,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -91,7 +96,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1.5,
     "weight": 1,
     "tags": [
@@ -107,7 +112,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -119,6 +124,10 @@
     "description": "Once per combat as an action, the creature releases a sound that bypasses ears and resonates inside the mind. Creatures within 60 feet that can hear it must succeed on a DC {dc} Wisdom saving throw or be paralyzed until the end of their next turn.",
     "action_type": "save",
     "save_stat": "wis",
+    "dc_stat": [
+      "cha",
+      "str"
+    ],
     "activation_type": "action"
   },
   {
@@ -127,7 +136,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -136,7 +145,11 @@
       "aberration",
       "undead"
     ],
-    "description": "When this creature is reduced to half its maximum hit points for the first time in a combat, it releases a burst of volatile energy. All creatures within 15 feet must succeed on a DC {dc} Dexterity saving throw or take 2d8 force damage, half on success."
+    "description": "When this creature is reduced to half its maximum hit points for the first time in a combat, it releases a burst of volatile energy. All creatures within 15 feet must succeed on a DC {dc} Dexterity saving throw or take 2d8 force damage, half on success.",
+    "dc_stat": [
+      "con",
+      "cha"
+    ]
   },
   {
     "id": "memory_theft",
@@ -144,7 +157,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 2,
     "weight": 1,
     "tags": [
@@ -152,7 +165,12 @@
       "fey",
       "undead"
     ],
-    "description": "When this creature scores a critical hit, the target must succeed on a DC {dc} Intelligence saving throw or lose access to a random spell slot or class feature for the next hour as a fragment of memory is consumed."
+    "description": "When this creature scores a critical hit, the target must succeed on a DC {dc} Intelligence saving throw or lose access to a random spell slot or class feature for the next hour as a fragment of memory is consumed.",
+    "dc_stat": [
+      "int",
+      "wis",
+      "cha"
+    ]
   },
   {
     "id": "hex_spit",
@@ -160,7 +178,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -193,7 +211,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -208,7 +226,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -217,7 +235,8 @@
       "undead",
       "beast"
     ],
-    "description": "When this creature dies, the creature that dealt the killing blow must succeed on a DC {dc} Constitution saving throw. On a failure, the target is poisoned for 1 minute and cannot regain hit points while poisoned."
+    "description": "When this creature dies, the creature that dealt the killing blow must succeed on a DC {dc} Constitution saving throw. On a failure, the target is poisoned for 1 minute and cannot regain hit points while poisoned.",
+    "dc_stat": "con"
   },
   {
     "id": "spite_bond",
@@ -225,7 +244,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -233,7 +252,11 @@
       "undead",
       "fiend"
     ],
-    "description": "When this creature dies, the creature that killed it feels a resonant curse take hold. That creature must succeed on a DC {dc} Wisdom saving throw or suffer disadvantage on attack rolls for 1 minute as grief and dread wash through them."
+    "description": "When this creature dies, the creature that killed it feels a resonant curse take hold. That creature must succeed on a DC {dc} Wisdom saving throw or suffer disadvantage on attack rolls for 1 minute as grief and dread wash through them.",
+    "dc_stat": [
+      "wis",
+      "cha"
+    ]
   },
   {
     "id": "sunlight_sensitivity",
@@ -241,7 +264,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 0,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": -0.5,
     "weight": 2,
     "tags": [
@@ -256,7 +279,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -271,7 +294,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 5,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1.5,
     "weight": 1,
     "tags": [
@@ -286,7 +309,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 2,
     "weight": 1,
     "tags": [
@@ -295,7 +318,8 @@
       "beast",
       "dragon"
     ],
-    "description": "When a creature that can see this creature's eyes starts its turn within 30 feet of it, it must succeed on a DC {dc} Constitution saving throw. On a failure, it is restrained. On a subsequent failed save, it is petrified for 1 hour."
+    "description": "When a creature that can see this creature's eyes starts its turn within 30 feet of it, it must succeed on a DC {dc} Constitution saving throw. On a failure, it is restrained. On a subsequent failed save, it is petrified for 1 hour.",
+    "dc_stat": "con"
   },
   {
     "id": "corrupting_touch",
@@ -303,7 +327,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -312,7 +336,8 @@
       "aberration",
       "fiend"
     ],
-    "description": "When this creature hits with a melee attack, the target must succeed on a DC {dc} Constitution saving throw or have its Strength score reduced by 1d4 until it completes a long rest."
+    "description": "When this creature hits with a melee attack, the target must succeed on a DC {dc} Constitution saving throw or have its Strength score reduced by 1d4 until it completes a long rest.",
+    "dc_stat": "con"
   },
   {
     "id": "hunger_eternal",
@@ -320,7 +345,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 1,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0,
     "weight": 1,
     "tags": [
@@ -336,14 +361,18 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
       "fey",
       "fiend"
     ],
-    "description": "When this creature hits a creature with an attack and that creature fails a DC {dc} Charisma saving throw, it is compelled. On its next turn, it must use at least one action doing something the creature mentally suggests, provided it is not directly harmful to itself."
+    "description": "When this creature hits a creature with an attack and that creature fails a DC {dc} Charisma saving throw, it is compelled. On its next turn, it must use at least one action doing something the creature mentally suggests, provided it is not directly harmful to itself.",
+    "dc_stat": [
+      "wis",
+      "cha"
+    ]
   },
   {
     "id": "elemental_overload",
@@ -351,7 +380,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -366,7 +395,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 4,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -381,7 +410,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -389,7 +418,8 @@
       "beast",
       "aberration"
     ],
-    "description": "When this creature hits the same target with two melee attacks in a single turn, it tears a piece away. The target must succeed on a DC {dc} Constitution saving throw or take 2d6 additional slashing damage and be unable to benefit from natural healing until it completes a short rest."
+    "description": "When this creature hits the same target with two melee attacks in a single turn, it tears a piece away. The target must succeed on a DC {dc} Constitution saving throw or take 2d6 additional slashing damage and be unable to benefit from natural healing until it completes a short rest.",
+    "dc_stat": "str"
   },
   {
     "id": "humanoid_tactics",
@@ -412,7 +442,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -429,7 +459,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 3,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 1,
     "weight": 1,
     "tags": [
@@ -445,7 +475,7 @@
     "type": "feature",
     "category": "offensive",
     "cr_min": 2,
-    "cr_max": 15,
+    "cr_max": 30,
     "cr_adjustment": 0.5,
     "weight": 2,
     "tags": [
@@ -453,6 +483,10 @@
       "beast",
       "dragon"
     ],
-    "description": "The sheer wrongness of the creature's form unnerves those nearby. Creatures that start their turn within 10 feet of this creature must succeed on a DC {dc} Wisdom saving throw or waste their bonus action as they hesitate."
+    "description": "The sheer wrongness of the creature's form unnerves those nearby. Creatures that start their turn within 10 feet of this creature must succeed on a DC {dc} Wisdom saving throw or waste their bonus action as they hesitate.",
+    "dc_stat": [
+      "cha",
+      "str"
+    ]
   }
 ]

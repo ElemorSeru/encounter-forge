@@ -5,47 +5,63 @@ import EncounterForgeExportDialog from "./export-dialog.js";
 import EncounterForgeCustomContentDialog from "./custom-content-dialog.js";
 import EncounterForgeCombatCalibrationDialog from "./combat-calibration-dialog.js";
 import { registerUpdateChecker } from "./update-checker.js";
+import { applyConditionalDefenses } from "./conditional-defenses.js";
+import { attachDamageContext, installFloorConcentration, installEffectRegistryCleanup, recoverLegendaryResistance } from "./compat.js";
+import { showWindow, windowOpener } from "./utils.js";
+import { captureDamageFloor, applyDamageFloor } from "./hp-floor.js";
+import { registerBossShifts } from "./boss-shifts.js";
 
 // Allowed item types to export into Encounter Forge's custom content pools.
 const EXPORTABLE_ITEM_TYPES = ["feat", "weapon", "spell"];
 
-class EncounterForgeResetDefaults extends FormApplication {
-  render() {
-    this.close();
-    Dialog.confirm({
-      title: game.i18n.localize("ENCOUNTERFORGE.Settings.ResetConfirmTitle"),
+class EncounterForgeResetDefaults extends foundry.applications.api.ApplicationV2 {
+  async render() {
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      classes: ["encounter-forge", "themed", "theme-dark"],
+      position: { width: 400 },
+      window: { title: "ENCOUNTERFORGE.Settings.ResetConfirmTitle", icon: "fas fa-rotate-left" },
       content: `<p>${game.i18n.localize("ENCOUNTERFORGE.Settings.ResetConfirmBody")}</p>`,
-      yes: async () => {
-        await game.settings.set("encounter-forge", "lastUsedValues", {});
-        ui.notifications.info(game.i18n.localize("ENCOUNTERFORGE.Settings.ResetDone"));
-      }
+      yes: { label: "ENCOUNTERFORGE.Settings.ResetLabel", icon: "fas fa-rotate-left" },
+      no: { label: "ENCOUNTERFORGE.Dialog.Cancel", icon: "fas fa-times" },
+      rejectClose: false,
+      modal: true
     });
+    if (confirmed) {
+      await game.settings.set("encounter-forge", "lastUsedValues", {});
+      ui.notifications.info(game.i18n.localize("ENCOUNTERFORGE.Settings.ResetDone"));
+    }
+    return this;
   }
-  async _updateObject() {}
-  get template() { return ""; }
 }
 
-class EncounterForgeCustomContentMenu extends FormApplication {
-  render() {
-    this.close();
-    new EncounterForgeCustomContentDialog().render(true);
-  }
-  async _updateObject() {}
-  get template() { return ""; }
-}
+const EncounterForgeCustomContentMenu = windowOpener("encounter-forge-custom-content-dialog", () => new EncounterForgeCustomContentDialog());
+const EncounterForgeCombatCalibrationMenu = windowOpener("encounter-forge-calibration-dialog", () => new EncounterForgeCombatCalibrationDialog());
 
-class EncounterForgeCombatCalibrationMenu extends FormApplication {
-  render() {
-    this.close();
-    new EncounterForgeCombatCalibrationDialog().render(true);
-  }
-  async _updateObject() {}
-  get template() { return ""; }
-}
+const openGenerator = () => showWindow("encounter-forge-dialog", () => new EncounterForgeDialog(), open => !open.overrides);
+
+const calmQuery = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+Hooks.once("setup", () => {
+  const apply = () => {
+    const calm = game.settings.get("core", "photosensitiveMode") === true || calmQuery?.matches === true;
+    document.body.classList.toggle("ef-calm", calm);
+    for (const { window: win } of foundry.applications.detached?.windows?.values() ?? []) win.document.body.classList.toggle("ef-calm", calm);
+  };
+  apply();
+  calmQuery?.addEventListener("change", apply);
+});
 
 Hooks.once("init", () => {
+  if (game.release.generation < 13) document.body.classList.add("ef-legacy-theme");
+  installEffectRegistryCleanup();
   registerCustomContentSetting();
   registerUpdateChecker();
+  Hooks.on("dnd5e.renderChatMessage", attachDamageContext);
+  Hooks.on("dnd5e.calculateDamage", (actor, damage, options) => {
+    applyConditionalDefenses(actor, damage, options);
+    captureDamageFloor(actor, damage, options);
+  });
+  Hooks.on("dnd5e.preApplyDamage", applyDamageFloor);
+  Hooks.on("dnd5e.preRestCompleted", recoverLegendaryResistance);
   game.settings.registerMenu("encounter-forge", "resetLastUsed", {
     name: "ENCOUNTERFORGE.Settings.ResetName",
     label: "ENCOUNTERFORGE.Settings.ResetLabel",
@@ -93,17 +109,14 @@ Hooks.once("init", () => {
     scope: "world",
     config: false,
     type: Number,
-    default: 0
-  });
-
-  game.settings.register("encounter-forge", "dprFirstDamage", {
-    name: "ENCOUNTERFORGE.Settings.DprFirstName",
-    hint: "ENCOUNTERFORGE.Settings.DprFirstHint",
-    scope: "world",
-    config: true,
-    type: Boolean,
-    default: false,
-    restricted: true
+    default: 0,
+    onChange: () => {
+      for (const app of foundry.applications.instances.values()) {
+        if (!app.rendered) continue;
+        if (app instanceof EncounterForgeCombatCalibrationDialog) app.render();
+        else if (app instanceof EncounterForgeDialog) app._updateReadout();
+      }
+    }
   });
 
   game.settings.registerMenu("encounter-forge", "combatCalibrationMenu", {
@@ -114,18 +127,34 @@ Hooks.once("init", () => {
     type: EncounterForgeCombatCalibrationMenu,
     restricted: true
   });
+
+  registerBossShifts();
 });
+
+const RETIRED_SETTINGS = ["balancePreview", "dprFirstDamage"];
+async function removeRetiredSettings() {
+  if (game.user !== game.users.activeGM) return;
+  const stored = RETIRED_SETTINGS.map(key => game.settings.storage.get("world").getSetting(`encounter-forge.${key}`)).filter(Boolean);
+  if (!stored.length) return;
+  try { await stored[0].constructor.deleteDocuments(stored.map(setting => setting.id)); }
+  catch (error) { console.warn("Encounter Forge | Couldn't clear retired settings:", error); }
+}
 
 Hooks.once("ready", () => {
   const mod = game.modules.get("encounter-forge");
   if (!mod) return;
+  installFloorConcentration();
+  removeRetiredSettings();
 
   mod.api = {
-    openDialog: () => new EncounterForgeDialog().render(true),
+    openDialog: openGenerator,
     openDialogFor: (overrides = null) => new Promise((resolve) => {
-      new EncounterForgeDialog(overrides, resolve).render(true);
+      showWindow("encounter-forge-dialog", () => new EncounterForgeDialog(overrides, resolve), () => false).catch(error => {
+        console.error("Encounter Forge | Couldn't open the generator:", error);
+        resolve(null);
+      });
     }),
-    generate: (options = {}) => generate(options),
+    generate: (options = {}, controls = {}) => generate(options, controls),
     exportCustomContent: () => exportCustomContent(),
     importCustomContent: (payload) => importCustomContent(payload)
   };
@@ -151,14 +180,14 @@ Hooks.on("renderActorDirectory", (app, html) => {
   generateBtn.className = "encounter-forge-sidebar-btn";
   generateBtn.title = game.i18n.localize("ENCOUNTERFORGE.Controls.Generate");
   generateBtn.innerHTML = `<i class="fas fa-hat-wizard"></i> ${game.i18n.localize("ENCOUNTERFORGE.Controls.Generate")}`;
-  generateBtn.addEventListener("click", () => new EncounterForgeDialog().render(true));
+  generateBtn.addEventListener("click", openGenerator);
   actions.append(generateBtn);
 
   const customContentBtn = document.createElement("button");
   customContentBtn.className = "encounter-forge-sidebar-btn encounter-forge-custom-content-btn";
   customContentBtn.title = game.i18n.localize("ENCOUNTERFORGE.Controls.CustomContent");
   customContentBtn.innerHTML = `<i class="fas fa-list"></i> ${game.i18n.localize("ENCOUNTERFORGE.Controls.CustomContent")}`;
-  customContentBtn.addEventListener("click", () => new EncounterForgeCustomContentDialog().render(true));
+  customContentBtn.addEventListener("click", () => showWindow("encounter-forge-custom-content-dialog", () => new EncounterForgeCustomContentDialog()));
   actions.append(customContentBtn);
 });
 
@@ -177,7 +206,8 @@ function addExportHeaderButton(app) {
   btn.innerHTML = '<i class="fas fa-file-export"></i>';
   btn.addEventListener("click", event => {
     event.preventDefault();
-    new EncounterForgeExportDialog({ item: app.document }).render(true);
+    const item = app.document;
+    showWindow("encounter-forge-export-dialog", () => new EncounterForgeExportDialog({ item }), open => open.sourceItem?.uuid === item.uuid);
   });
 
   const title = header.querySelector(".window-title");

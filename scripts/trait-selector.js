@@ -1,4 +1,5 @@
 import { getCRTier, crToNumber } from "./cr-engine.js";
+import { sampleEntries } from "./selection.js";
 import { loadJson } from "./utils.js";
 import { getEnabledCustomEntries, registerCacheInvalidator } from "./custom-content.js";
 
@@ -15,15 +16,11 @@ registerCacheInvalidator(() => {
 async function loadTraitPool() {
   if (_traitPool) return _traitPool;
 
-  const all = [];
-  for (const cat of TRAIT_CATEGORIES) {
-    try {
-      const data = await loadJson(`traits/${cat}.json`);
-      all.push(...data);
-    } catch (err) {
-      console.error(`Encounter Forge | Could not load traits/${cat}.json:`, err);
-    }
-  }
+  const loaded = await Promise.all(TRAIT_CATEGORIES.map(cat => loadJson(`traits/${cat}.json`).catch(err => {
+    console.error(`Encounter Forge | Could not load traits/${cat}.json:`, err);
+    return [];
+  })));
+  const all = loaded.flat();
 
   const custom = getEnabledCustomEntries("traits").filter(t => t.category !== "legendary");
   all.push(...custom);
@@ -58,13 +55,14 @@ function filterPool(pool, cr, theme) {
   });
 }
 
-function selectTraits(pool, cr, theme, targetCount, maxCRAdjust) {
+function selectTraits(pool, cr, theme, targetCount, maxCRAdjust, context = null) {
   const available = filterPool(pool, cr, theme);
   const selected = [];
   const usedIds = new Set();
   let totalAdjust = 0;
 
-  const shuffled = [...available].sort(() => Math.random() - 0.5);
+  const shuffled = context ? sampleEntries(available, available.length, trait => trait.weight ?? 1)
+    : [...available].sort(() => Math.random() - 0.5);
 
   for (const trait of shuffled) {
     if (selected.length >= targetCount) break;
